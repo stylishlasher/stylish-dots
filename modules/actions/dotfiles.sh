@@ -205,9 +205,9 @@ dotfiles_run_upstream_installer() {
 dotfiles_profile_deps_arch() {
     case "$1" in
         macshell)
-            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset inotify-tools kitty fastfetch zenity inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
+            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg qt6ct pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify gvfs jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset inotify-tools kitty fastfetch zenity inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
         darkshadowshell)
-            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland quickshell qt6-multimedia waybar swaync awww cava kitty fish fastfetch nautilus matugen wf-recorder grim slurp wl-clipboard cliphist wtype libnotify xdg-user-dirs jq curl python playerctl brightnessctl pamixer imagemagick ffmpeg mpvpaper zenity networkmanager bluez bluez-utils pipewire pipewire-pulse pipewire-audio wireplumber btop cmatrix peaclock pavucontrol gnome-calendar hyprsunset upower power-profiles-daemon ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji inter-font papirus-icon-theme gnome-themes-extra adw-gtk-theme adwaita-cursors ;;
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland qt6ct quickshell qt6-multimedia waybar swaync awww cava kitty fish fastfetch nautilus matugen wf-recorder grim slurp wl-clipboard cliphist wtype libnotify xdg-user-dirs jq curl python playerctl brightnessctl pamixer imagemagick ffmpeg mpvpaper zenity networkmanager bluez bluez-utils pipewire pipewire-pulse pipewire-audio wireplumber btop cmatrix peaclock pavucontrol gnome-calendar hyprsunset upower power-profiles-daemon ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji inter-font papirus-icon-theme gnome-themes-extra adw-gtk-theme adwaita-cursors ;;
         *) return 0 ;;
     esac
 }
@@ -269,7 +269,8 @@ dotfiles_remove_illogical_impulse_pkgs() {
     fi
     if confirm "Remove these illogical-impulse packages for $profile? (recommended when leaving end-4)"; then
         ensure_sudo || return 1
-        sudo pacman -Rns --noconfirm "${pkgs[@]}" || sudo pacman -Rdd --noconfirm "${pkgs[@]}" || {
+        # -Rdd avoids cascading removal of system deps (networkmanager, gvfs, etc.) that meta-packages may pull.
+        sudo pacman -Rdd --noconfirm "${pkgs[@]}" || {
             warn "Failed to remove some illogical-impulse packages; remove manually if needed."
             return 1
         }
