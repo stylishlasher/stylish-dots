@@ -12,14 +12,15 @@ hl.monitor({
     output   = "",
     mode     = "highrr",
     position = "auto",
-    scale    = "auto",
+    scale    = 1,
 })
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 local terminal    = os.getenv("TERMINAL") or "kitty"
-local fileManager = os.getenv("FILE_MANAGER") or "nautilus"
+local fileManager = os.getenv("FILE_MANAGER") or "thunar"
+local browser     = os.getenv("BROWSER") or "firefox"
 local menu        = "qs -c MacShell ipc call spotlight toggle"
 
 -------------------
@@ -27,6 +28,7 @@ local menu        = "qs -c MacShell ipc call spotlight toggle"
 -------------------
 hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
+    hl.exec_cmd([[sh -c 'w=$(find ~/Pictures ~/Wallpapers -maxdepth 3 -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) 2>/dev/null | head -1); [ -n "$w" ] && awww img --transition-type none "$w"']])
     hl.exec_cmd("sh ~/.config/quickshell/MacLock/enable-sleep-lock.sh")
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
 end)
@@ -72,7 +74,7 @@ hl.config({
         sensitivity = 0,
         touchpad = { natural_scroll = true, tap_to_click = true },
     },
-    dwindle = { pseudotile = true, preserve_split = true },
+    dwindle = { preserve_split = true },
     master = { new_status = "master" },
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
 })
@@ -94,7 +96,8 @@ hl.bind(SUPER .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(SUPER .. " + Q",      hl.dsp.window.close())
 hl.bind(SUPER .. " + M",      hl.dsp.exit())
 hl.bind(SUPER .. " + E",      hl.dsp.exec_cmd(fileManager))
-hl.bind(SUPER .. " + F",      hl.dsp.window.float({ action = "toggle" }))
+hl.bind(SUPER .. " + F",      hl.dsp.exec_cmd(browser))
+hl.bind(SUPER .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(SUPER .. " + P",      hl.dsp.window.pseudo())
 hl.bind(SUPER .. " + J",      hl.dsp.layout("togglesplit"))
 hl.bind(SUPER .. " + left",   hl.dsp.focus({ direction = "l" }))

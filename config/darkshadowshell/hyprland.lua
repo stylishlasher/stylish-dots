@@ -11,7 +11,7 @@ hl.monitor({
     output   = "",
     mode     = "highrr",
     position = "auto",
-    scale    = "auto",
+    scale    = 1,
 })
 
 ---------------------
@@ -19,6 +19,7 @@ hl.monitor({
 ---------------------
 local terminal    = "$HOME/.local/bin/rice-term"
 local fileManager = "$HOME/.local/bin/rice-files"
+local browser     = os.getenv("BROWSER") or "firefox"
 local menu        = "$HOME/.local/bin/rice-launch"
 
 -------------------
@@ -82,7 +83,7 @@ hl.config({
         sensitivity = 0,
         touchpad = { natural_scroll = true, tap_to_click = true },
     },
-    dwindle = { pseudotile = true, preserve_split = true },
+    dwindle = { preserve_split = true },
     master = { new_status = "master" },
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
 })
