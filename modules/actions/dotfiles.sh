@@ -111,9 +111,12 @@ dotfiles_run_upstream_installer() {
             [[ -n "$installer" ]] || { err "$(t dotfiles_upstream_failed "$profile")"; return 1; }
             chmod +x "$installer" 2>/dev/null || true
             local log="$WORK_DIR/upstream-end4.log"
+            # Dotfiles/profile install: copy configs only, no pacman/sudo/services.
+            # Multitool already made backups; --skip-backup avoids duplicate prompts/backup tree.
+            local -a cmd=(bash ./setup install-files -f --skip-backup)
             if is_interactive; then
                 set +e
-                (cd "$repo_dir" && bash ./setup install) 2>&1 | tee "$log"
+                (cd "$repo_dir" && "${cmd[@]}") 2>&1 | tee "$log"
                 local rc=${PIPESTATUS[0]}
                 set -e
                 if [[ $rc -ne 0 ]]; then
@@ -121,7 +124,7 @@ dotfiles_run_upstream_installer() {
                     return 1
                 fi
             else
-                if ! (cd "$repo_dir" && bash ./setup install --force --skip-sysupdate) >"$log" 2>&1; then
+                if ! (cd "$repo_dir" && "${cmd[@]}") >"$log" 2>&1; then
                     err "$(t dotfiles_upstream_failed "$profile")"
                     tail -n 40 "$log" >&2 || true
                     return 1
@@ -168,6 +171,16 @@ dotfiles_apply_profile_config() {
             ;;
         *) err "Unknown profile: $profile"; return 1 ;;
     esac
+}
+
+dotfiles_end4_post_install_fix() {
+    # Upstream install-files may rewrite hyprland/custom/keybinds; keep launcher scripts and sane defaults.
+    local hl="$HOME/.config/hypr/hyprland"
+    local launcher="$hl/scripts/launch_first_available.sh"
+    if [[ ! -x "$launcher" && -f "$launcher" ]]; then chmod +x "$launcher" 2>/dev/null || true; fi
+    if command -v hyprctl >/dev/null 2>&1; then
+        hyprctl reload >/dev/null 2>&1 || true
+    fi
 }
 
 action_install_dotfiles_profile() {
@@ -219,6 +232,7 @@ action_install_dotfiles_profile() {
                 ok "$(t dotfiles_upstream_installed "$profile")"
             fi
             dotfiles_apply_profile_config "$profile" || warn "$(t dotfiles_upstream_failed "$profile")"
+            [[ "$profile" == "end-4" ]] && dotfiles_end4_post_install_fix || true
             ;;
     esac
 
