@@ -205,8 +205,7 @@ action_install_dotfiles_only() {
         "2|$(t profile_end4)" \
         "3|$(t profile_caelestia)" \
         "4|$(t profile_mango)" \
-        "5|DarkShadowShell (GUI install)" \
-        "6|$(t profile_serpantinum)" \
+        "5|$(t profile_serpantinum)" \
         "0|$(t menu_back)" || return 0
     local profile="$MENU_CHOICE" profile_id=""
     [[ "$profile" == "0" ]] && return 0
@@ -215,8 +214,7 @@ action_install_dotfiles_only() {
         2) profile_id=end-4 ;;
         3) profile_id=caelestia ;;
         4) profile_id=mango ;;
-        5) profile_id=darkshadowshell ;;
-        6) profile_id=serpantinum ;;
+        5) profile_id=serpantinum ;;
     esac
 
     menu_select "Neovim config preset" \
