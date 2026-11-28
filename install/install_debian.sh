@@ -151,23 +151,24 @@ verify_bundle() {
 publish_bundle() {
     local src="$1" id="$2" rel="releases/$id" stage="$INSTALL_DIR/releases/$id"
     local prev="" backup="" newlink="" switched=0
-    mkdir -p "$INSTALL_DIR/releases" || die "Не удалось создать каталог releases."
+    mkdir -p "$INSTALL_DIR/releases" || { err "Не удалось создать каталог releases."; return 1; }
     rm -rf "$stage"
-    cp -a "$src" "$stage" || die "Не удалось подготовить новый набор."
+    cp -a "$src" "$stage" || { err "Не удалось подготовить новый набор."; return 1; }
     if ! verify_bundle "$stage"; then
         rm -rf "$stage"
-        die "Новый набор не прошёл проверку целостности."
+        err "Новый набор не прошёл проверку целостности."
+        return 1
     fi
 
     if [[ -L "$CURRENT" ]]; then
         prev="$(readlink "$CURRENT")"
-        backup="$(mktemp -d "$INSTALL_DIR/.lnk.XXXXXX")" || die "Не удалось зарезервировать имя для отката."
+        backup="$(mktemp -d "$INSTALL_DIR/.lnk.XXXXXX")" || { err "Не удалось зарезервировать имя для отката."; return 1; }
         rmdir "$backup"
-        cp -P "$CURRENT" "$backup" || die "Не удалось сохранить прежнюю ссылку."
+        cp -P "$CURRENT" "$backup" || { err "Не удалось сохранить прежнюю ссылку."; return 1; }
     fi
-    newlink="$(mktemp -d "$INSTALL_DIR/.lnk.XXXXXX")" || die "Не удалось зарезервировать имя ссылки."
+    newlink="$(mktemp -d "$INSTALL_DIR/.lnk.XXXXXX")" || { err "Не удалось зарезервировать имя ссылки."; return 1; }
     rmdir "$newlink"
-    ln -s "$rel" "$newlink" || die "Не удалось создать новую ссылку."
+    ln -s "$rel" "$newlink" || { err "Не удалось создать новую ссылку."; return 1; }
 
     if mv -Tf "$newlink" "$CURRENT" && verify_bundle "$CURRENT"; then
         switched=1
@@ -179,7 +180,8 @@ publish_bundle() {
             rm -f "$CURRENT"
         fi
         rm -rf "$stage"
-        die "Не удалось переключить набор — прежняя версия восстановлена."
+        err "Не удалось переключить набор — прежняя версия восстановлена."
+        return 1
     fi
 
     rm -f "$backup"
@@ -194,37 +196,47 @@ publish_bundle() {
 # Динамическая загрузка: только лаунчеры, modules/, config/ и подписанный манифест.
 fetch_bundle() {
     local tmp id
-    tmp="$(mktemp -d "${TMPDIR:-/tmp}/stylish-bootstrap.XXXXXX")" || die "Не удалось создать временный каталог."
+    tmp="$(mktemp -d "${TMPDIR:-/tmp}/stylish-bootstrap.XXXXXX")" || { err "Не удалось создать временный каталог."; return 1; }
     if [[ -n "$LOCAL_DIR" ]]; then
         say "Копирую лаунчеры, modules/, config/ и манифест из $LOCAL_DIR"
         # tar с исключениями: в кэш не попадают target/, __pycache__ и прочие артефакты сборки
         tar -C "$LOCAL_DIR" -cf - --exclude='*/target' --exclude='*__pycache__' \
             arch_multitool.sh arch_multitool_debian.sh modules config "$MANIFEST" "$SIG" | tar -xf - -C "$tmp" \
-            || die "Не удалось скопировать файлы из локальной копии."
+            || { rm -rf "$tmp"; err "Не удалось скопировать файлы из локальной копии."; return 1; }
     else
-        ensure_git
+        if ! ensure_git; then rm -rf "$tmp"; return 1; fi
         say "Скачиваю только нужные пути ${B}${REPO_SLUG}${N}${C} (ветка ${REPO_BRANCH}); git проверяет SHA объектов..."
-        git clone --depth 1 --filter=blob:none --sparse --branch "$REPO_BRANCH" "$REPO_URL" "$tmp/repo" \
-            || die "Не удалось скачать репозиторий."
-        git -C "$tmp/repo" sparse-checkout set modules config || die "Не удалось выбрать нужные пути."
+        if ! git clone --depth 1 --filter=blob:none --sparse --branch "$REPO_BRANCH" "$REPO_URL" "$tmp/repo"; then
+            rm -rf "$tmp"; err "Не удалось скачать репозиторий."; return 1
+        fi
+        if ! git -C "$tmp/repo" sparse-checkout set modules config; then
+            rm -rf "$tmp"; err "Не удалось выбрать нужные пути."; return 1
+        fi
         say "Коммит: $(git -C "$tmp/repo" rev-parse --short HEAD)"
-        cp "$tmp/repo/arch_multitool.sh" "$tmp/repo/arch_multitool_debian.sh" "$tmp/repo/$MANIFEST" "$tmp/repo/$SIG" "$tmp/" \
-            || die "В репозитории нет лаунчеров или подписанного манифеста."
-        mv "$tmp/repo/modules" "$tmp/modules" || die "В репозитории нет modules/."
-        mv "$tmp/repo/config" "$tmp/config" || die "В репозитории нет config/."
+        if ! cp "$tmp/repo/arch_multitool.sh" "$tmp/repo/arch_multitool_debian.sh" "$tmp/repo/$MANIFEST" "$tmp/repo/$SIG" "$tmp/"; then
+            rm -rf "$tmp"; err "В репозитории нет лаунчеров или подписанного манифеста."; return 1
+        fi
+        if ! mv "$tmp/repo/modules" "$tmp/modules"; then rm -rf "$tmp"; err "В репозитории нет modules/."; return 1; fi
+        if ! mv "$tmp/repo/config" "$tmp/config"; then rm -rf "$tmp"; err "В репозитории нет config/."; return 1; fi
         rm -rf "$tmp/repo" # в наборе не должно быть клона с .git и дублями файлов
     fi
-    verify_bundle "$tmp" || die "Набор не прошёл проверку подписи и целостности."
+    if ! verify_bundle "$tmp"; then rm -rf "$tmp"; err "Набор не прошёл проверку подписи и целостности."; return 1; fi
     id="$(date -u +%Y%m%dT%H%M%S)-$$"
-    publish_bundle "$tmp" "$id"
+    if ! publish_bundle "$tmp" "$id"; then rm -rf "$tmp"; return 1; fi
     rm -rf "$tmp"
 }
 
 # -------------------------- Лаунчер + кэш модулей -----------------------------
 if [[ "$REFRESH" == "1" ]] || ! verify_bundle "$CURRENT"; then
-    fetch_bundle
+    fetch_bundle || die "Не удалось подготовить кэш мультитула."
 else
-    say "Набор проверен (подпись, содержимое, права) — работаю офлайн (--refresh для обновления)."
+    say "Проверяю обновление кэша..."
+    if fetch_bundle; then
+        ok "Кэш обновлён."
+    else
+        warn "Не удалось обновить кэш (нет сети или ошибка обновления). Использую предыдущую версию — она может быть устаревшей."
+        warn "Когда появится сеть, запусти: bash install/install.sh --refresh"
+    fi
 fi
 
 ok "Мультитул готов: $MULTITOOL"
