@@ -114,22 +114,22 @@ dotfiles_run_upstream_installer() {
             # Dotfiles/profile install: copy configs only, no pacman/sudo/services.
             # Multitool already made backups; --skip-backup avoids duplicate prompts/backup tree.
             local -a cmd=(bash ./setup install-files -f --skip-backup)
+            local rc=0
             if is_interactive; then
                 set +e
                 (cd "$repo_dir" && "${cmd[@]}") 2>&1 | tee "$log"
-                local rc=${PIPESTATUS[0]}
+                rc=${PIPESTATUS[0]}
                 set -e
-                if [[ $rc -ne 0 ]]; then
-                    err "$(t dotfiles_upstream_failed "$profile") (log: $log, rc=$rc)"
-                    return 1
-                fi
             else
-                if ! (cd "$repo_dir" && "${cmd[@]}") >"$log" 2>&1; then
-                    err "$(t dotfiles_upstream_failed "$profile")"
-                    tail -n 40 "$log" >&2 || true
-                    return 1
-                fi
-                tail -n 20 "$log" || true
+                set +e
+                (cd "$repo_dir" && "${cmd[@]}") >"$log" 2>&1
+                rc=$?
+                set -e
+                [[ $rc -eq 0 ]] && tail -n 20 "$log" || tail -n 60 "$log" >&2 || true
+            fi
+            if [[ $rc -ne 0 ]]; then
+                err "$(t dotfiles_upstream_failed "$profile") (log: $log, rc=$rc)"
+                return 1
             fi
             ;;
         caelestia)
