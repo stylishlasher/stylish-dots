@@ -16,16 +16,30 @@ apply_nvim_config() {
     [[ -d "$src" ]] || { err "Nvim preset not found: $preset"; return 1; }
     local dst="$HOME/.config/nvim"; stash_dir "$dst"; mkdir -p "$dst"
     cp -a "$src/." "$dst/"; normalize_paths "$dst"
+    if [[ "$preset" == "lazyvim-stylish" ]]; then
+        ensure_lazyvim_runtime || true
+    fi
     ok "$(t nvim_preset_applied "$preset")"
+}
+
+ensure_lazyvim_runtime() {
+    command -v nvim >/dev/null 2>&1 || return 0
+    local lazy_dir="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/lazy/lazy.nvim"
+    if [[ ! -d "$lazy_dir" ]]; then
+        info "Installing LazyVim/lazy.nvim runtime..."
+        git clone --filter=blob:none https://github.com/folke/lazy.nvim.git --branch=stable "$lazy_dir" || warn "lazy.nvim bootstrap failed"
+    fi
+    nvim --headless "+Lazy! sync" +qa >/dev/null 2>&1 || warn "LazyVim plugin sync failed (run :Lazy sync in nvim)"
 }
 
 action_install_neovim() {
     ensure_sudo || return 1
     case "$PLATFORM" in
-        arch) pkg_install neovim wl-clipboard ;;
-        debian) pkg_install neovim wl-clipboard || pkg_install neovim ;;
+        arch) pkg_install neovim wl-clipboard git ;;
+        debian) pkg_install neovim wl-clipboard git || pkg_install neovim git ;;
     esac
     apply_nvim_config "${1:-$NVIM_PRESET}" || true
+    [[ "${1:-$NVIM_PRESET}" == "lazyvim-stylish" ]] && ensure_lazyvim_runtime || true
     ok "$(t nvim_ready)"
 }
 
