@@ -138,13 +138,14 @@ dotfiles_run_upstream_installer() {
             fi
             ;;
         caelestia)
-            if [[ "$PLATFORM" == "arch" ]]; then
-                action_install_caelestia || return 1
-                return 0
+            # Full system install: Caelestia CLI from AUR, then upstream installer.
+            if [[ "$PLATFORM" != "arch" ]]; then
+                warn "$(t caelestia_arch_only)"
+                info "$(t caelestia_debian_hint)"
+                return 1
             fi
-            warn "$(t caelestia_arch_only)"
-            info "$(t caelestia_debian_hint)"
-            return 1
+            require_module actions/extras.sh
+            action_install_caelestia || return 1
             ;;
         serpantinum)
             warn "Serpantinum installer is external; run its official installer, then apply themes from config/themes."
@@ -166,8 +167,12 @@ dotfiles_apply_profile_config() {
         mango) action_apply_mango ;;
         stylish-dots) action_apply_stylish "$NVIM_PRESET" ;;
         caelestia)
-            # Caelestia upstream installer handles config; keep hook for local overrides if present.
-            if [[ -f "$CONFIGS_DIR/caelestia/install.sh" ]]; then bash "$CONFIGS_DIR/caelestia/install.sh"; else return 0; fi
+            if [[ -f "$CONFIGS_DIR/caelestia/install.sh" ]]; then
+                bash "$CONFIGS_DIR/caelestia/install.sh" || return 1
+            else
+                warn "Caelestia config payload not found in $CONFIGS_DIR/caelestia"
+                return 1
+            fi
             ;;
         serpantinum)
             # Themes/presets only; upstream installer is separate.
@@ -191,6 +196,7 @@ dotfiles_end4_post_install_fix() {
 action_install_dotfiles_profile() {
     local profile="${1:-$DOTFILES_PROFILE}"
     local assume_yes="${2:-}"
+    local mode="${3:-}" # --dotfiles-only: configs only, no package/system installers
     local name repo_dir=""
     name="$(dotfiles_profile_name "$profile")"
 
@@ -226,17 +232,22 @@ action_install_dotfiles_profile() {
             dotfiles_apply_profile_config mango || return 1
             ;;
         end-4|caelestia)
-            if ! repo_dir="$(dotfiles_clone_upstream "$profile")"; then
-                err "$(t dotfiles_upstream_failed "$profile")"
-                return 1
+            if [[ "$mode" == "--dotfiles-only" ]]; then
+                info "Dotfiles-only: skipping upstream/system installer for $profile; applying local config."
+                dotfiles_apply_profile_config "$profile" || { err "$(t dotfiles_upstream_failed "$profile")"; return 1; }
+            else
+                if ! repo_dir="$(dotfiles_clone_upstream "$profile")"; then
+                    err "$(t dotfiles_upstream_failed "$profile")"
+                    return 1
+                fi
+                if ! dotfiles_run_upstream_installer "$profile" "$repo_dir"; then
+                    return 1
+                fi
+                if [[ "$profile" == "end-4" ]]; then
+                    ok "$(t dotfiles_upstream_installed "$profile")"
+                fi
+                dotfiles_apply_profile_config "$profile" || warn "$(t dotfiles_upstream_failed "$profile")"
             fi
-            if ! dotfiles_run_upstream_installer "$profile" "$repo_dir"; then
-                return 1
-            fi
-            if [[ "$profile" == "end-4" ]]; then
-                ok "$(t dotfiles_upstream_installed "$profile")"
-            fi
-            dotfiles_apply_profile_config "$profile" || warn "$(t dotfiles_upstream_failed "$profile")"
             [[ "$profile" == "end-4" ]] && dotfiles_end4_post_install_fix || true
             ;;
     esac

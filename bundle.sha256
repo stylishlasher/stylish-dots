@@ -1,5 +1,77 @@
 # stylish-dots bundle v2
 # mode 644 config/bin/hackerlarp.config.example.json
+# mode 644 config/caelestia/.editorconfig
+# mode 644 config/caelestia/.github/CONTRIBUTING.md
+# mode 644 config/caelestia/.github/ISSUE_TEMPLATE/config.yml
+# mode 644 config/caelestia/.github/ISSUE_TEMPLATE/feature.yml
+# mode 644 config/caelestia/.github/ISSUE_TEMPLATE/issue.yml
+# mode 644 config/caelestia/.github/scopes.txt
+# mode 644 config/caelestia/.github/workflows/check-issue-title.yml
+# mode 644 config/caelestia/.github/workflows/check-pr-title.yml
+# mode 644 config/caelestia/.gitignore
+# mode 644 config/caelestia/.luacheckrc
+# mode 644 config/caelestia/.luarc.json
+# mode 644 config/caelestia/LICENSE
+# mode 644 config/caelestia/README.md
+# mode 644 config/caelestia/btop/btop.conf
+# mode 644 config/caelestia/fastfetch/config.jsonc
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/.gitignore
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/manifest.json
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/package-lock.json
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/package.json
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/src/extension.ts
+# mode 644 config/caelestia/firefox/caelestia-firefox-integration/tsconfig.json
+# mode 644 config/caelestia/firefox/init_firefox.sh
+# mode 644 config/caelestia/firefox/native_app/manifest.json
+# mode 644 config/caelestia/firefox/user.js
+# mode 644 config/caelestia/firefox/userChrome.css
+# mode 644 config/caelestia/fish/config.fish
+# mode 644 config/caelestia/fish/functions/fish_greeting.fish
+# mode 644 config/caelestia/foot/foot.ini
+# mode 644 config/caelestia/hypr/hyprland.lua
+# mode 644 config/caelestia/hypr/hyprland/animations.lua
+# mode 644 config/caelestia/hypr/hyprland/decoration.lua
+# mode 644 config/caelestia/hypr/hyprland/env.lua
+# mode 644 config/caelestia/hypr/hyprland/execs.lua
+# mode 644 config/caelestia/hypr/hyprland/general.lua
+# mode 644 config/caelestia/hypr/hyprland/gestures.lua
+# mode 644 config/caelestia/hypr/hyprland/group.lua
+# mode 644 config/caelestia/hypr/hyprland/input.lua
+# mode 644 config/caelestia/hypr/hyprland/keybinds.lua
+# mode 644 config/caelestia/hypr/hyprland/misc.lua
+# mode 644 config/caelestia/hypr/hyprland/rules.lua
+# mode 644 config/caelestia/hypr/scheme/default.lua
+# mode 644 config/caelestia/hypr/utils/functions.lua
+# mode 644 config/caelestia/hypr/utils/json.lua
+# mode 644 config/caelestia/hypr/variables.lua
+# mode 644 config/caelestia/manifest.toml
+# mode 644 config/caelestia/micro/settings.json
+# mode 644 config/caelestia/nvim/colors/caelestia.lua
+# mode 644 config/caelestia/nvim/lua/plugins/caelestia.lua
+# mode 644 config/caelestia/packages/caelestia-firefox-theme/PKGBUILD
+# mode 644 config/caelestia/packages/caelestia-firefox-theme/message.install
+# mode 644 config/caelestia/spicetify/Themes/caelestia/user.css
+# mode 644 config/caelestia/starship.toml
+# mode 644 config/caelestia/thunar/thunar-volman.xml
+# mode 644 config/caelestia/thunar/uca.xml
+# mode 644 config/caelestia/uwsm/env
+# mode 644 config/caelestia/uwsm/env-hyprland
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/.gitignore
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/.vscode/launch.json
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/.vscodeignore
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/caelestia-vscode-integration-1.2.0.vsix
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/package-lock.json
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/package.json
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/src/extension.ts
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/src/theme.ts
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/themes/caelestia.json
+# mode 644 config/caelestia/vscode/caelestia-vscode-integration/tsconfig.json
+# mode 644 config/caelestia/vscode/flags.conf
+# mode 644 config/caelestia/vscode/keybindings.json
+# mode 644 config/caelestia/vscode/settings.json
+# mode 644 config/caelestia/zed/keymap.json
+# mode 644 config/caelestia/zed/settings.json
+# mode 644 config/caelestia/zen/userChrome.css
 # mode 644 config/end4/environment.d/10-cursor.conf
 # mode 644 config/end4/gtk-3.0/settings.ini
 # mode 644 config/end4/gtk-4.0/settings.ini
@@ -351,6 +423,8 @@
 # mode 755 config/bin/mango-settings
 # mode 755 config/bin/quicknote
 # mode 755 config/bin/styletext
+# mode 755 config/caelestia/firefox/native_app/app.fish
+# mode 755 config/caelestia/install.sh
 # mode 755 config/end4/install.sh
 # mode 755 config/fish/config.fish
 # mode 755 config/mango/install.sh
@@ -380,6 +454,80 @@ bce659a5fbf86827189c01a78ba072ca9136a207ca66a69ea11354eec41ad3b6  config/bin/hac
 f9a9332dbf532906e654bb1ca43c3f4ac36b514a91e319977ef63bcc3dc8b8b5  config/bin/mango-settings
 febaa18ae610992e9d18705113ffbfec7c2c55d1d2ebfed0b2b8f785e0728803  config/bin/quicknote
 1d1e21d5900c553921ed8d0c03afffff603d46b370a734a250c557f43c624fee  config/bin/styletext
+8215f8f4d9845b881d7a3354e43c695af912c3a8f82a6f096ec0d91e8cfeda09  config/caelestia/.editorconfig
+b925376baca2ad12406eedf886aeba31a73b4240c3948a18da6ffa823bbe93d0  config/caelestia/.github/CONTRIBUTING.md
+1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb  config/caelestia/.github/ISSUE_TEMPLATE/config.yml
+2fb26f9c5fdd5f987623884b981e575b2ab8defb61ff1980df62c70ae02d3428  config/caelestia/.github/ISSUE_TEMPLATE/feature.yml
+13994a8c6acb40b920cd997358c7d4cceb62648d7713bef4e686fd3bef3a9f0e  config/caelestia/.github/ISSUE_TEMPLATE/issue.yml
+52d09685d016cc162ffddae9e0a4958c98fe0f1721821d42a6b80877b55d0552  config/caelestia/.github/scopes.txt
+d49a303f765ce31c22c3b7ae55485fc1764e3672a48bb5f3c02d5e181d3f68a5  config/caelestia/.github/workflows/check-issue-title.yml
+003dbe572d28e1465d3db917c47a8e783c18cc4d5e73c73b943ff5c13d1b30b8  config/caelestia/.github/workflows/check-pr-title.yml
+ff5268ae219b60dff06d457200b5d5c92edba2067b668d59dba49337ea30f7f0  config/caelestia/.gitignore
+15792a7d09e4f956aa40fa74671af5cbc3fc42c7e337278b686c754a2122757f  config/caelestia/.luacheckrc
+f8fa2a5cf2fad0843743ddf45bc881ea9ff687b3d166651758e49f7b6cabfdaf  config/caelestia/.luarc.json
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  config/caelestia/LICENSE
+636b697cf10e9e19cdf349df56b59e6c24e4cb865da58a28e4c83a5e140fb221  config/caelestia/README.md
+28c2fe68d8bb6bfb5cf570be681e3b044c7ce1ddfd3600f695cbc486bc014dfb  config/caelestia/btop/btop.conf
+4d4521022542ce6b3f81018bf3c9d0c51e4cefbdcf3c7aad1452081aa39d32cc  config/caelestia/fastfetch/config.jsonc
+e0b7e0b5a0d2a3af3a471fa1706e0abc69d07045fec310c59ce122e36913e90c  config/caelestia/firefox/caelestia-firefox-integration/.gitignore
+cf9b9e9e3ffab2433ee866ec92164d969ef1b9f964ae90aecd7db79d2488ea58  config/caelestia/firefox/caelestia-firefox-integration/manifest.json
+171118b1b21b6bb9051971cbeb166ff5613fe8504132d419fdc39c1832f25be5  config/caelestia/firefox/caelestia-firefox-integration/package-lock.json
+e6dea5a72fb2d28cee852f266e0288633e9df597882d98e815e57096094f6811  config/caelestia/firefox/caelestia-firefox-integration/package.json
+15bbc1e2021a11124de074d55c1d65c427edaf0192e347a3b74e81b1ffef8d6a  config/caelestia/firefox/caelestia-firefox-integration/src/extension.ts
+9e3550113e45a51883cf45c7ecb41e500a451164ba32b88aff41f82c7a8e5683  config/caelestia/firefox/caelestia-firefox-integration/tsconfig.json
+fb4386353fbc336da6e63be6d4f11befa992ba0a888dafa55fa1353fc0c21cbc  config/caelestia/firefox/init_firefox.sh
+34a8401b3dd2d9e753c7a5e36d6422637de3359826d42536206e60fe50ff792c  config/caelestia/firefox/native_app/app.fish
+5b3a48ee366f8de8e7e80c6900ef431e1905fc08aaad26c88a01e8e0cdd4f718  config/caelestia/firefox/native_app/manifest.json
+dde408a7d8fa73c395c1f0fbd600504c7b8a143ae74d64daed01dee4e320e07a  config/caelestia/firefox/user.js
+0d92fbc9bc6712850e891702934425eaf797671bdb2c026159b06e7283c450ef  config/caelestia/firefox/userChrome.css
+265b25ee0280150124d535d8596a9f2df3fe69405076e22f6936f53bd599bf25  config/caelestia/fish/config.fish
+f540f5280476d0e2795952281f8e668c15bddc593b7a49ca82fa812c8ef84f0d  config/caelestia/fish/functions/fish_greeting.fish
+f2c0262c2630f41ba4f2cfc22d4132b3e31ae1523fccba4314a23e7042c1fc7f  config/caelestia/foot/foot.ini
+5c79ce73e6772f0c0e4b54aa7ba35e70420928ef2ff785783a8d8d19e624b1e7  config/caelestia/hypr/hyprland.lua
+2ca023d2a7e8ae2a4c8dc854b3f0395a8d8e238d8df4103d6f2aebd35a84f4cc  config/caelestia/hypr/hyprland/animations.lua
+0bf760d748b5b8a6c76108deef0baa167450b561c955fb7731cd559438570858  config/caelestia/hypr/hyprland/decoration.lua
+68af37b2f19f9b29e5e53ae2347e7444dbae0a95f029b6e103a79d12b09ded5e  config/caelestia/hypr/hyprland/env.lua
+fd07e8bf1964862aa8f17d1e743c1945e811924ab2d19a19b5488868cfd317d6  config/caelestia/hypr/hyprland/execs.lua
+f9b229abc10bae4bcd6c7c9732b72a23def4a469dd38d0f476f0aed3e57d68de  config/caelestia/hypr/hyprland/general.lua
+c62c60854456d84529fcceb5ac9e687f0368993b84926133e144233a42a1783a  config/caelestia/hypr/hyprland/gestures.lua
+c3db452173a2437ea0d17d84f719cf89775b4df225006d3838801925718ea261  config/caelestia/hypr/hyprland/group.lua
+3dccdddc88d57fe1e9391b7e9553001922fc59c2d022b7b6aa5e35fa2f685d7b  config/caelestia/hypr/hyprland/input.lua
+0017726b0aeef4eb95122fbb568243213ed73644b18c82e2c573cc0bf0e81864  config/caelestia/hypr/hyprland/keybinds.lua
+67761bfd9bb20d8a0bcf300a836295361878cc22db5e2bd0acf4494e4efce688  config/caelestia/hypr/hyprland/misc.lua
+885d045a7cceb43162d8c04ac2c3fc5569e0ecaaaf81210e3c3cc63c28a4d644  config/caelestia/hypr/hyprland/rules.lua
+7bb389e3594fde54ce78f1f503710478493c6b07d0723229e5a2e2c961a750e1  config/caelestia/hypr/scheme/default.lua
+ee1540f730b1772c2c8263360da1a230c81afc740f4b08edc5ef7b770b83752c  config/caelestia/hypr/utils/functions.lua
+0eaccda57fabc0330736de25f45cf589821a42b5e0fe02e4e3125f7dc0bf2b7e  config/caelestia/hypr/utils/json.lua
+8a4cf0301a7aec78ee50e6c7a24057510b1b5870554f731abc5f1d7e3f87af8a  config/caelestia/hypr/variables.lua
+d43667608a93a51c94ff1b2fb73497fca7463a9237fc3146a9404187f739b0e7  config/caelestia/install.sh
+21d285b61e989bffe3f188e42c40fe6f2e7477d07637746620505a71ab8fc891  config/caelestia/manifest.toml
+8dfdb9313b5df2c0672061ff52076ee1b6698e78f2a604a8e59a31446febdb17  config/caelestia/micro/settings.json
+273da32c97938b7087c8e7029f1cbf3a8c97c741c224227441a1476a0bdee6d5  config/caelestia/nvim/colors/caelestia.lua
+5add06ee4c0297ced3a74da9f25f1f03c5a7470bf8d3cc815fde992207c1e357  config/caelestia/nvim/lua/plugins/caelestia.lua
+a0236699f9ad09c5c36d793ee2061cfd9976f75bd3838228b7e64e86f24b7166  config/caelestia/packages/caelestia-firefox-theme/PKGBUILD
+1c4fd730a05da9c58ac570b1dc6ee67d9518488e85b57e1706f2deb1071e725d  config/caelestia/packages/caelestia-firefox-theme/message.install
+a9f233e9a3d07fe5be90c8675957baeeaec99103ccfe44cdc3578b1f65ddc49a  config/caelestia/spicetify/Themes/caelestia/user.css
+bf1892410e5908ddf6a932e3aa56526797c0696e5d2bdaec0fc2a1345d16dc69  config/caelestia/starship.toml
+928d6b694b97fbb5a993dfe44d83351301271e0f19eb17f41b599d8f5e419b6e  config/caelestia/thunar/thunar-volman.xml
+b6406f32ee349e8c85494faa80ad5f94487327cfc03746ca15e0c7356142f358  config/caelestia/thunar/uca.xml
+97ac7dd848508f3e62191a427574d053514fb35e4a58a9ebd7e0b344f3813856  config/caelestia/uwsm/env
+829b5cabc80844a4aef445490e51806c4928a281fb56da34ff05cc76ddcc1525  config/caelestia/uwsm/env-hyprland
+9741a6ddd8abb4d22efa14eb0a2749596417ceb0b47a875b74454ab7a15dc5b9  config/caelestia/vscode/caelestia-vscode-integration/.gitignore
+7f0de566c12395a5a1d9f27667fd44e99bcbc224ad4596cadd31fa2d7749d1f3  config/caelestia/vscode/caelestia-vscode-integration/.vscode/launch.json
+0c0665eb81f26908c0806b53344552fd5e0d38e9a30682faf51d5f74d93cd0ce  config/caelestia/vscode/caelestia-vscode-integration/.vscodeignore
+88ed74a0e6c5ac261dbbc66ae8a1721b9d307d19a18948c68ddb85d471a979fb  config/caelestia/vscode/caelestia-vscode-integration/caelestia-vscode-integration-1.2.0.vsix
+93b83bc709f712edfd12af4f30a54e6ae3933740ddd2213c31f0412ccc709ec2  config/caelestia/vscode/caelestia-vscode-integration/package-lock.json
+caa27575b03b00d222f71d5819720cdb955b8ea8642d15322f5548a6c979839e  config/caelestia/vscode/caelestia-vscode-integration/package.json
+472d8f6d39e79f523b81a281ec21b025745388822a52251655c5619f6b7b214a  config/caelestia/vscode/caelestia-vscode-integration/src/extension.ts
+9b8905cb58a67b9c5552a2536a6da7369c421cf5b836e239a43c81f064c3ea5c  config/caelestia/vscode/caelestia-vscode-integration/src/theme.ts
+e302cf347bb8783606c186d8197e0dadf4a096eb0cb7aa6fc1b22115048bba8a  config/caelestia/vscode/caelestia-vscode-integration/themes/caelestia.json
+be20d422b97d88187d187eb8367a7860c45c5dcfddade96a9f2e4381474517fc  config/caelestia/vscode/caelestia-vscode-integration/tsconfig.json
+6d1557e4c9edfc73a61dc210dcfbc4402acfae7eadd00b14479af343e2c04a15  config/caelestia/vscode/flags.conf
+56ef2fc9f936e3a133829a9c268ef13dacdb9cf41e0af822cafeb8b315d8e9b5  config/caelestia/vscode/keybindings.json
+ae2926b5bfc827c0a9bd5dcc2a6e46bda3e1b4c6efee39dd3417b0af23629577  config/caelestia/vscode/settings.json
+0b04112533cc191c2a1f626d172c014d05d6a55a2af961f27588d5ccf54f45fd  config/caelestia/zed/keymap.json
+b38385df06e138b51de3954e7798bc829d810b7e415d85a261f52a6215c63c54  config/caelestia/zed/settings.json
+3553d38e0fffb31a8e795e051544c83bc20943ffedf63ab04cf4c547bc42be11  config/caelestia/zen/userChrome.css
 eb61b501d3e6d3730572db85abad3f556154c2322a0fbce5b37d9fcae76ebe76  config/end4/environment.d/10-cursor.conf
 698817a15e4d9b735492230cb785b2d5bfd2d1d51705c9d334b767cba9e9b06b  config/end4/gtk-3.0/settings.ini
 698817a15e4d9b735492230cb785b2d5bfd2d1d51705c9d334b767cba9e9b06b  config/end4/gtk-4.0/settings.ini
@@ -720,12 +868,12 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
 a0f0452f6aeee611f15132bf2dd9ff71f0e737ea686b74dff39beeb112698840  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-bb957905a8921ac1bb820e804fe74e095631964e8d37bffda8faab47d92f432b  modules/actions/dotfiles.sh
+c6bbd6ff426386e3ce663af7458621bba50df4720d949a3c70e172fb3e89ff47  modules/actions/dotfiles.sh
 2f75abd542402cce0910e41891298bc2be0537441a3a4e8f644e3b7de033b8ba  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
 12a00f1bbb18efa1639098c6717834154f60773bbf6190c4e2dce4756c57dedd  modules/actions/flatpak.sh
-b482b18f6bc41f1150a4b9ba2b232cba17106eec83d224cb58f717e33de11f6a  modules/actions/interactive.sh
+cf7a0469b910f6dea9b872a4007e7e684105c40646643574169c77cfea67c27e  modules/actions/interactive.sh
 92fa26439b919359162336207042889a40b9f148d3b3e2d0e898bd545cb7964e  modules/actions/media.sh
 d8266ead3ef213f86d13b9ef4469d3b1fe7e09f15ab9dfb72f3192762f17dd3b  modules/actions/neovim.sh
 fbdaf87a4b04d01fb4e47d9fe5a47e8b976a752f78e4e75fd07361974b02ba65  modules/actions/network.sh

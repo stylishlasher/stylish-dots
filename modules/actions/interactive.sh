@@ -238,15 +238,19 @@ action_install_dotfiles_only() {
             ;;
         *) NVIM_PRESET="" ;;
     esac
-    action_install_dotfiles_profile "$profile_id" --yes || { warn "profile failed"; return 1; }
+    action_install_dotfiles_profile "$profile_id" --yes --dotfiles-only || { warn "profile failed"; return 1; }
     case "$ff_choice" in
         1|2|3|4|5)
-            require_module actions/fetches.sh
             local p; case "$ff_choice" in 1) p=mine;; 2) p=default;; 3) p=micro;; 4) p=stylish;; 5) p=universal;; esac
-            action_copy_fastfetch_preset "$p" || warn "fastfetch config failed"
+            if [[ "$profile_id" == "caelestia" && "$p" == "mine" ]]; then
+                info "Caelestia profile uses its bundled fastfetch config; skipping 'mine' override."
+            else
+                require_module actions/fetches.sh
+                action_copy_fastfetch_preset "$p" || warn "fastfetch config failed"
+            fi
             ;;
     esac
-    if [[ "$profile_id" != "stylish-dots" && ( "$nvim_choice" == "1" || "$nvim_choice" == "2" ) ]]; then
+    if [[ "$profile_id" != "stylish-dots" && "$profile_id" != "caelestia" && ( "$nvim_choice" == "1" || "$nvim_choice" == "2" ) ]]; then
         require_module actions/neovim.sh
         apply_nvim_config "$NVIM_PRESET" || warn "nvim config failed"
     fi
