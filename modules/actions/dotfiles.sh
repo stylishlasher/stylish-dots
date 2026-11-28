@@ -147,7 +147,7 @@ dotfiles_apply_profile_config() {
     local profile="$1"
     resolve_configs || return 1
     case "$profile" in
-        end-4) action_apply_end4 ;;
+        end-4) apply_end4_config ;;
         mango) action_apply_mango ;;
         stylish-dots) action_apply_stylish "$NVIM_PRESET" ;;
         caelestia)
@@ -227,6 +227,8 @@ apply_mango_config() {
     fi
     err "MangoWC config not found ($CONFIGS_DIR/mango/install.sh)"; return 1
 }
+
+action_apply_end4() { apply_end4_config "$@"; }
 
 apply_end4_config() {
     resolve_configs || return 1
