@@ -173,6 +173,7 @@
 # mode 644 config/darkshadowshell/config/waybar/scripts/style.css
 # mode 644 config/darkshadowshell/config/waybar/style.css
 # mode 644 config/darkshadowshell/config/waybar/ws-active.css
+# mode 644 config/darkshadowshell/hyprland.lua
 # mode 644 config/darkshadowshell/lua/rice-desktop.lua
 # mode 644 config/darkshadowshell/lua/rice-guard.lua
 # mode 644 config/darkshadowshell/lua/rice-infinite.lua
@@ -819,6 +820,7 @@
 # mode 644 config/macshell/MacShell/tintcard.frag.qsb
 # mode 644 config/macshell/hypr-macshell/.gitkeep
 # mode 644 config/macshell/hypr-macshell/75-apple-emoji.conf
+# mode 644 config/macshell/hyprland.lua
 # mode 644 config/mako/config
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
@@ -1548,7 +1550,8 @@ c0b3464e5928831fddc02cc51b33bcbe499a3382e0f5df6c3c8f432506468228  config/darksha
 679e673e4412afc06313077f4fc2a5e58de5bd65e609f30713fe826d5378981e  config/darkshadowshell/config/waybar/scripts/style.css
 d527b326db8cbb36a1bd2e02914b96f8747d293c0eca8501c26af125ab7aeb90  config/darkshadowshell/config/waybar/style.css
 b9068acf83293166d51a194ecef85d1051f6dc44f2c9ffd79949a176369d7fb3  config/darkshadowshell/config/waybar/ws-active.css
-28c2f6a197bd3ec20b5380cc07c5b7b39513d9f4ac9a4a845f706ac72ccc0f12  config/darkshadowshell/install.sh
+41a06b30c169f54d262323cdbd8169fe0a60389f7e178860524d2adb4c36b274  config/darkshadowshell/hyprland.lua
+8912e2937e011b2575c59d74f895904871c4a5412e41233008da17d767039f36  config/darkshadowshell/install.sh
 bec9cb1f09cc0bb0f9a0fbce2d9a2576eef0d1634a7be9c7bd657021298edefe  config/darkshadowshell/lua/rice-desktop.lua
 da5cffd4488848ec849b570d14fcf21ae8a461df8b27bd16e963e02a8906e30d  config/darkshadowshell/lua/rice-guard.lua
 321b30dce14e42baf83dc16cb58098d9a20888e374bca391804b39367d4ba06c  config/darkshadowshell/lua/rice-infinite.lua
@@ -2226,7 +2229,8 @@ de2c652e00e35a1b37c0ee04f6424f407309b86e0f1391bb81acc131d668ee03  config/macshel
 da592ffb14097fee3739184ac26488e2fbf5c3773b3a59c852c5826a6f29589b  config/macshell/hypr-macshell/scripts/macshell-setwall.sh
 06adb78309638b37ffb3b6323fb3f6c1e4b48a5c7a5743ef0f6c8902f2307ed5  config/macshell/hypr-macshell/scripts/macshell-wallpaper.sh
 abceb68d3a7d99fa4a8a6b1a817e49a3ea353b3baa7f1f1e32ed344db61ee073  config/macshell/hypr-macshell/scripts/macshell-wallpause.sh
-ab9ffde0d1f3fbf0ced7a6b7111d3ffa439da7d63b71cdc7aabb1871b98eaa8f  config/macshell/install.sh
+585a11f98acba633a120adc8f95f47924a376722176d312566f47ec12bd2f1d4  config/macshell/hyprland.lua
+5d2393276086b3f162deac6a4542c45b4241dc39dfb13225bcc46745997eccce  config/macshell/install.sh
 2f9bbce8b03d81fa7c657edf60d21544d2cc5e79aa026c578284c5a8a4f7adb0  config/mako/config
 f58e1f37e64bcca820a45d4a108cc809416d490ef192c94f74ec6f3bb2411b53  config/mango/config.conf
 088a3b204c9d26ee359016deeb9b7062ff3f823a40ddae708bcdb9a00a8066ba  config/mango/dock-apps.list
@@ -2511,7 +2515,7 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
 ae79686a54f15fa2d1365792910e7571fc65417249c0f3ef7c8ab9a4e1c3e3c8  modules/actions/dotfiles.sh
-2f75abd542402cce0910e41891298bc2be0537441a3a4e8f644e3b7de033b8ba  modules/actions/extras.sh
+24f8a2210b1d45f65922cef8c89b01303364795f425fe2d91a3a4703b67c1ae1  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
 12a00f1bbb18efa1639098c6717834154f60773bbf6190c4e2dce4756c57dedd  modules/actions/flatpak.sh

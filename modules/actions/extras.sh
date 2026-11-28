@@ -200,26 +200,56 @@ action_setup_monitors() {
     elif has xrandr; then backend=xrandr
     else warn "$(t monitors_no_tool)"; return 1; fi
 
-    local parsed out mode rate lines=""
+    local parsed out mode rate lines="" lua_lines=""
     case "$backend" in
         hypr)
-            parsed="$(hyprctl monitors all | awk '
-                /^Monitor / {o=$2}
-                /availableModes:/ {
-                    for(i=2;i<=NF;i++){ m=$i; sub(/^.*@/,"",m); sub(/Hz.*$/,"",m); if(m+0>hz){hz=m+0; best=$i} }
-                    if(best!=""){print o " " best; hz=0; best=""}
-                }')"
+            parsed="$(hyprctl monitors all -j 2>/dev/null | python3 -c '
+import json, sys, re
+try:
+    mons = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+for m in mons:
+    name = m.get("name", "")
+    w = m.get("width", 0); h = m.get("height", 0)
+    rr = float(m.get("refreshRate", 0) or 0)
+    maxrr = rr
+    for am in m.get("availableModes", []):
+        mm = re.match(r"(\d+)x(\d+)@([\d.]+)Hz", str(am))
+        if not mm: continue
+        aw, ah, ar = int(mm.group(1)), int(mm.group(2)), float(mm.group(3))
+        if aw == w and ah == h and ar > maxrr:
+            maxrr = ar
+    mode = f"{w}x{h}@{int(round(maxrr))}" if w and h and maxrr else "highrr"
+    print(f"{name}\t{mode}")
+' 2>/dev/null || true)"
+            if [[ -z "$parsed" ]]; then
+                parsed="$(hyprctl monitors all | awk '
+                    /^Monitor / {o=$2}
+                    /availableModes:/ {
+                        for(i=2;i<=NF;i++){ m=$i; sub(/^.*@/,"",m); sub(/Hz.*$/,"",m); if(m+0>hz){hz=m+0; best=$i} }
+                        if(best!=""){print o "\t" best; hz=0; best=""}
+                    }')"
+            fi
             [[ -n "$parsed" ]] || { warn "$(t monitors_none)"; return 1; }
-            while read -r out mode; do
+            while IFS=$'\t' read -r out mode; do
                 [[ -n "$out" ]] || continue
-                hyprctl keyword monitor "$out, highrr, auto, 1" || warn "$(t monitor_set_failed "$out")"
-                lines+="monitor = $out, highrr, auto, 1"$'\n'
+                [[ -n "$mode" ]] || mode="highrr"
+                hyprctl keyword monitor "$out, $mode, auto, 1" || warn "$(t monitor_set_failed "$out")"
+                lines+="monitor = $out, $mode, auto, 1"$'\n'
+                lua_lines+="hl.monitor({ output = \"$out\", mode = \"$mode\", position = \"auto\", scale = \"auto\" })"$'\n'
                 info "$(t monitor_detected "$out" "$mode")"
             done <<< "$parsed"
-            local conf="$HOME/.config/hypr/monitors.conf"
+            local conf="$HOME/.config/hypr/monitors.conf" luaf="$HOME/.config/hypr/monitors.lua"
             mkdir -p "${conf%/*}" || return 1
-            stash_dir "$conf" || return 1
+            stash_dir "$conf" || true
             printf '%s' "$lines" > "$conf"
+            stash_dir "$luaf" || true
+            printf '%s\n' "-- stylish-dots monitors (generated)" "$lua_lines" > "$luaf"
+            if [[ -f "$HOME/.config/hypr/hyprland.lua" ]] && ! grep -q 'monitors.lua\|stylish-dots monitors' "$HOME/.config/hypr/hyprland.lua"; then
+                # keep user config intact; file is available for manual require
+                info "Hyprland Lua: monitor preset written to $luaf (add require('monitors') or copy hl.monitor lines if desired)."
+            fi
             info "$(t monitors_hypr_hint "$conf")"
             ;;
         wlr)

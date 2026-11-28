@@ -39,10 +39,12 @@ if [ -d "$SRC/config/hypr" ]; then
     [ -e "$f" ] || continue
     base="$(basename "$f")"
     if [ "$base" = "hyprland.lua" ] || [ "$base" = "hyprland-gui.lua" ] || [ "$base" = "hyprlock.conf" ] || [ "$base" = "hypridle.conf" ]; then
+      srcf="$f"
+      [ "$base" = "hyprland.lua" ] && [ -f "$SRC/hyprland.lua" ] && srcf="$SRC/hyprland.lua"
       if [ "$FULL" = "1" ] || [ ! -e "$HOME/.config/hypr/$base" ]; then
-        cfile "$f" "$HOME/.config/hypr/$base" "config/hypr/$base"
+        cfile "$srcf" "$HOME/.config/hypr/$base" "config/hypr/$base"
       else
-        cfile "$f" "$HOME/.config/hypr/$base.darkshadowshell-example" "config/hypr/$base.darkshadowshell-example"
+        cfile "$srcf" "$HOME/.config/hypr/$base.darkshadowshell-example" "config/hypr/$base.darkshadowshell-example"
         echo "kept existing: ~/.config/hypr/$base (example: $base.darkshadowshell-example)"
       fi
     else

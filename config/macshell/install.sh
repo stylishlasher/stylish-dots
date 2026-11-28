@@ -18,10 +18,22 @@ cdir "$SRC/hypr-macshell" "$HOME/.config/hypr-macshell" "hypr-macshell"
 # optional greeter assets for later --login-screen setup
 [ -d "$SRC/MacGreeter" ] && mkdir -p "$HOME/.local/share/macshell/MacGreeter" && cp -a "$SRC/MacGreeter/." "$HOME/.local/share/macshell/MacGreeter/"
 
-# integrate hyprland lua module if user has hyprland.lua
+# install generic Hyprland preset as example, or apply if requested / missing
 HL="$HOME/.config/hypr/hyprland.lua"
+PRESET="$SRC/hyprland.lua"
 MARK="-- >>> MacShell module (added by install.sh) >>>"
-if [ -f "$HL" ] && ! grep -qF -- "$MARK" "$HL"; then
+if [ -f "$PRESET" ]; then
+  if [ "${MACSHELL_APPLY_HYPR_PRESET:-0}" = "1" ] || [ ! -f "$HL" ]; then
+    cfile "$PRESET" "$HL" "hypr/hyprland.lua"
+    echo "installed: MacShell Hyprland preset ($HL)"
+  else
+    cfile "$PRESET" "$HOME/.config/hypr/hyprland.macshell-example.lua" "hypr/hyprland.macshell-example.lua"
+    echo "kept existing: $HL (example: hyprland.macshell-example.lua)"
+  fi
+fi
+
+# integrate hyprland lua module if user kept custom config without MacShell autostart
+if [ -f "$HL" ] && ! grep -qF -- "$MARK" "$HL" && ! grep -q "macshell-start" "$HL"; then
   bk "$HL" "hypr/hyprland.lua"
   cat >> "$HL" <<'LUA'
 
