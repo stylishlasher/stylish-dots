@@ -112,7 +112,14 @@ dotfiles_run_upstream_installer() {
             chmod +x "$installer" 2>/dev/null || true
             local log="$WORK_DIR/upstream-end4.log"
             if is_interactive; then
-                (cd "$repo_dir" && bash ./setup install) || return 1
+                set +e
+                (cd "$repo_dir" && bash ./setup install) 2>&1 | tee "$log"
+                local rc=${PIPESTATUS[0]}
+                set -e
+                if [[ $rc -ne 0 ]]; then
+                    err "$(t dotfiles_upstream_failed "$profile") (log: $log, rc=$rc)"
+                    return 1
+                fi
             else
                 if ! (cd "$repo_dir" && bash ./setup install --force --skip-sysupdate) >"$log" 2>&1; then
                     err "$(t dotfiles_upstream_failed "$profile")"
