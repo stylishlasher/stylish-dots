@@ -31,6 +31,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd([[sh -c 'w=$(find ~/Pictures ~/Wallpapers -maxdepth 3 -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.webp" \) 2>/dev/null | head -1); [ -n "$w" ] && awww img --transition-type none "$w"']])
     hl.exec_cmd("sh ~/.config/quickshell/MacLock/enable-sleep-lock.sh")
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
+    hl.exec_cmd("$HOME/.local/bin/border-sync")
 end)
 
 -------------------------------

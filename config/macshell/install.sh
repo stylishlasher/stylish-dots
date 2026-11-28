@@ -42,6 +42,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("sh ~/.config/quickshell/MacLock/enable-sleep-lock.sh")
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
+    hl.exec_cmd("$HOME/.local/bin/border-sync")
 end)
 local qs = "qs -c MacShell ipc call "
 hl.bind("SUPER + Z",          hl.dsp.exec_cmd(qs .. "settings toggle"))
@@ -55,6 +56,22 @@ hl.bind("SUPER + L",          hl.dsp.exec_cmd("sh ~/.config/quickshell/MacLock/l
 -- <<< MacShell module <<<
 LUA
   echo "installed: MacShell Hyprland module in $HL"
+fi
+
+# matugen border sync (Hyprland active border follows wallpaper)
+cdir "$SRC/matugen" "$HOME/.config/matugen" "matugen"
+mkdir -p "$HOME/.local/bin"
+cfile "$SRC/bin/border-sync" "$HOME/.local/bin/border-sync" "local/bin/border-sync" "755"
+# merge hyprborder template into existing matugen config
+if [ -f "$HOME/.config/matugen/config.toml" ] && ! grep -q 'border-colors.txt' "$HOME/.config/matugen/config.toml"; then
+  cat >> "$HOME/.config/matugen/config.toml" <<'TOML'
+
+[templates.hyprborder]
+input_path = '~/.config/matugen/templates/hyprland-border-colors.txt'
+output_path = '~/.config/hypr/border-colors.txt'
+post_hook = '$HOME/.local/bin/border-sync'
+TOML
+  echo "installed: matugen hyprborder template"
 fi
 
 chmod +x "$HOME/.config/hypr-macshell/scripts/"* 2>/dev/null || true

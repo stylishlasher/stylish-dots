@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Sync Hyprland active border from matugen-generated colors.
+f="$HOME/.config/hypr/border-colors.txt"
+[ -f "$f" ] || exit 0
+c1=$(sed -n 1p "$f" | tr -d '# \r\n')
+c2=$(sed -n 2p "$f" | tr -d '# \r\n')
+for c in "$c1" "$c2"; do [[ "$c" =~ ^[0-9a-fA-F]{6}$ ]] || exit 0; done
+hyprctl eval "hl.config({ general = { col = { active_border = { colors = {\"rgba(${c1}ff)\", \"rgba(${c2}ff)\"}, angle = 45 } } } })" >/dev/null 2>&1 || true

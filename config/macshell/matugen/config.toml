@@ -1,0 +1,6 @@
+[config]
+
+[templates.hyprborder]
+input_path = '~/.config/matugen/templates/hyprland-border-colors.txt'
+output_path = '~/.config/hypr/border-colors.txt'
+post_hook = '$HOME/.local/bin/border-sync'

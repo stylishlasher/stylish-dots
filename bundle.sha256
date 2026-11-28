@@ -822,6 +822,8 @@
 # mode 644 config/macshell/hypr-macshell/.gitkeep
 # mode 644 config/macshell/hypr-macshell/75-apple-emoji.conf
 # mode 644 config/macshell/hyprland.lua
+# mode 644 config/macshell/matugen/config.toml
+# mode 644 config/macshell/matugen/templates/hyprland-border-colors.txt
 # mode 644 config/mako/config
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
@@ -1244,6 +1246,7 @@
 # mode 755 config/macshell/MacShell/fixfont.py
 # mode 755 config/macshell/MacShell/genius-lyrics.py
 # mode 755 config/macshell/MacShell/macshell-update
+# mode 755 config/macshell/bin/border-sync
 # mode 755 config/macshell/hypr-macshell/scripts/macshell-dynwall.sh
 # mode 755 config/macshell/hypr-macshell/scripts/macshell-gaming.sh
 # mode 755 config/macshell/hypr-macshell/scripts/macshell-make-sounds.py
@@ -2223,6 +2226,7 @@ f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46  config/macshel
 9ccfd70618a02af05262f7b865244c37dc51f66e6134f9d634fd1465b2320026  config/macshell/MacShell/shell.qml
 fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5  config/macshell/MacShell/tintcard.frag
 7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c  config/macshell/MacShell/tintcard.frag.qsb
+755e2ee00327c8f66a4cc2625851609439d0814629256f70e23be7c94d1a7def  config/macshell/bin/border-sync
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/macshell/hypr-macshell/.gitkeep
 150d9a73b175e4704169d1b89c6230f3a59a09f63c9a646c296ec46f02bbd675  config/macshell/hypr-macshell/75-apple-emoji.conf
 ff4d7b1eb89cebc3c5669efd4909835289357d04f49b8ac206f22bd84b8bc447  config/macshell/hypr-macshell/scripts/macshell-dynwall.sh
@@ -2231,8 +2235,10 @@ de2c652e00e35a1b37c0ee04f6424f407309b86e0f1391bb81acc131d668ee03  config/macshel
 da592ffb14097fee3739184ac26488e2fbf5c3773b3a59c852c5826a6f29589b  config/macshell/hypr-macshell/scripts/macshell-setwall.sh
 06adb78309638b37ffb3b6323fb3f6c1e4b48a5c7a5743ef0f6c8902f2307ed5  config/macshell/hypr-macshell/scripts/macshell-wallpaper.sh
 abceb68d3a7d99fa4a8a6b1a817e49a3ea353b3baa7f1f1e32ed344db61ee073  config/macshell/hypr-macshell/scripts/macshell-wallpause.sh
-4676da83471522a79547c2c84fbe3ea3d7deb1fdb8e8573a5889a4d2964142cc  config/macshell/hyprland.lua
-5d2393276086b3f162deac6a4542c45b4241dc39dfb13225bcc46745997eccce  config/macshell/install.sh
+a851b93cb37b488ed5910cccfb035c8d6784bda780b37450176def05a88c8ae2  config/macshell/hyprland.lua
+b9f934932935b52bb1471aced386e6a4b2f4f85562c13f084ceeb189b34b29ba  config/macshell/install.sh
+b924ce1fff57eb70febea1c6d5eba8f410eeacb67364208dd264fd454b4fe53e  config/macshell/matugen/config.toml
+2ce5aeb0bf4ceb5d214b424cd08ed05dc5077bd789626714d2deeee61cf1f02c  config/macshell/matugen/templates/hyprland-border-colors.txt
 2f9bbce8b03d81fa7c657edf60d21544d2cc5e79aa026c578284c5a8a4f7adb0  config/mako/config
 f58e1f37e64bcca820a45d4a108cc809416d490ef192c94f74ec6f3bb2411b53  config/mango/config.conf
 088a3b204c9d26ee359016deeb9b7062ff3f823a40ddae708bcdb9a00a8066ba  config/mango/dock-apps.list
