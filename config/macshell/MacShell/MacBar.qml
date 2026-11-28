@@ -4722,6 +4722,7 @@ Scope {
         root.wpAppliedPair = p;
         wpApplyProc.command = ["sh", "-c", root.awwwScript, "sh", p];  // the real desktop wallpaper, through awww
         wpApplyProc.running = true;
+        root.wpRunMatugen(p);
     }
     onWallpaperAppearanceChanged: wpApplyAppearance()
     onDarkModeChanged: if (wallpaperAppearance === "auto") wpApplyAppearance()
@@ -4734,6 +4735,14 @@ Scope {
         if (p) { wpPairLight = p.light; wpPairDark = p.dark; wpApplyAppearance(); }
     }
     Timer { interval: 2500; running: true; onTriggered: root.wpApplyAppearance() }
+
+    function wpRunMatugen(path) {
+        if (!path || root.wpIsVideo(path)) return;
+        matugenProc.running = false;
+        matugenProc.command = ["sh", "-c", 'command -v matugen >/dev/null 2>&1 || exit 0; [ -f "$1" ] || exit 0; matugen image "$1" -m dark --source-color-index 0 >/dev/null 2>&1 || matugen image "$1" -m dark >/dev/null 2>&1 || true', "sh", path];
+        matugenProc.running = true;
+    }
+    Process { id: matugenProc }
 
     function wpApply(path) {
         var pair = wpPairOf(path);
@@ -4754,6 +4763,7 @@ Scope {
         var script = cmd !== "" ? root.stopVideoScript + "\n" + cmd.split("{}").join('"$1"') : root.awwwScript;
         wpApplyProc.command = ["sh", "-c", script, "sh", path];
         wpApplyProc.running = true;
+        root.wpRunMatugen(path);
     }
     // Wallpaper that survives a reboot: awww / mpvpaper start empty at login, so the shell puts the last choice back.
     // A picture is skipped when awww already shows it; light/dark pairs are handled by wpApplyAppearance.
