@@ -250,21 +250,23 @@ dotfiles_handle_quickshell_conflict() {
     local profile="$1"
     case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
     [[ "$PLATFORM" == "arch" ]] || return 0
-    command -v qs >/dev/null 2>&1 && return 0
+
+    pacman -Q quickshell >/dev/null 2>&1 && return 0
     pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1 || return 0
 
     echo
     echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
     echo -e "${RED}${BOLD}!!  quickshell conflict: illogical-impulse-quickshell-git is installed !!${NC}"
     echo -e "${RED}${BOLD}!!  It is used by end-4/illogical-impulse. Removing it may break it.  !!${NC}"
-    echo -e "${RED}${BOLD}!!  MacShell/DarkShadowShell need quickshell (qs) to run.            !!${NC}"
+    echo -e "${RED}${BOLD}!!  MacShell/DarkShadowShell can use existing qs, but repo quickshell !!${NC}"
+    echo -e "${RED}${BOLD}!!  package cannot be installed while the fork is present.            !!${NC}"
     echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
     echo
     if ! is_interactive; then
-        warn "Non-interactive: not removing illogical-impulse-quickshell-git automatically."
-        return 1
+        warn "Non-interactive: keeping illogical-impulse-quickshell-git; skipping repo quickshell package."
+        return 2
     fi
-    if confirm "Remove illogical-impulse-quickshell-git and install quickshell for $profile?"; then
+    if confirm "Remove illogical-impulse-quickshell-git and install repo quickshell for $profile?"; then
         ensure_sudo || return 1
         if sudo pacman -Rdd --noconfirm illogical-impulse-quickshell-git; then
             ok "Removed illogical-impulse-quickshell-git"
@@ -273,8 +275,8 @@ dotfiles_handle_quickshell_conflict() {
         warn "Failed to remove illogical-impulse-quickshell-git"
         return 1
     fi
-    warn "Keeping illogical-impulse-quickshell-git; quickshell may remain missing."
-    return 1
+    warn "Keeping illogical-impulse-quickshell-git; will use existing qs and skip repo quickshell package."
+    return 2
 }
 
 dotfiles_install_profile_deps() {
@@ -328,12 +330,17 @@ dotfiles_install_profile_deps() {
     ensure_sudo || { warn "Cannot get sudo; skipping dependency install. $profile may not launch."; return 0; }
 
     # end-4/illogical-impulse quickshell fork conflicts with repo quickshell.
-    dotfiles_handle_quickshell_conflict "$profile" || true
+    local qs_conflict=0
+    dotfiles_handle_quickshell_conflict "$profile" || qs_conflict=$?
 
     info "Installing dependencies for $profile (${#pkgs[@]} packages)..."
     local -a failed=() missing_critical=()
     local p
     for p in "${pkgs[@]}"; do
+        if [[ "$p" == "quickshell" && "$qs_conflict" -eq 2 ]]; then
+            warn "Skipping repo quickshell package due to illogical-impulse-quickshell-git conflict."
+            continue
+        fi
         pkg_install "$p" || failed+=("$p")
     done
     if (( ${#failed[@]} )); then
