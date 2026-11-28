@@ -99,10 +99,26 @@ dotfiles_backup_profile() {
 
 dotfiles_backup_for_swap() {
     local profile="$1" p tpath
-    local -A seen=()
-    for p in "$profile" $(dotfiles_env_profiles); do
+    local -A seen=() own=()
+    # Always backup selected profile's own targets.
+    while IFS= read -r tpath; do
+        [[ -n "$tpath" ]] || continue
+        own["$tpath"]=1
+    done < <(dotfiles_backup_targets "$profile")
+
+    for tpath in "${!own[@]}"; do
+        [[ -n "${seen[$tpath]+x}" ]] && continue
+        seen[$tpath]=1
+        stash_dir "$tpath" || return 1
+    done
+
+    # For other profiles, back up only paths that overlap with selected profile targets.
+    # This avoids moving unrelated active configs (e.g. end-4 hyprland when installing macshell).
+    for p in $(dotfiles_env_profiles); do
+        [[ "$p" == "$profile" ]] && continue
         while IFS= read -r tpath; do
             [[ -n "$tpath" ]] || continue
+            [[ -n "${own[$tpath]+x}" ]] || continue
             [[ -n "${seen[$tpath]+x}" ]] && continue
             seen[$tpath]=1
             stash_dir "$tpath" || return 1
@@ -230,6 +246,37 @@ dotfiles_profile_deps_warn_banner() {
     echo
 }
 
+dotfiles_handle_quickshell_conflict() {
+    local profile="$1"
+    case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
+    [[ "$PLATFORM" == "arch" ]] || return 0
+    command -v qs >/dev/null 2>&1 && return 0
+    pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1 || return 0
+
+    echo
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo -e "${RED}${BOLD}!!  quickshell conflict: illogical-impulse-quickshell-git is installed !!${NC}"
+    echo -e "${RED}${BOLD}!!  It is used by end-4/illogical-impulse. Removing it may break it.  !!${NC}"
+    echo -e "${RED}${BOLD}!!  MacShell/DarkShadowShell need quickshell (qs) to run.            !!${NC}"
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo
+    if ! is_interactive; then
+        warn "Non-interactive: not removing illogical-impulse-quickshell-git automatically."
+        return 1
+    fi
+    if confirm "Remove illogical-impulse-quickshell-git and install quickshell for $profile?"; then
+        ensure_sudo || return 1
+        if sudo pacman -Rdd --noconfirm illogical-impulse-quickshell-git; then
+            ok "Removed illogical-impulse-quickshell-git"
+            return 0
+        fi
+        warn "Failed to remove illogical-impulse-quickshell-git"
+        return 1
+    fi
+    warn "Keeping illogical-impulse-quickshell-git; quickshell may remain missing."
+    return 1
+}
+
 dotfiles_install_profile_deps() {
     local profile="$1" mode="${2:-}" force="${3:-}"
     case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
@@ -279,6 +326,10 @@ dotfiles_install_profile_deps() {
     fi
 
     ensure_sudo || { warn "Cannot get sudo; skipping dependency install. $profile may not launch."; return 0; }
+
+    # end-4/illogical-impulse quickshell fork conflicts with repo quickshell.
+    dotfiles_handle_quickshell_conflict "$profile" || true
+
     info "Installing dependencies for $profile (${#pkgs[@]} packages)..."
     local -a failed=() missing_critical=()
     local p
@@ -293,7 +344,15 @@ dotfiles_install_profile_deps() {
         [[ -n "$c" ]] || continue
         cmd="$c"
         [[ "$c" == "quickshell" ]] && cmd="qs"
-        command -v "$cmd" >/dev/null 2>&1 || pkg_is_installed "$c" >/dev/null 2>&1 || missing_critical+=("$c")
+        if command -v "$cmd" >/dev/null 2>&1 || pkg_is_installed "$c" >/dev/null 2>&1; then
+            continue
+        fi
+        # illogical-impulse-quickshell-git provides qs; acceptable if present
+        if [[ "$c" == "quickshell" ]] && pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1; then
+            warn "Using illogical-impulse-quickshell-git (qs present). Repo quickshell not installed due to conflict."
+            continue
+        fi
+        missing_critical+=("$c")
     done < <(dotfiles_profile_deps_critical "$profile")
     if (( ${#missing_critical[@]} )); then
         echo
@@ -302,9 +361,9 @@ dotfiles_install_profile_deps() {
         echo -e "${RED}${BOLD}!! $profile WILL LIKELY NOT LAUNCH UNTIL THESE ARE INSTALLED.${NC}"
         echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
         warn "Install missing critical deps manually, then relogin/reload."
-    else
-        ok "Dependencies installed for $profile"
+        return 1
     fi
+    ok "Dependencies installed for $profile"
     return 0
 }
 
@@ -383,7 +442,13 @@ action_install_dotfiles_profile() {
 
     if is_interactive && [[ "$assume_yes" != "--yes" ]]; then
         warn "$(t dotfiles_backup_note)"
-        warn "Upstream installer may modify Hyprland/session config; backup/rollback is available."
+        if [[ "$profile" == "macshell" || "$profile" == "darkshadowshell" ]]; then
+            echo -e "${YELLOW}${BOLD}Notice:${NC} $name installs its own Quickshell config and Hyprland helper files."
+            echo -e "${YELLOW}It will backup only its own targets and overlapping paths, not your whole end-4/illogical-impulse setup.${NC}"
+            echo -e "${YELLOW}If you use illogical-impulse-quickshell-git, installer can ask to replace it with repo quickshell because they conflict.${NC}"
+        else
+            warn "Upstream installer may modify Hyprland/session config; backup/rollback is available."
+        fi
         confirm "$(t dotfiles_swap_confirm "$name")" || return 1
     fi
 
