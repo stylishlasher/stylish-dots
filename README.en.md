@@ -101,7 +101,7 @@ The **full interactive install** (menu option 1) is a four-step wizard: dotfiles
 | **Caelestia** | `caelestia-cli` from the AUR + `caelestia install` (Arch only; upstream picks components). |
 | **end-4 / illogical-impulse** | Applies my current config from `end4/` on top of an installed dots-hyprland. |
 | **MangoWC** | Applies MangoWC dotfiles from `config/mango/` with backup. |
-| **MacShell** | Dotfiles-only profile: Quickshell MacShell + MacLock from local `config/macshell/`, auto dependency install (Arch/Debian best-effort), backups. Upstream installer/greeter is not run automatically. Author: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
+| **MacShell** | Dotfiles-only profile: Quickshell MacShell + MacLock from local `config/macshell/`, auto dependency install with a big warning; you can opt out but shell may not launch (Arch/Debian best-effort), backups. Upstream installer/greeter is not run automatically. Author: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
 | **DarkShadowShell** | Dotfiles-only profile: configs/Quickshell/bin from `config/darkshadowshell/`, auto dependency install, backups. Conservative by default: existing `hyprland.lua/kitty/waybar/rofi/swaync/...` are kept and `.darkshadowshell-example` files are created; full replace with `DARKSHADOWSHELL_FULL=1`. Author: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell). |
 | **serpantinum** | Runs the external Serpantinum installer (via its own installer); themes/presets can be applied from `config/themes/`. |
 | **stylish-dots** | Applies my dotfiles: fish, Neovim preset, fastfetch preset, Rust 3D fetches. |

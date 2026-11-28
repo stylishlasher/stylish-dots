@@ -206,32 +206,102 @@ dotfiles_profile_deps_debian() {
     esac
 }
 
+dotfiles_profile_deps_critical() {
+    case "$1" in
+        macshell) printf '%s\n' quickshell hyprland hyprlock hypridle pipewire wireplumber ;;
+        darkshadowshell) printf '%s\n' quickshell hyprland hyprlock hypridle waybar swaync pipewire wireplumber ;;
+        *) return 0 ;;
+    esac
+}
+
+dotfiles_profile_deps_warn_banner() {
+    local profile="$1" name
+    name="$(dotfiles_profile_name "$profile")"
+    echo
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo -e "${RED}${BOLD}!!  WARNING: $name MAY NOT LAUNCH WITHOUT DEPENDENCIES            !!${NC}"
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo -e "${YELLOW}Profile:${NC} $name"
+    echo -e "${YELLOW}Critical deps (missing = likely broken/blank shell):${NC}"
+    local c; while IFS= read -r c; do [[ -n "$c" ]] && echo -e "  ${RED}*${NC} $c"; done < <(dotfiles_profile_deps_critical "$profile")
+    echo -e "${YELLOW}Also needed:${NC} Qt/Wayland modules, portals, audio, screenshots/clipboard, fonts, icons, tools."
+    echo -e "${RED}${BOLD}If you skip dependency installation, the profile config will be copied but the shell may NOT start.${NC}"
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo
+}
+
 dotfiles_install_profile_deps() {
-    local profile="$1"
-    [[ "${SKIP_PROFILE_DEPS:-0}" == "1" ]] && { info "Skipping dependency install for $profile (SKIP_PROFILE_DEPS=1)"; return 0; }
+    local profile="$1" mode="${2:-}" force="${3:-}"
     case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
-    ensure_sudo || return 1
+
+    if [[ "${SKIP_PROFILE_DEPS:-0}" == "1" || "${DOTFILES_SKIP_DEPS:-0}" == "1" ]]; then
+        dotfiles_profile_deps_warn_banner "$profile"
+        warn "Skipping dependency install for $profile (SKIP_PROFILE_DEPS/DOTFILES_SKIP_DEPS=1). Shell may not launch."
+        return 0
+    fi
+
     local -a pkgs=()
     case "$PLATFORM" in
-        arch)
-            mapfile -t pkgs < <(dotfiles_profile_deps_arch "$profile")
+        arch) mapfile -t pkgs < <(dotfiles_profile_deps_arch "$profile") ;;
+        debian) mapfile -t pkgs < <(dotfiles_profile_deps_debian "$profile") ;;
+        *)
+            dotfiles_profile_deps_warn_banner "$profile"
+            warn "Auto dependency install not supported for platform: $PLATFORM. Install dependencies manually."
+            return 0
             ;;
-        debian)
-            mapfile -t pkgs < <(dotfiles_profile_deps_debian "$profile")
-            ;;
-        *) warn "Auto dependency install not supported for platform: $PLATFORM"; return 0 ;;
     esac
     (( ${#pkgs[@]} )) || return 0
+
+    dotfiles_profile_deps_warn_banner "$profile"
+    info "Auto-install can install ${#pkgs[@]} packages for $profile ($PLATFORM, best-effort)."
+
+    if is_interactive && [[ "$force" != "--force" && "${DOTFILES_FORCE_DEPS:-0}" != "1" ]]; then
+        local ans=""
+        echo -e "${BOLD}${YELLOW}Install dependencies now? [Y/n]${NC}"
+        echo -e "${RED}Choose 'n' only if you know deps are already installed. Without them $profile may NOT launch.${NC}"
+        read -rp "> " ans || ans="y"
+        if [[ "$ans" =~ ^[Nn]$ ]]; then
+            echo
+            echo -e "${RED}${BOLD}*** YOU CHOSE TO SKIP DEPENDENCIES ***${NC}"
+            echo -e "${RED}${BOLD}*** $profile CONFIG WILL BE APPLIED, BUT IT MAY NOT LAUNCH ***${NC}"
+            echo -e "${RED}${BOLD}*** Install missing packages manually before logging in. ***${NC}"
+            echo
+            if confirm "Continue WITHOUT dependency installation?"; then
+                warn "Proceeding without dependency installation for $profile."
+                return 0
+            fi
+            info "Dependency installation accepted."
+        fi
+    elif [[ "$force" == "--force" || "${DOTFILES_FORCE_DEPS:-0}" == "1" ]]; then
+        info "Dependency installation confirmed."
+    else
+        info "Non-interactive mode: installing dependencies automatically."
+    fi
+
+    ensure_sudo || { warn "Cannot get sudo; skipping dependency install. $profile may not launch."; return 0; }
     info "Installing dependencies for $profile (${#pkgs[@]} packages)..."
-    # best effort: install in chunks, do not fail whole profile on optional package misses
-    local -a failed=()
+    local -a failed=() missing_critical=()
     local p
     for p in "${pkgs[@]}"; do
         pkg_install "$p" || failed+=("$p")
     done
     if (( ${#failed[@]} )); then
         warn "Some dependencies were not installed for $profile: ${failed[*]}"
-        warn "Profile config will still be applied; install missing deps manually."
+    fi
+    local c cmd
+    while IFS= read -r c; do
+        [[ -n "$c" ]] || continue
+        cmd="$c"
+        [[ "$c" == "quickshell" ]] && cmd="qs"
+        command -v "$cmd" >/dev/null 2>&1 || pkg_is_installed "$c" >/dev/null 2>&1 || missing_critical+=("$c")
+    done < <(dotfiles_profile_deps_critical "$profile")
+    if (( ${#missing_critical[@]} )); then
+        echo
+        echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+        echo -e "${RED}${BOLD}!! CRITICAL DEPENDENCIES STILL MISSING: ${missing_critical[*]}${NC}"
+        echo -e "${RED}${BOLD}!! $profile WILL LIKELY NOT LAUNCH UNTIL THESE ARE INSTALLED.${NC}"
+        echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+        warn "Install missing critical deps manually, then relogin/reload."
     else
         ok "Dependencies installed for $profile"
     fi
@@ -318,7 +388,31 @@ action_install_dotfiles_profile() {
     fi
 
     if [[ "$mode" != "--dotfiles-only" ]]; then
-        dotfiles_install_profile_deps "$profile" || warn "Dependency install had issues for $profile"
+        dotfiles_install_profile_deps "$profile" "$mode" || warn "Dependency install had issues for $profile"
+    else
+        case "$profile" in
+            macshell|darkshadowshell)
+                if is_interactive; then
+                    dotfiles_profile_deps_warn_banner "$profile"
+                    echo -e "${RED}${BOLD}Dotfiles-only mode skips packages, but $profile needs dependencies to launch.${NC}"
+                    if confirm "Install required dependencies now? (recommended)"; then
+                        dotfiles_install_profile_deps "$profile" "$mode" --force || warn "Dependency install had issues for $profile"
+                    else
+                        echo
+                        echo -e "${RED}${BOLD}**********************************************************************${NC}"
+                        echo -e "${RED}${BOLD}*  DEPENDENCIES NOT INSTALLED - $profile MAY NOT LAUNCH             *${NC}"
+                        echo -e "${RED}${BOLD}*  Config files will be applied, but missing packages can cause       *${NC}"
+                        echo -e "${RED}${BOLD}*  a blank screen, missing shell, or startup failure.                 *${NC}"
+                        echo -e "${RED}${BOLD}**********************************************************************${NC}"
+                        echo
+                        warn "Continuing without dependencies for $profile."
+                    fi
+                else
+                    dotfiles_profile_deps_warn_banner "$profile"
+                    warn "Dotfiles-only non-interactive: dependencies not installed for $profile; it may not launch."
+                fi
+                ;;
+        esac
     fi
     dotfiles_backup_for_swap "$profile" || return 1
 

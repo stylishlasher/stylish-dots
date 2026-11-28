@@ -141,7 +141,14 @@ action_full_interactive() {
     [[ -n "$nvim_preset" ]] && echo "  - Neovim: $nvim_preset"
     [[ -n "$ff_preset" ]] && echo "  - Fastfetch: $ff_preset"
     [[ -n "$cursor_theme" ]] && echo "  - $(t cursor_theme): $cursor_theme"
-    [[ "$profile" != "5" ]] && echo "  - $(t overview_profile): $profile_name"
+    [[ "$profile" != "8" ]] && echo "  - $(t overview_profile): $profile_name"
+    if [[ "$profile_id" == "macshell" || "$profile_id" == "darkshadowshell" ]]; then
+        echo
+        echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+        echo -e "${RED}${BOLD}!!  $profile_id: DEPENDENCIES ARE REQUIRED OR IT MAY NOT LAUNCH     !!${NC}"
+        echo -e "${RED}${BOLD}!!  Installer will auto-install deps and ask before skipping.        !!${NC}"
+        echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    fi
     echo -e "${BOLD}${CYAN}===============================================${NC}"
     echo
     is_interactive && ! confirm "$(t confirm_install)" && return 1
