@@ -10,8 +10,6 @@ The repository is self-contained: you can apply the configs manually or through 
 
 - **Repo:** https://github.com/stylishlasher/stylish-dots/
 - **GitHub Pages:** https://stylishlasher.github.io/stylish-dots/
-- **Bio (my Telegram channel, DMs, and other Roblox stuff are there):**
-https://lislash.vercel.app/
 ---
 
 ## Contents

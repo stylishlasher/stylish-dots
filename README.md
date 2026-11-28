@@ -10,8 +10,6 @@
 
 - **Repo:** https://github.com/stylishlasher/stylish-dots/
 - **GitHub Pages:** https://stylishlasher.github.io/stylish-dots/
-- **Bio (Там мой тгк и личка и прочее роблокс там):**
-https://lislash.vercel.app/
 ---
 
 ## Содержание

@@ -80,7 +80,7 @@
             "workspaceZoom": 1.07
         },
         "thumbnailPath": "",
-        "wallpaperPath": "/home/lislash/Изображения/Wallpapers/TMS_3840x2160_PACK (248).jpg",
+        "wallpaperPath": "",
         "widgets": {
             "clock": {
                 "cookie": {
@@ -361,10 +361,10 @@
         "updateInterval": 3000
     },
     "screenRecord": {
-        "savePath": "/home/lislash/Видео"
+        "savePath": ""
     },
     "screenSnip": {
-        "savePath": "/home/lislash/Изображения"
+        "savePath": ""
     },
     "search": {
         "engineBaseUrl": "https://www.google.com/search?q=",

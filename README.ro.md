@@ -10,8 +10,6 @@ Depozitul este autonom: configurațiile pot fi aplicate manual sau prin utilitar
 
 - **Repo:** https://github.com/stylishlasher/stylish-dots/
 - **GitHub Pages:** https://stylishlasher.github.io/stylish-dots/
-- **Bio (acolo găsești canalul meu de Telegram, mesajele private și alte chestii Roblox):**
-https://lislash.vercel.app/
 ---
 
 ## Cuprins
