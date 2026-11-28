@@ -246,6 +246,40 @@ dotfiles_profile_deps_warn_banner() {
     echo
 }
 
+dotfiles_remove_illogical_impulse_pkgs() {
+    local profile="$1"
+    [[ "$PLATFORM" == "arch" ]] || return 0
+    local -a pkgs=()
+    mapfile -t pkgs < <(pacman -Qq 2>/dev/null | grep '^illogical-impulse-' || true)
+    (( ${#pkgs[@]} )) || return 0
+
+    echo
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    echo -e "${RED}${BOLD}!!  illogical-impulse packages detected (${#pkgs[@]})                         !!${NC}"
+    echo -e "${RED}${BOLD}!!  These are custom deps for end-4/illogical-impulse.                !!${NC}"
+    echo -e "${RED}${BOLD}!!  Keeping them may conflict or leave stale packages after switching. !!${NC}"
+    echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
+    printf '  - %s
+' "${pkgs[@]}"
+    echo
+
+    if ! is_interactive; then
+        warn "Non-interactive: not removing illogical-impulse packages automatically."
+        return 0
+    fi
+    if confirm "Remove these illogical-impulse packages for $profile? (recommended when leaving end-4)"; then
+        ensure_sudo || return 1
+        sudo pacman -Rns --noconfirm "${pkgs[@]}" || sudo pacman -Rdd --noconfirm "${pkgs[@]}" || {
+            warn "Failed to remove some illogical-impulse packages; remove manually if needed."
+            return 1
+        }
+        ok "Removed illogical-impulse packages"
+    else
+        warn "Keeping illogical-impulse packages; conflicts/stale deps may remain."
+    fi
+    return 0
+}
+
 dotfiles_handle_quickshell_conflict() {
     local profile="$1"
     case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
@@ -329,7 +363,8 @@ dotfiles_install_profile_deps() {
 
     ensure_sudo || { warn "Cannot get sudo; skipping dependency install. $profile may not launch."; return 0; }
 
-    # end-4/illogical-impulse quickshell fork conflicts with repo quickshell.
+    # end-4/illogical-impulse custom packages/fork can conflict when switching shells.
+    dotfiles_remove_illogical_impulse_pkgs "$profile" || warn "Could not clean all illogical-impulse packages"
     local qs_conflict=0
     dotfiles_handle_quickshell_conflict "$profile" || qs_conflict=$?
 
