@@ -91,7 +91,7 @@ dotfiles_clone_upstream() {
     dest="$WORK_DIR/upstream-$profile"
     rm -rf "$dest"
     info "$(t dotfiles_upstream_installing "$profile")" >&2
-    if ! git clone --depth "$DOTFILES_UPSTREAM_CLONE_DEPTH" --recurse-submodules --shallow-submodules --branch "$ref" "$url" "$dest"; then
+    if ! git clone --depth "$DOTFILES_UPSTREAM_CLONE_DEPTH" --recurse-submodules --shallow-submodules --branch "$ref" "$url" "$dest" >&2; then
         err "$(t dotfiles_upstream_failed "$profile")"
         return 1
     fi
