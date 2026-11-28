@@ -446,6 +446,10 @@
                     {
                         "size": 1,
                         "type": "idleInhibitor"
+                    },
+                    {
+                        "size": 1,
+                        "type": "nightLight"
                     }
                 ]
             },
