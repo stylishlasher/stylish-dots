@@ -21,7 +21,7 @@ cdir "$SRC/hypr-macshell" "$HOME/.config/hypr-macshell" "hypr-macshell"
 # integrate hyprland lua module if user has hyprland.lua
 HL="$HOME/.config/hypr/hyprland.lua"
 MARK="-- >>> MacShell module (added by install.sh) >>>"
-if [ -f "$HL" ] && ! grep -qF "$MARK" "$HL"; then
+if [ -f "$HL" ] && ! grep -qF -- "$MARK" "$HL"; then
   bk "$HL" "hypr/hyprland.lua"
   cat >> "$HL" <<'LUA'
 
