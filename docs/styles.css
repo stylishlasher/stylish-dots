@@ -10,6 +10,12 @@
 [data-theme="peach"]{--bg:#171210;--bg2:#1f1815;--surface:#251d1a;--surface2:#312724;--surface3:#3d302c;--text:#f0dfd8;--muted:#dcc1b6;--outline:#5a4942;--primary:#ffb59d;--on-primary:#55200c;--tertiary:#dec48c;--ok:#c4d18b;--glow-a:rgba(255,181,157,.16);--glow-b:rgba(222,196,140,.10)}
 [data-theme="rose"]{--bg:#181215;--bg2:#20181c;--surface:#261d22;--surface2:#32272d;--surface3:#3e3138;--text:#efdfe4;--muted:#d7c1ca;--outline:#56424d;--primary:#ffb0cf;--on-primary:#5d1139;--tertiary:#f2bb9a;--ok:#c2d59a;--glow-a:rgba(255,176,207,.16);--glow-b:rgba(242,187,154,.10)}
 [data-theme="amber"]{--bg:#15130d;--bg2:#1d1a12;--surface:#232017;--surface2:#2f2a1f;--surface3:#3b3528;--text:#ebe2cf;--muted:#d2c5a7;--outline:#514a36;--primary:#e4c46d;--on-primary:#3b2f00;--tertiary:#adcfae;--ok:#b7d394;--glow-a:rgba(228,196,109,.16);--glow-b:rgba(173,207,174,.08)}
+[data-theme="liquid"]{
+  --bg:#0a1018; --bg2:#0f1724; --surface:rgba(255,255,255,.08); --surface2:rgba(255,255,255,.12); --surface3:rgba(255,255,255,.16);
+  --text:#eef6ff; --muted:#c8d8ee; --outline:rgba(255,255,255,.22); --primary:#9fd3ff; --on-primary:#06233d;
+  --tertiary:#b8ffd9; --ok:#b7d394; --glow-a:rgba(120,190,255,.28); --glow-b:rgba(140,255,210,.16);
+  --radius:28px; --shadow:0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22);
+}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--text);background:radial-gradient(1200px 500px at 15% -10%,var(--glow-a),transparent 60%),radial-gradient(900px 500px at 90% 10%,var(--glow-b),transparent 55%),var(--bg);font-family:"Google Sans","Space Grotesk",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
@@ -132,3 +138,47 @@ h1{margin:0;font-family:"Space Grotesk","Google Sans",sans-serif;font-size:clamp
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* macsecret liquid glass easter egg */
+html[data-theme="liquid"] body{
+  background:
+    radial-gradient(900px 420px at 15% 0%, rgba(120,190,255,.30), transparent 60%),
+    radial-gradient(760px 420px at 85% 10%, rgba(140,255,210,.18), transparent 55%),
+    radial-gradient(700px 500px at 50% 100%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(180deg,#081018 0%,#0b1420 45%,#09111b 100%);
+}
+html[data-theme="liquid"] .bg-shape-a{background:rgba(140,210,255,.22);filter:blur(40px)}
+html[data-theme="liquid"] .bg-shape-b{background:rgba(170,255,220,.14);filter:blur(44px)}
+html[data-theme="liquid"] .bg-grid{opacity:.35;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+html[data-theme="liquid"] .topbar::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+html[data-theme="liquid"] .panel-window,
+html[data-theme="liquid"] .card,
+html[data-theme="liquid"] .preset-card,
+html[data-theme="liquid"] .shot-card,
+html[data-theme="liquid"] .code-card,
+html[data-theme="liquid"] .install-card,
+html[data-theme="liquid"] .yawstrich-card,
+html[data-theme="liquid"] .note,
+html[data-theme="liquid"] .stack-item{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 35%,rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 12px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+html[data-theme="liquid"] .card-featured{background:linear-gradient(180deg,rgba(170,220,255,.22),rgba(255,255,255,.06) 45%,rgba(255,255,255,.04));}
+html[data-theme="liquid"] .btn-primary{background:linear-gradient(180deg,rgba(190,235,255,.95),rgba(140,200,255,.85));color:#06233d;box-shadow:0 8px 24px rgba(120,190,255,.28),inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="liquid"] .btn-ghost,
+html[data-theme="liquid"] .nav a:hover,
+html[data-theme="liquid"] .nav .nav-gh{
+  background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.22); color:var(--text);
+  backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+html[data-theme="liquid"] .code-badge,
+html[data-theme="liquid"] .pill,
+html[data-theme="liquid"] .chip{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); color:var(--text); backdrop-filter: blur(10px);}
+html[data-theme="liquid"] .panel-body, html[data-theme="liquid"] .install-card pre, html[data-theme="liquid"] .code-card pre{background:rgba(5,12,20,.22)}
+html[data-theme="liquid"] .accent, html[data-theme="liquid"] .eyebrow, html[data-theme="liquid"] .inline-link, html[data-theme="liquid"] .brand-mark{filter:saturate(120%)}
+html[data-theme="liquid"] .brand-mark{box-shadow:0 0 0 6px rgba(255,255,255,.10),0 8px 24px rgba(140,210,255,.25)}
+.liquid-secret-note{display:none;margin-top:18px;padding:12px 16px;border-radius:16px;color:var(--text);font-size:.9rem}
+html[data-theme="liquid"] .liquid-secret-note{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px)}

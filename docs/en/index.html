@@ -11,7 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <script>
-    (function(){var t=["lavender","ocean","sage","peach","rose","amber"];document.documentElement.dataset.theme=t[Math.floor(Math.random()*t.length)];})();
+    (function(){
+      var t=["lavender","ocean","sage","peach","rose","amber"];
+      var p=(location.pathname||"").toLowerCase();
+      var q=new URLSearchParams(location.search||"");
+      var liquid=p.indexOf("/macsecret")!==-1 || p.endsWith("macsecret") || p.endsWith("macsecret.html") || q.get("secret")==="mac";
+      document.documentElement.dataset.theme=liquid?"liquid":t[Math.floor(Math.random()*t.length)];
+      if(liquid) document.documentElement.dataset.secret="mac";
+    })();
   </script>
 </head>
 <body>
@@ -48,6 +55,7 @@
           <a class="btn btn-primary" href="#install">Install</a>
           <a class="btn btn-ghost" href="https://github.com/stylishlasher/stylish-dots">Source code</a>
         </div>
+        <div class="liquid-secret-note">🧊 macsecret: liquid glass mode enabled</div>
         <div class="meta-row">
           <div class="meta"><span class="meta-k">3D fetches</span><span class="meta-v">Rust · manual run</span></div>
           <div class="meta"><span class="meta-k">Fastfetch</span><span class="meta-v">5 presets</span></div>
