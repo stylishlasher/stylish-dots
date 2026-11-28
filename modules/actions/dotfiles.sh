@@ -592,10 +592,20 @@ apply_end4_config() {
     err "end-4 config not found ($CONFIGS_DIR/end4/install.sh)"; return 1
 }
 
+apply_stylish_kitty_config() {
+    resolve_configs || return 1
+    local src="$CONFIGS_DIR/kitty/kitty.conf" dst="$HOME/.config/kitty/kitty.conf"
+    [[ -f "$src" ]] || return 0
+    stash_dir "$HOME/.config/kitty"; mkdir -p "$HOME/.config/kitty"
+    cp -a "$src" "$dst"
+    ok "Kitty config applied"
+}
+
 apply_stylish_configs_only() {
     local nvim_choice="${1:-3}"
     require_module actions/fish.sh
     has fish && { apply_fish_config || warn "fish config not applied"; } || warn "$(t fish_missing)"
+    apply_stylish_kitty_config || warn "kitty config not applied"
     if [[ "$nvim_choice" != "3" ]]; then
         require_module actions/neovim.sh
         local preset="lazyvim-stylish"; [[ "$nvim_choice" == "2" ]] && preset="super-easy-casual"
@@ -612,6 +622,7 @@ apply_stylish_configs() {
     require_module actions/neovim.sh
     require_module actions/fetches.sh
     apply_fish_config || warn "fish config not applied"
+    apply_stylish_kitty_config || warn "kitty config not applied"
     action_build_rust_fetches || warn "Rust fetches not built"
     install_fish_plugins || true
     [[ -z "$preset" ]] || apply_nvim_config "$preset" || warn "nvim config not applied"

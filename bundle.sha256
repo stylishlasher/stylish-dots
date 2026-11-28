@@ -693,6 +693,7 @@
 # mode 644 config/foot/foot.ini
 # mode 644 config/fuzzel/fuzzel.ini
 # mode 644 config/install.txt
+# mode 644 config/kitty/kitty.conf
 # mode 644 config/macshell/MacGreeter/README.md
 # mode 644 config/macshell/MacGreeter/hyprland.conf.in
 # mode 644 config/macshell/MacGreeter/hyprland.lua.in
@@ -2075,6 +2076,7 @@ c4c239b8ad96927aa120061b6d7b940c054b3e96cfaed5389de68534d3e80635  config/fish/fu
 c6b4f46732f4d16d777e834d62898fb2fd69e6727d1cc2755916c4bcdcc1c9e4  config/foot/foot.ini
 ee60ab2793d7bf5b0717ff7a982745b8bc11927bb04d7493cb762e9ba3d4d648  config/fuzzel/fuzzel.ini
 d2de1d7d62159ebda5d7eb339f3783b786f2f179a1b03bde0ff805952b5bc140  config/install.txt
+da79345da398acccef605b919424743f53eb0f3a452a0ab9f49224d84452cc41  config/kitty/kitty.conf
 b465209f886e73b597ed84a5ad18c88a927b4a59223eec37bf0a59ed3aa3428a  config/macshell/MacGreeter/README.md
 835085d460880f51791b3deae62d8defc1aae35d5d040fc595b03d9f7d9101bf  config/macshell/MacGreeter/hyprland.conf.in
 2c2332ce5d83b2b48030d97dbb5a4ea894bafd0aa7f07945a903cfcd357e87af  config/macshell/MacGreeter/hyprland.lua.in
@@ -2514,7 +2516,7 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
 bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-ae79686a54f15fa2d1365792910e7571fc65417249c0f3ef7c8ab9a4e1c3e3c8  modules/actions/dotfiles.sh
+f84404a576fd093f6a8fbf2c6b6d27f87e46931da1e189411017b223534862ef  modules/actions/dotfiles.sh
 24f8a2210b1d45f65922cef8c89b01303364795f425fe2d91a3a4703b67c1ae1  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
