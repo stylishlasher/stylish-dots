@@ -61,16 +61,6 @@ dotfiles_backup_targets() {
 '                 "$HOME/.config/quickshell/MacShell"                 "$HOME/.config/quickshell/MacLock"                 "$HOME/.config/hypr-macshell"                 "$HOME/.local/share/macshell/MacGreeter" ;;
         darkshadowshell)
             printf '%s\n' \
-                "$HOME/.config/hypr" \
-                "$HOME/.config/kitty" \
-                "$HOME/.config/waybar" \
-                "$HOME/.config/waybar-presets" \
-                "$HOME/.config/rofi" \
-                "$HOME/.config/swaync" \
-                "$HOME/.config/matugen" \
-                "$HOME/.config/btop" \
-                "$HOME/.config/fastfetch" \
-                "$HOME/.config/fish" \
                 "$HOME/.config/quickshell/rice-desktop" \
                 "$HOME/.config/quickshell/rice-settings" \
                 "$HOME/.config/quickshell/rice-lockscreen" \
@@ -78,6 +68,16 @@ dotfiles_backup_targets() {
                 "$HOME/.config/quickshell/hyprquickpaper" \
                 "$HOME/.config/quickshell/rice-apps" \
                 "$HOME/.config/quickshell/rice-scene" \
+                "$HOME/.config/hypr/rice-desktop.lua" \
+                "$HOME/.config/hypr/rice-dock.lua" \
+                "$HOME/.config/hypr/rice-guard.lua" \
+                "$HOME/.config/hypr/rice-infinite.lua" \
+                "$HOME/.config/hypr/rice-keymap.lua" \
+                "$HOME/.config/hypr/rice-keys.lua" \
+                "$HOME/.config/hypr/rice-notify.lua" \
+                "$HOME/.config/hypr/rice-rofi.lua" \
+                "$HOME/.config/hypr/rice-settings.lua" \
+                "$HOME/.config/hypr/rice-dashboard.lua" \
                 "$HOME/.config/rice" \
                 "$HOME/.local/share/rice" \
                 "$HOME/.local/share/darkshadowshell" ;;

@@ -41,6 +41,8 @@ Depozitul este autonom: configurațiile pot fi aplicate manual sau prin utilitar
 - **`config/fetches/stylish-fetches/`** — rescrierea în Rust a vechilor fetch-uri C instabile (fetch-uri 3D, rulate manual prin comandă).
 - **`config/fastfetch/presets/`** — preseturi fastfetch: `default`, `mine`, `micro`, `stylish`, `universal`.
 - **`config/mango/`, `config/waybar/`, `config/foot/`, `config/fuzzel/`, `config/mako/`, `config/matugen/`, `config/bin/`** — dotfile-uri și utilități MangoWC/Wayland.
+- **`config/macshell/`** — pachet local dotfiles-only MacShell (MacShell/MacLock/hypr-macshell/MacGreeter). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
+- **`config/darkshadowshell/`** — pachet local dotfiles-only DarkShadowShell (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`docs/`** — site GitHub Pages personalizat în stil Material You.
 - **`arch_multitool.sh`** — utilitar GUI/cu meniu (Arch), **`arch_multitool_debian.sh`** — adaptare pentru Debian/Ubuntu.
 - **`modules/`** — module de acțiuni: utilitarul oferă interfața, iar instalarea/aplicarea configurațiilor se face prin module (descărcate la nevoie).

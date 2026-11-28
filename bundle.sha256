@@ -819,7 +819,6 @@
 # mode 644 config/macshell/MacShell/tintcard.frag.qsb
 # mode 644 config/macshell/hypr-macshell/.gitkeep
 # mode 644 config/macshell/hypr-macshell/75-apple-emoji.conf
-# mode 644 config/macshell/hypr-macshell/scripts.zip
 # mode 644 config/mako/config
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
@@ -1549,7 +1548,7 @@ c0b3464e5928831fddc02cc51b33bcbe499a3382e0f5df6c3c8f432506468228  config/darksha
 679e673e4412afc06313077f4fc2a5e58de5bd65e609f30713fe826d5378981e  config/darkshadowshell/config/waybar/scripts/style.css
 d527b326db8cbb36a1bd2e02914b96f8747d293c0eca8501c26af125ab7aeb90  config/darkshadowshell/config/waybar/style.css
 b9068acf83293166d51a194ecef85d1051f6dc44f2c9ffd79949a176369d7fb3  config/darkshadowshell/config/waybar/ws-active.css
-a502dcee3dbdcbad84173969963e7e79200a083810f3da19993d391eee48acfc  config/darkshadowshell/install.sh
+28c2f6a197bd3ec20b5380cc07c5b7b39513d9f4ac9a4a845f706ac72ccc0f12  config/darkshadowshell/install.sh
 bec9cb1f09cc0bb0f9a0fbce2d9a2576eef0d1634a7be9c7bd657021298edefe  config/darkshadowshell/lua/rice-desktop.lua
 da5cffd4488848ec849b570d14fcf21ae8a461df8b27bd16e963e02a8906e30d  config/darkshadowshell/lua/rice-guard.lua
 321b30dce14e42baf83dc16cb58098d9a20888e374bca391804b39367d4ba06c  config/darkshadowshell/lua/rice-infinite.lua
@@ -2221,7 +2220,6 @@ fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5  config/macshel
 7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c  config/macshell/MacShell/tintcard.frag.qsb
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/macshell/hypr-macshell/.gitkeep
 150d9a73b175e4704169d1b89c6230f3a59a09f63c9a646c296ec46f02bbd675  config/macshell/hypr-macshell/75-apple-emoji.conf
-16c5d7a23ae9aea64295eb63347d7877b836742df2ed2109b31d7568c42f6664  config/macshell/hypr-macshell/scripts.zip
 ff4d7b1eb89cebc3c5669efd4909835289357d04f49b8ac206f22bd84b8bc447  config/macshell/hypr-macshell/scripts/macshell-dynwall.sh
 d9d7b8d7298cbd1c40b70ceed4bb5b62b66b5b5ae0c44098f9e4798ed7996ee6  config/macshell/hypr-macshell/scripts/macshell-gaming.sh
 de2c652e00e35a1b37c0ee04f6424f407309b86e0f1391bb81acc131d668ee03  config/macshell/hypr-macshell/scripts/macshell-make-sounds.py
@@ -2510,9 +2508,9 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0e7a959f3d4850cf64e776a99b1403ef801a093997e00c81aafb2e7a6620ce5e  modules/README.md
 37d3c639bfbdd982d011adb78f73671ac127c2c1b9640ab82af437142930a1fa  modules/README.ro.md
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
-03324496af1aa70848e5ab230e23ffb572a93e98fd476039235d83afafcd9b19  modules/actions/backup.sh
+bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-4454a6f4999415cc6854f1bfee6cb6a14737996a369c768055ee223995d5f3f0  modules/actions/dotfiles.sh
+9ac9cb7fbc8e600ae63d655804302625639fcbc420a9dac7358a44f54131b663  modules/actions/dotfiles.sh
 2f75abd542402cce0910e41891298bc2be0537441a3a4e8f644e3b7de033b8ba  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh

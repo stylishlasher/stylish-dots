@@ -41,6 +41,8 @@ The repository is self-contained: you can apply the configs manually or through 
 - **`config/fetches/stylish-fetches/`** — Rust rewrite of the former unstable C fetches (3D fetches, run manually by command).
 - **`config/fastfetch/presets/`** — fastfetch presets: `default`, `mine`, `micro`, `stylish`, `universal`.
 - **`config/mango/`, `config/waybar/`, `config/foot/`, `config/fuzzel/`, `config/mako/`, `config/matugen/`, `config/bin/`** — MangoWC/Wayland dotfiles and utilities.
+- **`config/macshell/`** — local dotfiles-only MacShell package (MacShell/MacLock/hypr-macshell/MacGreeter assets). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
+- **`config/darkshadowshell/`** — local dotfiles-only DarkShadowShell package (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`docs/`** — custom GitHub Pages site in Material You style.
 - **`arch_multitool.sh`** — GUI/menu multitool (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu adaptation.
 - **`modules/`** — action modules: the multitool provides the UI, while installing/applying configs is handled by the modules (downloaded on demand).
@@ -98,6 +100,9 @@ The **full interactive install** (menu option 1) is a four-step wizard: dotfiles
 |---|---|
 | **Caelestia** | `caelestia-cli` from the AUR + `caelestia install` (Arch only; upstream picks components). |
 | **end-4 / illogical-impulse** | Applies my current config from `end4/` on top of an installed dots-hyprland. |
+| **MangoWC** | Applies MangoWC dotfiles from `config/mango/` with backup. |
+| **MacShell** | Dotfiles-only profile: Quickshell MacShell + MacLock from local `config/macshell/`, auto dependency install (Arch/Debian best-effort), backups. Upstream installer/greeter is not run automatically. Author: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
+| **DarkShadowShell** | Dotfiles-only profile: configs/Quickshell/bin from `config/darkshadowshell/`, auto dependency install, backups. Conservative by default: existing `hyprland.lua/kitty/waybar/rofi/swaync/...` are kept and `.darkshadowshell-example` files are created; full replace with `DARKSHADOWSHELL_FULL=1`. Author: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell). |
 | **serpantinum** | Runs the external Serpantinum installer (via its own installer); themes/presets can be applied from `config/themes/`. |
 | **stylish-dots** | Applies my dotfiles: fish, Neovim preset, fastfetch preset, Rust 3D fetches. |
 

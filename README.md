@@ -32,6 +32,8 @@
 ## Что внутри
 
 - **`config/end4/`** — мой текущий конфиг для end-4/dots-hyprland (illogical-impulse): Hyprland custom overrides, патченный `hyprland/keybinds.lua`, Quickshell `illogical-impulse/config.json`, cursor/GTK/env.
+- **`config/macshell/`** — локальный dotfiles-only пакет MacShell (MacShell/MacLock/hypr-macshell/MacGreeter assets). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
+- **`config/darkshadowshell/`** — локальный dotfiles-only пакет DarkShadowShell (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`config/fish/`** — актуальный конфиг fish.
 - **`config/nvim/`** — активный Neovim конфиг (LazyVim, `lazyvim-stylish`).
 - **`config/nvim-presets/`** — выбор пресета Neovim:
@@ -99,6 +101,8 @@ bash install/install_debian.sh
 | **Caelestia** | Ставит upstream Caelestia (`caelestia-cli`/`caelestia install` на Arch, best-effort на Debian) и затем применяет локальный оверлей, если он есть в `config/caelestia/`. |
 | **end-4 / illogical-impulse** | Сначала ставит upstream [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland), потом накатывает твой конфиг из `config/end4/`. Перед заменой делает бэкапы затрагиваемых путей. |
 | **MangoWC** | Применяет MangoWC dotfiles из `config/mango/` с бэкапом текущих путей. |
+| **MacShell** | Dotfiles-only профиль: Quickshell MacShell + MacLock из локальной папки `config/macshell/`, автоустановка зависимостей (Arch/Debian best-effort), бэкапы. Upstream installer/greeter не запускается автоматически. Автор: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
+| **DarkShadowShell** | Dotfiles-only профиль: конфиги/Quickshell/bin из `config/darkshadowshell/`, автоустановка зависимостей, бэкапы. По умолчанию консервативно: существующие `hyprland.lua/kitty/waybar/rofi/swaync/...` не перезаписываются, создаются `.darkshadowshell-example`; полный режим — `DARKSHADOWSHELL_FULL=1`. Автор: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell). |
 | **Serpantinum** | Внешний установщик Serpantinum; после установки можно применять темы/пресеты из `config/themes/`. |
 | **stylish-dots** | Применяет мои дотсы: fish, Neovim preset, fastfetch preset, Rust 3D fetches. |
 
