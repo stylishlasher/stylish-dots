@@ -74,6 +74,25 @@ TOML
   echo "installed: matugen hyprborder template"
 fi
 
+# optional user config (settings, pinned dock apps, desktop layout)
+USER_CFG="$SRC/user"
+if [ -d "$USER_CFG" ]; then
+  apply_user_cfg="${MACSHELL_USER_CONFIG:-}"
+  if [ -z "$apply_user_cfg" ] && [ -t 0 ] && [ -t 1 ]; then
+    read -r -p "Apply bundled MacShell user config (settings/pinned/desktop)? [y/N] " ans || ans=""
+    case "$ans" in [yY]|[yY][eE][sS]) apply_user_cfg=1 ;; *) apply_user_cfg=0 ;; esac
+  fi
+  if [ "$apply_user_cfg" = "1" ]; then
+    cfile "$USER_CFG/macbar/settings.json" "$HOME/.config/macbar/settings.json" "macbar/settings.json"
+    cfile "$USER_CFG/macdock/settings.json" "$HOME/.config/macdock/settings.json" "macdock/settings.json"
+    cfile "$USER_CFG/macdock/pinned.json" "$HOME/.config/macdock/pinned.json" "macdock/pinned.json"
+    cfile "$USER_CFG/macshell/desktop.json" "$HOME/.config/macshell/desktop.json" "macshell/desktop.json"
+    echo "installed: bundled MacShell user config"
+  else
+    echo "skipped: bundled MacShell user config (set MACSHELL_USER_CONFIG=1 to apply)"
+  fi
+fi
+
 chmod +x "$HOME/.config/hypr-macshell/scripts/"* 2>/dev/null || true
 chmod +x "$HOME/.config/quickshell/MacLock/"*.sh 2>/dev/null || true
 if [ "$BACKED_UP" = 0 ] && [ -d "$BK" ]; then rmdir "$BK" 2>/dev/null || true; fi
@@ -85,3 +104,4 @@ echo "  Notes:"
 echo "   - Packages NOT installed. MacShell needs Quickshell, Hyprland 0.55+ Lua config, qt6 deps."
 echo "   - Start: qs -c MacShell (or macshell-start if installed)."
 echo "   - Login screen/greeter is NOT configured by dotfiles-only."
+echo "   - Optional user config: MACSHELL_USER_CONFIG=1 or prompt during install."

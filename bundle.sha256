@@ -824,6 +824,10 @@
 # mode 644 config/macshell/hyprland.lua
 # mode 644 config/macshell/matugen/config.toml
 # mode 644 config/macshell/matugen/templates/hyprland-border-colors.txt
+# mode 644 config/macshell/user/macbar/settings.json
+# mode 644 config/macshell/user/macdock/pinned.json
+# mode 644 config/macshell/user/macdock/settings.json
+# mode 644 config/macshell/user/macshell/desktop.json
 # mode 644 config/mako/config
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
@@ -2236,9 +2240,13 @@ da592ffb14097fee3739184ac26488e2fbf5c3773b3a59c852c5826a6f29589b  config/macshel
 06adb78309638b37ffb3b6323fb3f6c1e4b48a5c7a5743ef0f6c8902f2307ed5  config/macshell/hypr-macshell/scripts/macshell-wallpaper.sh
 abceb68d3a7d99fa4a8a6b1a817e49a3ea353b3baa7f1f1e32ed344db61ee073  config/macshell/hypr-macshell/scripts/macshell-wallpause.sh
 a851b93cb37b488ed5910cccfb035c8d6784bda780b37450176def05a88c8ae2  config/macshell/hyprland.lua
-b9f934932935b52bb1471aced386e6a4b2f4f85562c13f084ceeb189b34b29ba  config/macshell/install.sh
+5d13f8b97d599d24ac95d50cccc680787c5556558aefe166f9534b5f7b47754e  config/macshell/install.sh
 b924ce1fff57eb70febea1c6d5eba8f410eeacb67364208dd264fd454b4fe53e  config/macshell/matugen/config.toml
 2ce5aeb0bf4ceb5d214b424cd08ed05dc5077bd789626714d2deeee61cf1f02c  config/macshell/matugen/templates/hyprland-border-colors.txt
+28af9b92e544f3c07cb88e02564ef1b604654f7ec2f7ee3445ebf643cdcccacc  config/macshell/user/macbar/settings.json
+7c15db809540462322c9430945616659a2aecd9929d175fd510029828032c005  config/macshell/user/macdock/pinned.json
+48b2fc745526d2e66d2fcb4e0f1e4e769cf7765631694b8dda298cebe522077f  config/macshell/user/macdock/settings.json
+784050f30c3479d985242c2ea90494fe3fec2a04906f5b4541b07dbc33e85791  config/macshell/user/macshell/desktop.json
 2f9bbce8b03d81fa7c657edf60d21544d2cc5e79aa026c578284c5a8a4f7adb0  config/mako/config
 f58e1f37e64bcca820a45d4a108cc809416d490ef192c94f74ec6f3bb2411b53  config/mango/config.conf
 088a3b204c9d26ee359016deeb9b7062ff3f823a40ddae708bcdb9a00a8066ba  config/mango/dock-apps.list
