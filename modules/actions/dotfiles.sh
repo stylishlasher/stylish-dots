@@ -370,9 +370,10 @@ dotfiles_install_profile_deps() {
 
 dotfiles_ensure_end4_quickshell() {
     [[ "$PLATFORM" == "arch" ]] || return 0
-    command -v qs >/dev/null 2>&1 && return 0
+    pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1 && return 0
 
-    if pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1; then
+    # end-4 expects its quickshell fork; repo quickshell conflicts/behaves differently.
+    if command -v qs >/dev/null 2>&1 && ! pacman -Q quickshell >/dev/null 2>&1; then
         return 0
     fi
 
