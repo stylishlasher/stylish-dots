@@ -367,6 +367,53 @@ dotfiles_install_profile_deps() {
     return 0
 }
 
+
+dotfiles_ensure_end4_quickshell() {
+    [[ "$PLATFORM" == "arch" ]] || return 0
+    command -v qs >/dev/null 2>&1 && return 0
+
+    if pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1; then
+        return 0
+    fi
+
+    info "end-4 profile needs Quickshell (illogical-impulse-quickshell-git). Trying to restore it..."
+    ensure_sudo || return 1
+
+    # Remove repo quickshell if it conflicts with end-4 fork.
+    if pacman -Q quickshell >/dev/null 2>&1; then
+        warn "Repo quickshell conflicts with end-4; removing it before installing illogical-impulse-quickshell-git."
+        sudo pacman -Rdd --noconfirm quickshell || warn "Failed to remove repo quickshell; continuing."
+    fi
+
+    # Preferred: use available AUR helper.
+    local helper=""
+    if command -v yay >/dev/null 2>&1; then helper="yay"
+    elif command -v paru >/dev/null 2>&1; then helper="paru"
+    fi
+    if [[ -n "$helper" ]]; then
+        if "$helper" -S --needed --noconfirm illogical-impulse-quickshell-git; then
+            ok "Installed illogical-impulse-quickshell-git via $helper"
+            return 0
+        fi
+        warn "$helper failed to install illogical-impulse-quickshell-git"
+    fi
+
+    # Fallback: build AUR package manually with makepkg.
+    local tmp aur_dir
+    tmp=$(mktemp -d /tmp/end4-quickshell.XXXXXX) || return 1
+    aur_dir="$tmp/illogical-impulse-quickshell-git"
+    if ! git clone --depth 1 https://aur.archlinux.org/illogical-impulse-quickshell-git.git "$aur_dir"; then
+        warn "Failed to clone AUR: illogical-impulse-quickshell-git"
+        rm -rf "$tmp"; return 1
+    fi
+    if ! (cd "$aur_dir" && makepkg -si --noconfirm --needed); then
+        warn "Failed to build/install illogical-impulse-quickshell-git from AUR"
+        rm -rf "$tmp"; return 1
+    fi
+    rm -rf "$tmp"
+    ok "Installed illogical-impulse-quickshell-git from AUR"
+    return 0
+}
 dotfiles_apply_profile_config() {
     local profile="$1"
     resolve_configs || return 1
@@ -491,6 +538,9 @@ action_install_dotfiles_profile() {
         end-4|caelestia)
             if [[ "$mode" == "--dotfiles-only" ]]; then
                 info "Dotfiles-only: skipping upstream/system installer for $profile; applying local config."
+                if [[ "$profile" == "end-4" ]]; then
+                    dotfiles_ensure_end4_quickshell || warn "Failed to restore end-4 quickshell dependency"
+                fi
                 dotfiles_apply_profile_config "$profile" || { err "$(t dotfiles_upstream_failed "$profile")"; return 1; }
             else
                 if ! repo_dir="$(dotfiles_clone_upstream "$profile")"; then
@@ -502,6 +552,7 @@ action_install_dotfiles_profile() {
                 fi
                 if [[ "$profile" == "end-4" ]]; then
                     ok "$(t dotfiles_upstream_installed "$profile")"
+                    dotfiles_ensure_end4_quickshell || warn "Failed to restore end-4 quickshell dependency"
                 fi
                 dotfiles_apply_profile_config "$profile" || warn "$(t dotfiles_upstream_failed "$profile")"
             fi
