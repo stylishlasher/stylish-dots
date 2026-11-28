@@ -2,6 +2,8 @@
   "thunar",
   "kitty",
   "firefox",
+  "org.telegram.desktop",
+  "vesktop",
   "spotify",
   "org.gnome.Nautilus",
   "org.kde.dolphin",
@@ -12,6 +14,5 @@
   "Alacritty",
   "code",
   "discord",
-  "obsidian",
-  "org.telegram.desktop"
+  "obsidian"
 ]
