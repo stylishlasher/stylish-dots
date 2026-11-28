@@ -276,6 +276,7 @@ apply_stylish_configs_only() {
     fi
 }
 
+action_apply_stylish() { apply_stylish_configs "$@"; }
 action_apply_stylish_configs_only() { apply_stylish_configs_only "$@"; }
 
 apply_stylish_configs() {
