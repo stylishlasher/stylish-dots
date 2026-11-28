@@ -54,7 +54,7 @@
   "clipboardCmd": "cliphist list | (fuzzel --dmenu || wofi --dmenu || rofi -dmenu) | cliphist decode | wl-copy",
   "appUsage": {
     "kitty": 1,
-    "org.telegram.desktop": 2
+    "org.telegram.desktop": 3
   },
   "clipHistory": true,
   "clipAutoPaste": true,
