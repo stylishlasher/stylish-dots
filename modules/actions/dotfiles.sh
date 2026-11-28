@@ -108,12 +108,16 @@ dotfiles_run_upstream_installer() {
             if [[ -f "$repo_dir/setup" ]]; then installer="$repo_dir/setup"
             elif [[ -f "$repo_dir/install.sh" ]]; then installer="$repo_dir/install.sh"
             fi
-            [[ -n "$installer" ]] || { err "$(t dotfiles_upstream_failed "$profile")"; return 1; }
+            if [[ -z "$installer" ]]; then
+                err "$(t dotfiles_upstream_failed "$profile") (no setup/install.sh in $repo_dir)"
+                return 1
+            fi
             chmod +x "$installer" 2>/dev/null || true
-            local log="$WORK_DIR/upstream-end4.log"
+            local log="${WORK_DIR:-/tmp}/upstream-end4.log"
             # Dotfiles/profile install: copy configs only, no pacman/sudo/services.
             # Multitool already made backups; --skip-backup avoids duplicate prompts/backup tree.
             local -a cmd=(bash ./setup install-files -f --skip-backup)
+            info "Running: ${cmd[*]} (cwd=$repo_dir)"
             local rc=0
             if is_interactive; then
                 set +e
@@ -129,6 +133,7 @@ dotfiles_run_upstream_installer() {
             fi
             if [[ $rc -ne 0 ]]; then
                 err "$(t dotfiles_upstream_failed "$profile") (log: $log, rc=$rc)"
+                tail -n 60 "$log" >&2 || true
                 return 1
             fi
             ;;
