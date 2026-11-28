@@ -12,6 +12,8 @@ dotfiles_profile_name() {
         caelestia) t profile_caelestia ;;
         serpantinum) t profile_serpantinum ;;
         mango) t profile_mango ;;
+        macshell) echo "MacShell" ;;
+        darkshadowshell) echo "DarkShadowShell" ;;
         *) echo "$1" ;;
     esac
 }
@@ -54,12 +56,37 @@ dotfiles_backup_targets() {
         serpantinum)
             printf '%s
 '                 "$HOME/.local/state/serpantinum"                 "$HOME/.config/quickshell/serpantinum" ;;
+        macshell)
+            printf '%s
+'                 "$HOME/.config/quickshell/MacShell"                 "$HOME/.config/quickshell/MacLock"                 "$HOME/.config/hypr-macshell"                 "$HOME/.local/share/macshell/MacGreeter" ;;
+        darkshadowshell)
+            printf '%s\n' \
+                "$HOME/.config/hypr" \
+                "$HOME/.config/kitty" \
+                "$HOME/.config/waybar" \
+                "$HOME/.config/waybar-presets" \
+                "$HOME/.config/rofi" \
+                "$HOME/.config/swaync" \
+                "$HOME/.config/matugen" \
+                "$HOME/.config/btop" \
+                "$HOME/.config/fastfetch" \
+                "$HOME/.config/fish" \
+                "$HOME/.config/quickshell/rice-desktop" \
+                "$HOME/.config/quickshell/rice-settings" \
+                "$HOME/.config/quickshell/rice-lockscreen" \
+                "$HOME/.config/quickshell/rice-welcome" \
+                "$HOME/.config/quickshell/hyprquickpaper" \
+                "$HOME/.config/quickshell/rice-apps" \
+                "$HOME/.config/quickshell/rice-scene" \
+                "$HOME/.config/rice" \
+                "$HOME/.local/share/rice" \
+                "$HOME/.local/share/darkshadowshell" ;;
         *) return 0 ;;
     esac
 }
 
 dotfiles_env_profiles() {
-    printf '%s\n' end-4 caelestia mango stylish-dots serpantinum
+    printf '%s\n' end-4 caelestia mango stylish-dots serpantinum macshell darkshadowshell
 }
 
 dotfiles_backup_profile() {
@@ -159,6 +186,58 @@ dotfiles_run_upstream_installer() {
     esac
 }
 
+dotfiles_profile_deps_arch() {
+    case "$1" in
+        macshell)
+            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset inotify-tools kitty fastfetch zenity inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
+        darkshadowshell)
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland quickshell qt6-multimedia waybar swaync awww cava kitty fish fastfetch nautilus matugen wf-recorder grim slurp wl-clipboard cliphist wtype libnotify xdg-user-dirs jq curl python playerctl brightnessctl pamixer imagemagick ffmpeg mpvpaper zenity networkmanager bluez bluez-utils pipewire pipewire-pulse pipewire-audio wireplumber btop cmatrix peaclock pavucontrol gnome-calendar hyprsunset upower power-profiles-daemon ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji inter-font papirus-icon-theme gnome-themes-extra adw-gtk-theme adwaita-cursors ;;
+        *) return 0 ;;
+    esac
+}
+
+dotfiles_profile_deps_debian() {
+    case "$1" in
+        macshell)
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qml6-module-qtmultimedia pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder network-manager bluez brightnessctl upower libnotify-bin jq python3 curl rsync imagemagick ffmpeg zenity fonts-inter fonts-noto-core fonts-noto-color-emoji papirus-icon-theme ;;
+        darkshadowshell)
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt6-wayland waybar sway-notification-center cava kitty fish fastfetch nautilus wf-recorder grim slurp wl-clipboard cliphist wtype libnotify-bin xdg-user-dirs jq curl python3 playerctl brightnessctl pamixer imagemagick ffmpeg zenity network-manager bluez pipewire pipewire-pulse wireplumber btop pavucontrol gnome-calendar upower power-profiles-daemon fonts-noto-core fonts-noto-color-emoji fonts-inter papirus-icon-theme ;;
+        *) return 0 ;;
+    esac
+}
+
+dotfiles_install_profile_deps() {
+    local profile="$1"
+    [[ "${SKIP_PROFILE_DEPS:-0}" == "1" ]] && { info "Skipping dependency install for $profile (SKIP_PROFILE_DEPS=1)"; return 0; }
+    case "$profile" in macshell|darkshadowshell) ;; *) return 0 ;; esac
+    ensure_sudo || return 1
+    local -a pkgs=()
+    case "$PLATFORM" in
+        arch)
+            mapfile -t pkgs < <(dotfiles_profile_deps_arch "$profile")
+            ;;
+        debian)
+            mapfile -t pkgs < <(dotfiles_profile_deps_debian "$profile")
+            ;;
+        *) warn "Auto dependency install not supported for platform: $PLATFORM"; return 0 ;;
+    esac
+    (( ${#pkgs[@]} )) || return 0
+    info "Installing dependencies for $profile (${#pkgs[@]} packages)..."
+    # best effort: install in chunks, do not fail whole profile on optional package misses
+    local -a failed=()
+    local p
+    for p in "${pkgs[@]}"; do
+        pkg_install "$p" || failed+=("$p")
+    done
+    if (( ${#failed[@]} )); then
+        warn "Some dependencies were not installed for $profile: ${failed[*]}"
+        warn "Profile config will still be applied; install missing deps manually."
+    else
+        ok "Dependencies installed for $profile"
+    fi
+    return 0
+}
+
 dotfiles_apply_profile_config() {
     local profile="$1"
     resolve_configs || return 1
@@ -178,6 +257,22 @@ dotfiles_apply_profile_config() {
             # Themes/presets only; upstream installer is separate.
             if [[ -d "$CONFIGS_DIR/themes" ]]; then info "Serpantinum themes available in $CONFIGS_DIR/themes"; fi
             return 0
+            ;;
+        macshell)
+            if [[ -f "$CONFIGS_DIR/macshell/install.sh" ]]; then
+                bash "$CONFIGS_DIR/macshell/install.sh" || return 1
+            else
+                warn "MacShell config payload not found in $CONFIGS_DIR/macshell"
+                return 1
+            fi
+            ;;
+        darkshadowshell)
+            if [[ -f "$CONFIGS_DIR/darkshadowshell/install.sh" ]]; then
+                bash "$CONFIGS_DIR/darkshadowshell/install.sh" || return 1
+            else
+                warn "DarkShadowShell config payload not found in $CONFIGS_DIR/darkshadowshell"
+                return 1
+            fi
             ;;
         *) err "Unknown profile: $profile"; return 1 ;;
     esac
@@ -201,7 +296,7 @@ action_install_dotfiles_profile() {
     name="$(dotfiles_profile_name "$profile")"
 
     case "$profile" in
-        stylish-dots|end-4|caelestia|serpantinum|mango) ;;
+        stylish-dots|end-4|caelestia|serpantinum|mango|macshell|darkshadowshell) ;;
         *) err "Unknown profile: $profile"; return 1 ;;
     esac
 
@@ -222,14 +317,17 @@ action_install_dotfiles_profile() {
         confirm "$(t dotfiles_swap_confirm "$name")" || return 1
     fi
 
+    if [[ "$mode" != "--dotfiles-only" ]]; then
+        dotfiles_install_profile_deps "$profile" || warn "Dependency install had issues for $profile"
+    fi
     dotfiles_backup_for_swap "$profile" || return 1
 
     case "$profile" in
         stylish-dots)
             action_apply_stylish "$NVIM_PRESET" || return 1
             ;;
-        mango)
-            dotfiles_apply_profile_config mango || return 1
+        mango|macshell|darkshadowshell)
+            dotfiles_apply_profile_config "$profile" || return 1
             ;;
         end-4|caelestia)
             if [[ "$mode" == "--dotfiles-only" ]]; then

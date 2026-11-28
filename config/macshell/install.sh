@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Dotfiles-only installer for MacShell (Quickshell config). No package installs.
+set -euo pipefail
+SRC="$(cd "$(dirname "$0")" && pwd)"
+TS="$(date +%Y%m%d_%H%M%S_%N)_$$"
+BK="$HOME/.config-backup-macshell-$TS"
+BACKED_UP=0
+REG="${XDG_STATE_HOME:-$HOME/.local/state}/stylish-dots/backups.tsv"
+reg() { mkdir -p "$(dirname "$REG")"; printf '%s\t%s\t%s\n' "$(date '+%F %T')" "$1" "$2" >> "$REG"; }
+bk() { local t="$1" r="$2"; [ -e "$t" ] || [ -L "$t" ] || return 0; mkdir -p "$BK/$(dirname "$r")"; cp -a "$t" "$BK/$r"; reg "$t" "$BK/$r"; BACKED_UP=1; echo "backup: $t -> $BK/$r"; }
+cdir() { local s="$1" d="$2" r="$3"; [ -d "$s" ] || return 0; bk "$d" "$r"; mkdir -p "$d"; cp -a "$s/." "$d/"; echo "installed dir: $d"; }
+cfile() { local s="$1" d="$2" r="$3" m="${4:-644}"; [ -f "$s" ] || return 0; bk "$d" "$r"; mkdir -p "$(dirname "$d")"; install -m "$m" "$s" "$d"; echo "installed: $d"; }
+
+echo "=== Installing MacShell config from $SRC ==="
+cdir "$SRC/MacShell" "$HOME/.config/quickshell/MacShell" "quickshell/MacShell"
+cdir "$SRC/MacLock" "$HOME/.config/quickshell/MacLock" "quickshell/MacLock"
+cdir "$SRC/hypr-macshell" "$HOME/.config/hypr-macshell" "hypr-macshell"
+# optional greeter assets for later --login-screen setup
+[ -d "$SRC/MacGreeter" ] && mkdir -p "$HOME/.local/share/macshell/MacGreeter" && cp -a "$SRC/MacGreeter/." "$HOME/.local/share/macshell/MacGreeter/"
+
+# integrate hyprland lua module if user has hyprland.lua
+HL="$HOME/.config/hypr/hyprland.lua"
+MARK="-- >>> MacShell module (added by install.sh) >>>"
+if [ -f "$HL" ] && ! grep -qF "$MARK" "$HL"; then
+  bk "$HL" "hypr/hyprland.lua"
+  cat >> "$HL" <<'LUA'
+
+-- >>> MacShell module (added by install.sh) >>>
+hl.on("hyprland.start", function()
+    hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("sh ~/.config/quickshell/MacLock/enable-sleep-lock.sh")
+    hl.exec_cmd("sh ~/.local/bin/macshell-start")
+end)
+local qs = "qs -c MacShell ipc call "
+hl.bind("SUPER + Z",          hl.dsp.exec_cmd(qs .. "settings toggle"))
+hl.bind("SUPER + V",          hl.dsp.exec_cmd(qs .. "spotlight clipboard"))
+hl.bind("SUPER + period",     hl.dsp.exec_cmd(qs .. "spotlight emoji"))
+hl.bind("SUPER + Space",      hl.dsp.exec_cmd(qs .. "spotlight toggle"))
+hl.bind("ALT + TAB",          hl.dsp.exec_cmd(qs .. "switcher next"))
+hl.bind("CTRL + ALT + W",     hl.dsp.exec_cmd(qs .. "wallpapers toggle"))
+hl.bind("PRINT",              hl.dsp.exec_cmd(qs .. "screenshot region"))
+hl.bind("SUPER + L",          hl.dsp.exec_cmd("sh ~/.config/quickshell/MacLock/lock-via-ipc.sh"))
+-- <<< MacShell module <<<
+LUA
+  echo "installed: MacShell Hyprland module in $HL"
+fi
+
+chmod +x "$HOME/.config/hypr-macshell/scripts/"* 2>/dev/null || true
+chmod +x "$HOME/.config/quickshell/MacLock/"*.sh 2>/dev/null || true
+if [ "$BACKED_UP" = 0 ] && [ -d "$BK" ]; then rmdir "$BK" 2>/dev/null || true; fi
+
+echo ""
+echo "✓ MacShell config installed (dotfiles-only)."
+echo "  Backups: ${BK} (if created)"
+echo "  Notes:"
+echo "   - Packages NOT installed. MacShell needs Quickshell, Hyprland 0.55+ Lua config, qt6 deps."
+echo "   - Start: qs -c MacShell (or macshell-start if installed)."
+echo "   - Login screen/greeter is NOT configured by dotfiles-only."

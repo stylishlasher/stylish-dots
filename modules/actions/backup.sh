@@ -59,6 +59,8 @@ action_restore_profile() {
         stylish|stylish-dots) targets=("$HOME/.config/fish" "$HOME/.config/nvim" "$HOME/.config/fastfetch" "$HOME/README.md") ;;
         caelestia) targets=("$HOME/.config/caelestia" "$HOME/.config/quickshell/caelestia" "$HOME/.local/state/caelestia") ;;
         serpantinum) targets=("$HOME/.local/state/serpantinum" "$HOME/.config/quickshell/serpantinum") ;;
+        macshell) targets=("$HOME/.config/quickshell/MacShell" "$HOME/.config/quickshell/MacLock" "$HOME/.config/hypr-macshell" "$HOME/.local/share/macshell/MacGreeter") ;;
+        darkshadowshell|darkshadow) targets=("$HOME/.config/hypr" "$HOME/.config/kitty" "$HOME/.config/waybar" "$HOME/.config/waybar-presets" "$HOME/.config/rofi" "$HOME/.config/swaync" "$HOME/.config/matugen" "$HOME/.config/btop" "$HOME/.config/fastfetch" "$HOME/.config/fish" "$HOME/.config/quickshell/rice-desktop" "$HOME/.config/quickshell/rice-settings" "$HOME/.config/quickshell/rice-lockscreen" "$HOME/.config/quickshell/rice-welcome" "$HOME/.config/quickshell/hyprquickpaper" "$HOME/.config/quickshell/rice-apps" "$HOME/.config/quickshell/rice-scene" "$HOME/.config/rice" "$HOME/.local/share/rice" "$HOME/.local/share/darkshadowshell") ;;
         *) err "$(t unknown_profile "$profile")"; return 1 ;;
     esac
 

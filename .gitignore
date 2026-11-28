@@ -16,3 +16,8 @@ Thumbs.db
 # Machine-specific Fish universal variables
 fish/fish_variables
 config/bin/__pycache__/
+
+# User-copied profile sources (local only)
+/DarkShadowShell/
+/MacShell/
+/dots-hyprland/

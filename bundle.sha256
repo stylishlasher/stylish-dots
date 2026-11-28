@@ -72,6 +72,571 @@
 # mode 644 config/caelestia/zed/keymap.json
 # mode 644 config/caelestia/zed/settings.json
 # mode 644 config/caelestia/zen/userChrome.css
+# mode 644 config/darkshadowshell/assets/.gitkeep
+# mode 644 config/darkshadowshell/assets/banner-dark.svg
+# mode 644 config/darkshadowshell/assets/icon.png
+# mode 644 config/darkshadowshell/assets/logo.svg
+# mode 644 config/darkshadowshell/assets/showcase.webp
+# mode 644 config/darkshadowshell/assets/social-preview.png
+# mode 644 config/darkshadowshell/config/btop/themes/darkshadow.theme
+# mode 644 config/darkshadowshell/config/fastfetch/config.jsonc
+# mode 644 config/darkshadowshell/config/fish/conf.d/lavat-matugen.fish
+# mode 644 config/darkshadowshell/config/fish/conf.d/peaclock.fish
+# mode 644 config/darkshadowshell/config/fish/config.fish
+# mode 644 config/darkshadowshell/config/fish/functions/fish_prompt.fish
+# mode 644 config/darkshadowshell/config/fish/functions/fish_right_prompt.fish
+# mode 644 config/darkshadowshell/config/hypr/border-colors.txt
+# mode 644 config/darkshadowshell/config/hypr/colors.conf
+# mode 644 config/darkshadowshell/config/hypr/hypridle.conf
+# mode 644 config/darkshadowshell/config/hypr/hyprland-gui.lua
+# mode 644 config/darkshadowshell/config/hypr/hyprland.lua
+# mode 644 config/darkshadowshell/config/hypr/hyprlock.conf
+# mode 644 config/darkshadowshell/config/hypr/rice-dashboard.lua
+# mode 644 config/darkshadowshell/config/hypr/rice-dock.lua
+# mode 644 config/darkshadowshell/config/hypr/rice-notify.lua
+# mode 644 config/darkshadowshell/config/hypr/rice-rofi.lua
+# mode 644 config/darkshadowshell/config/hypr/rice-settings.lua
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/discover_hyprland_api.sh
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/floating_tile_toggle.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/hypr_ipc.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/infinite-desktop.sh
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/infinite_desktop_core.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/move_window.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/move_window_tiled.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/navigate_windows.py
+# mode 644 config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/resize_window.py
+# mode 644 config/darkshadowshell/config/kitty/bg-colors.conf
+# mode 644 config/darkshadowshell/config/kitty/colors.conf
+# mode 644 config/darkshadowshell/config/kitty/current-theme.conf
+# mode 644 config/darkshadowshell/config/kitty/kitty.conf
+# mode 644 config/darkshadowshell/config/matugen/config.toml
+# mode 644 config/darkshadowshell/config/matugen/templates/border-colors.txt
+# mode 644 config/darkshadowshell/config/matugen/templates/btop.theme
+# mode 644 config/darkshadowshell/config/matugen/templates/cava
+# mode 644 config/darkshadowshell/config/matugen/templates/kitty.conf
+# mode 644 config/darkshadowshell/config/matugen/templates/palette.json
+# mode 644 config/darkshadowshell/config/matugen/templates/peaclock
+# mode 644 config/darkshadowshell/config/matugen/templates/waybar.css
+# mode 644 config/darkshadowshell/config/rofi/colors.rasi
+# mode 644 config/darkshadowshell/config/rofi/config.rasi
+# mode 644 config/darkshadowshell/config/rofi/shadows.rasi
+# mode 644 config/darkshadowshell/config/rofi/tokyo.rasi
+# mode 644 config/darkshadowshell/config/swaync/colors.css
+# mode 644 config/darkshadowshell/config/swaync/config.json
+# mode 644 config/darkshadowshell/config/swaync/custom.css
+# mode 644 config/darkshadowshell/config/swaync/icons/backup.png
+# mode 644 config/darkshadowshell/config/swaync/icons/battery-quarter-solid.svg
+# mode 644 config/darkshadowshell/config/swaync/icons/battery-status.png
+# mode 644 config/darkshadowshell/config/swaync/icons/brightness-100.png
+# mode 644 config/darkshadowshell/config/swaync/icons/brightness-20.png
+# mode 644 config/darkshadowshell/config/swaync/icons/brightness-40.png
+# mode 644 config/darkshadowshell/config/swaync/icons/brightness-60.png
+# mode 644 config/darkshadowshell/config/swaync/icons/brightness-80.png
+# mode 644 config/darkshadowshell/config/swaync/icons/dropper.png
+# mode 644 config/darkshadowshell/config/swaync/icons/microphone-mute.png
+# mode 644 config/darkshadowshell/config/swaync/icons/microphone.png
+# mode 644 config/darkshadowshell/config/swaync/icons/music.png
+# mode 644 config/darkshadowshell/config/swaync/icons/palette.png
+# mode 644 config/darkshadowshell/config/swaync/icons/picture.png
+# mode 644 config/darkshadowshell/config/swaync/icons/timer.png
+# mode 644 config/darkshadowshell/config/swaync/icons/uptime.png
+# mode 644 config/darkshadowshell/config/swaync/icons/volume-high.png
+# mode 644 config/darkshadowshell/config/swaync/icons/volume-low.png
+# mode 644 config/darkshadowshell/config/swaync/icons/volume-mid.png
+# mode 644 config/darkshadowshell/config/swaync/icons/volume-mute.png
+# mode 644 config/darkshadowshell/config/swaync/icons/vpn.png
+# mode 644 config/darkshadowshell/config/swaync/images/airplane.png
+# mode 644 config/darkshadowshell/config/swaync/images/bell.png
+# mode 644 config/darkshadowshell/config/swaync/images/error.png
+# mode 644 config/darkshadowshell/config/swaync/images/ja.png
+# mode 644 config/darkshadowshell/config/swaync/images/note.png
+# mode 644 config/darkshadowshell/config/swaync/style.css
+# mode 644 config/darkshadowshell/config/swaync/themes/control_center.css
+# mode 644 config/darkshadowshell/config/swaync/themes/jakoolit.css
+# mode 644 config/darkshadowshell/config/swaync/themes/notifications.css
+# mode 644 config/darkshadowshell/config/waybar-presets/_last/config.jsonc
+# mode 644 config/darkshadowshell/config/waybar-presets/_last/style.css
+# mode 644 config/darkshadowshell/config/waybar-presets/current/config.jsonc
+# mode 644 config/darkshadowshell/config/waybar-presets/current/style.css
+# mode 644 config/darkshadowshell/config/waybar-presets/old/config.jsonc
+# mode 644 config/darkshadowshell/config/waybar-presets/old/style.css
+# mode 644 config/darkshadowshell/config/waybar/.ui.lock
+# mode 644 config/darkshadowshell/config/waybar/blank.png
+# mode 644 config/darkshadowshell/config/waybar/colors.css
+# mode 644 config/darkshadowshell/config/waybar/config.jsonc
+# mode 644 config/darkshadowshell/config/waybar/scripts/README.md
+# mode 644 config/darkshadowshell/config/waybar/scripts/catloop.sh
+# mode 644 config/darkshadowshell/config/waybar/scripts/config
+# mode 644 config/darkshadowshell/config/waybar/scripts/fonts/Skulltype.ttf
+# mode 644 config/darkshadowshell/config/waybar/scripts/fonts/Waycat.ttf
+# mode 644 config/darkshadowshell/config/waybar/scripts/skull.sh
+# mode 644 config/darkshadowshell/config/waybar/scripts/style.css
+# mode 644 config/darkshadowshell/config/waybar/style.css
+# mode 644 config/darkshadowshell/config/waybar/ws-active.css
+# mode 644 config/darkshadowshell/lua/rice-desktop.lua
+# mode 644 config/darkshadowshell/lua/rice-guard.lua
+# mode 644 config/darkshadowshell/lua/rice-infinite.lua
+# mode 644 config/darkshadowshell/lua/rice-keymap.lua
+# mode 644 config/darkshadowshell/lua/rice-keys.lua
+# mode 644 config/darkshadowshell/quickshell/hyprquickpaper/cache.sh
+# mode 644 config/darkshadowshell/quickshell/hyprquickpaper/config.json
+# mode 644 config/darkshadowshell/quickshell/hyprquickpaper/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/AppIcon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Band.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Btn.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Cell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Chip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Fab.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FileTile.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FilesApp.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FilesBar.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FilesDetails.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FilesSide.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FilesView.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/FolderGlyph.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Ic.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/IconBtn.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Job.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Layer.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Line.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/MiniPlayer.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/NavItem.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/NowPlaying.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Overlay.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PhotoTile.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PhotoViewer.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PhotosApp.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Pic.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PlayBtn.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PlayerApp.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PlayerHome.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/PlayerLibrary.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/QuickLook.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Rail.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Search.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Seg.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Shape.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/ShapePic.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Slider.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Sys.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/T.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Theme.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/TrackRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/Ui.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/VScroll.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/VideoStage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-apps/round.frag
+# mode 644 config/darkshadowshell/quickshell/rice-apps/round.frag.qsb
+# mode 644 config/darkshadowshell/quickshell/rice-apps/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/AppIcon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Bar.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BarPop.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BarSvc.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BarViz.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BatteryWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BlackHoleMark.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Blob.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/BluetoothMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/CalendarWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Card.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/CavaFeed.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/CavaUser.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Cheatsheet.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ClipboardPanel.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ClockWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ControlCenter.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Conv.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DText.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DashFont.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DatePillWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DateWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DeskMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Dock.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DockApps.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DockEdit.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DockMod.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/DynIsland.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/EditPanel.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/EditorWindow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/FocusWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Fonts.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ForecastWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Frame.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/GamePanel.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/GaugeWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/HoverLine.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/HugShape.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Icons.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Infinite.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Launcher.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LauncherM3.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LazyPanel.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LiquidRing.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LiquidWave.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Look.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LyricLine.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Lyrics.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LyricsUser.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/LyricsWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/MIcon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/MediaWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Mon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/MoonMark.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/MusicCardWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/MusicPop.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NPal.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NiriBackdrop.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NiriBlur.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NotchShape.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NotesWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NotifCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NotifServer.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Notifs.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/NowRingWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/PlayPillWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Player.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/PlayerWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/PowerMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ProgressWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/RecCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ResourcesWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/RoundImage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ScreenFrame.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Sfx.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/SfxBank.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/SfxTap.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Shadow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ShapeImage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ShotCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ShotEditor.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ShotPin.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/SkyWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/SlowSpin.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Snip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/SnipResult.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Sparkline.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/StatsHold.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/StorageWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/T.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/TaskView.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ThemeWave.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/TodoWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/ToolTipLite.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Tr.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/TrayMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Trigger.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/TrioWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/UserCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VBar.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Vibe.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VibeCover.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VibeEdge.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VibeLyrics.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VibeUser.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VibeWeather.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VizStrip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VizWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Vol.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VolumeMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/VolumeOsd.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WPal.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WallCanvas.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WallLum.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WallPicker.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WavyArc.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WavyLine.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WeatherPillsWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WeatherWidget.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WidgetWindow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WifiMenu.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/Wm.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WsStrip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/WxIcon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/emoji.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/iconfile.sh
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/iconthemes.sh
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/cs.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/de.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/es.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/fr.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/hu.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/id.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/it.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/ja.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/ko.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/nl.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/pl.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/pt-BR.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/ro.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/ru.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/sv.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/tr.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/uk.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/vi.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/lang/zh-CN.json
+# mode 644 config/darkshadowshell/quickshell/rice-desktop/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockBeat.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockCards.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockCtx.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockGlance.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockPlayer.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/LockView.qml
+# mode 644 config/darkshadowshell/quickshell/rice-lockscreen/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-scene/aurora.jpg
+# mode 644 config/darkshadowshell/quickshell/rice-scene/mesh.jpg
+# mode 644 config/darkshadowshell/quickshell/rice-scene/orbit.jpg
+# mode 644 config/darkshadowshell/quickshell/rice-scene/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/AboutPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/AccountPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/AutostartPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/BarLayoutPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/BarPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/BarStylesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/BindsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Blob.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Btn.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/CarePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Chip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ColorRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ColorsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ComponentsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/CursorsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/DesktopPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/EqualizerPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ExplorePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/FacePicker.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Field.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Fonts.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/FontsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/GamingPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Glyph.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/HomePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/HyprlandPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/I18n.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/I18nData.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Icon.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Icons.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/IdlePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/InfinitePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/InterfacePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/IslandPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/KeybindsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/KeyboardPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LanguagesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LayoutChip.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LayoutZone.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LiquidWave.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LoginScreenCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/LookFeelPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/M3.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/MoonLogo.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/MotionPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/NcMini.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/NotificationsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/OptionsList.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PageScroll.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PageSlot.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PanelMock.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PassField.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Pill.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PopupMock.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Prefs.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PresetPreview.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PresetScene.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/PresetsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ProfilesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/RecorderPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/RegionPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/RofiPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/RoundImage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SchemeTile.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ScreenPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ScreenTimePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SectionTitle.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SecurityPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Seg.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SegRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ServicesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SettingRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Sfx.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SfxBank.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SfxTap.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ShapeImage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ShapesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Slide.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SliderRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SoundTile.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SoundsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SpringGraph.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/StarField.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/SystemPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/T.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ThemePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ThemesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Tog.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ToggleRow.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/Tour.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/UpdatePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/VibePage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WallpaperPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WavyBar.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WavyRing.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WhatsNew.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WheelScroll.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WindowRulesPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/WindowsPage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/ZoneCard.qml
+# mode 644 config/darkshadowshell/quickshell/rice-settings/iconfile.sh
+# mode 644 config/darkshadowshell/quickshell/rice-settings/shell.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/Fonts.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/MoonLogo.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/Rise.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/RoundImage.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/Setup.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/Sfx.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/SfxBank.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/StarField.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/T.qml
+# mode 644 config/darkshadowshell/quickshell/rice-welcome/shell.qml
+# mode 644 config/darkshadowshell/settings/rice/color-mode
+# mode 644 config/darkshadowshell/settings/rice/cursor.json
+# mode 644 config/darkshadowshell/settings/rice/dashboard.json
+# mode 644 config/darkshadowshell/settings/rice/desktop.json
+# mode 644 config/darkshadowshell/settings/rice/effects.json
+# mode 644 config/darkshadowshell/settings/rice/hotcorner.json
+# mode 644 config/darkshadowshell/settings/rice/lock.json
+# mode 644 config/darkshadowshell/settings/rice/notify.json
+# mode 644 config/darkshadowshell/settings/rice/rofi.json
+# mode 644 config/darkshadowshell/settings/waybar/ui.json
+# mode 644 config/darkshadowshell/sounds/aurora.wav
+# mode 644 config/darkshadowshell/sounds/bubble.wav
+# mode 644 config/darkshadowshell/sounds/chime.wav
+# mode 644 config/darkshadowshell/sounds/droplet.wav
+# mode 644 config/darkshadowshell/sounds/glass.wav
+# mode 644 config/darkshadowshell/sounds/harp.wav
+# mode 644 config/darkshadowshell/sounds/keys.wav
+# mode 644 config/darkshadowshell/sounds/marimba.wav
+# mode 644 config/darkshadowshell/sounds/ping.wav
+# mode 644 config/darkshadowshell/sounds/ripple.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/bubble/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/crystal/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/intro/night.wav
+# mode 644 config/darkshadowshell/sounds/sfx/intro/open.wav
+# mode 644 config/darkshadowshell/sounds/sfx/intro/reveal.wav
+# mode 644 config/darkshadowshell/sounds/sfx/intro/tip.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/keys/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/music/calm.ogg
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pebble/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/pluck/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/retro/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/soft/type.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/add.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/click.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/done.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/page-next.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/page-prev.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/remove.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/select.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/slide.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/switch-off.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/switch-on.wav
+# mode 644 config/darkshadowshell/sounds/sfx/tap/type.wav
+# mode 644 config/darkshadowshell/wallpapers/aurora.jpg
+# mode 644 config/darkshadowshell/wallpapers/black-beach.jpg
+# mode 644 config/darkshadowshell/wallpapers/city-night.jpg
+# mode 644 config/darkshadowshell/wallpapers/cloud-hill.jpg
+# mode 644 config/darkshadowshell/wallpapers/dark-forest.jpg
+# mode 644 config/darkshadowshell/wallpapers/dawn-ridge.jpg
+# mode 644 config/darkshadowshell/wallpapers/evening-sky.jpg
+# mode 644 config/darkshadowshell/wallpapers/fuji-dusk.jpg
+# mode 644 config/darkshadowshell/wallpapers/grey-waves.jpg
+# mode 644 config/darkshadowshell/wallpapers/manga-mono.jpg
+# mode 644 config/darkshadowshell/wallpapers/mono-peaks.jpg
+# mode 644 config/darkshadowshell/wallpapers/night-peaks.jpg
+# mode 644 config/darkshadowshell/wallpapers/plum-blossom.jpg
+# mode 644 config/darkshadowshell/wallpapers/purple-tree.jpg
+# mode 644 config/darkshadowshell/wallpapers/sakura-blue.jpg
+# mode 644 config/darkshadowshell/wallpapers/sakura-night.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-aurora.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-black-hole-blue.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-black-hole.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-eclipse.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-galaxy.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-nebula.jpg
+# mode 644 config/darkshadowshell/wallpapers/space-planet.jpg
+# mode 644 config/darkshadowshell/wallpapers/starfall-lake.jpg
+# mode 644 config/darkshadowshell/wallpapers/teal-street.jpg
+# mode 644 config/darkshadowshell/wallpapers/torii-mono.jpg
 # mode 644 config/end4/environment.d/10-cursor.conf
 # mode 644 config/end4/gtk-3.0/settings.ini
 # mode 644 config/end4/gtk-4.0/settings.ini
@@ -127,6 +692,134 @@
 # mode 644 config/foot/foot.ini
 # mode 644 config/fuzzel/fuzzel.ini
 # mode 644 config/install.txt
+# mode 644 config/macshell/MacGreeter/README.md
+# mode 644 config/macshell/MacGreeter/hyprland.conf.in
+# mode 644 config/macshell/MacGreeter/hyprland.lua.in
+# mode 644 config/macshell/MacGreeter/shell.qml
+# mode 644 config/macshell/MacLock/.gitkeep
+# mode 644 config/macshell/MacLock/ClockGlyph.qml
+# mode 644 config/macshell/MacLock/ContourGlow.qml
+# mode 644 config/macshell/MacLock/Glass.qml
+# mode 644 config/macshell/MacLock/Glyph.qml
+# mode 644 config/macshell/MacLock/I18n.js
+# mode 644 config/macshell/MacLock/LockScreen.qml
+# mode 644 config/macshell/MacLock/MorphGlyph.qml
+# mode 644 config/macshell/MacLock/MorphText.qml
+# mode 644 config/macshell/MacLock/README.md
+# mode 644 config/macshell/MacLock/burn.frag
+# mode 644 config/macshell/MacLock/burn.frag.qsb
+# mode 644 config/macshell/MacLock/contourglow.frag
+# mode 644 config/macshell/MacLock/contourglow.frag.qsb
+# mode 644 config/macshell/MacLock/fade.frag
+# mode 644 config/macshell/MacLock/fade.frag.qsb
+# mode 644 config/macshell/MacLock/fonts/OpenRunde-Regular.otf
+# mode 644 config/macshell/MacLock/fonts/OpenRunde-Semibold.otf
+# mode 644 config/macshell/MacLock/glasstext.frag
+# mode 644 config/macshell/MacLock/glasstext.frag.qsb
+# mode 644 config/macshell/MacLock/hyprland.lua
+# mode 644 config/macshell/MacLock/liquidglass.frag
+# mode 644 config/macshell/MacLock/liquidglass.frag.qsb
+# mode 644 config/macshell/MacLock/ripple.frag
+# mode 644 config/macshell/MacLock/shell.qml
+# mode 644 config/macshell/MacShell/.gitkeep
+# mode 644 config/macshell/MacShell/AboutApp.qml
+# mode 644 config/macshell/MacShell/CCHaloLayer.qml
+# mode 644 config/macshell/MacShell/CalendarWidget.qml
+# mode 644 config/macshell/MacShell/CaptureGate.js
+# mode 644 config/macshell/MacShell/CardWidget.qml
+# mode 644 config/macshell/MacShell/ClockApp.qml
+# mode 644 config/macshell/MacShell/ClockGlyph.qml
+# mode 644 config/macshell/MacShell/ClockWidget.qml
+# mode 644 config/macshell/MacShell/CornerBorder.qml
+# mode 644 config/macshell/MacShell/Desktop.qml
+# mode 644 config/macshell/MacShell/DesktopIcon.qml
+# mode 644 config/macshell/MacShell/DesktopSheet.qml
+# mode 644 config/macshell/MacShell/Dissolve.qml
+# mode 644 config/macshell/MacShell/DockGlassPanel.qml
+# mode 644 config/macshell/MacShell/EdgeBlur.qml
+# mode 644 config/macshell/MacShell/EmojiData.js
+# mode 644 config/macshell/MacShell/ExtraWidgets.qml
+# mode 644 config/macshell/MacShell/FeatherBlur.qml
+# mode 644 config/macshell/MacShell/Fonts.js
+# mode 644 config/macshell/MacShell/GlassCapture.qml
+# mode 644 config/macshell/MacShell/GlassSegmented.qml
+# mode 644 config/macshell/MacShell/GlassShape.js
+# mode 644 config/macshell/MacShell/GlassSlab.qml
+# mode 644 config/macshell/MacShell/GlassSlider.qml
+# mode 644 config/macshell/MacShell/GlassSwitch.qml
+# mode 644 config/macshell/MacShell/I18n.js
+# mode 644 config/macshell/MacShell/ImageWidget.qml
+# mode 644 config/macshell/MacShell/Installer.qml
+# mode 644 config/macshell/MacShell/LiquidKnob.qml
+# mode 644 config/macshell/MacShell/LiquidScrollBar.qml
+# mode 644 config/macshell/MacShell/LiquidSlider.qml
+# mode 644 config/macshell/MacShell/LiquidSwitch.qml
+# mode 644 config/macshell/MacShell/LiveWall.qml
+# mode 644 config/macshell/MacShell/MacBar.qml
+# mode 644 config/macshell/MacShell/MacDock.qml
+# mode 644 config/macshell/MacShell/MacWidgets.qml
+# mode 644 config/macshell/MacShell/MarqueeText.qml
+# mode 644 config/macshell/MacShell/MenuBorder.qml
+# mode 644 config/macshell/MacShell/MinimizeFx.qml
+# mode 644 config/macshell/MacShell/MorphGlyph.qml
+# mode 644 config/macshell/MacShell/MorphText.qml
+# mode 644 config/macshell/MacShell/PictureSheet.qml
+# mode 644 config/macshell/MacShell/PlayerArt.qml
+# mode 644 config/macshell/MacShell/PlayerBtn.qml
+# mode 644 config/macshell/MacShell/PlayerGlyph.qml
+# mode 644 config/macshell/MacShell/PlayerWidget.qml
+# mode 644 config/macshell/MacShell/ResizeKnob.qml
+# mode 644 config/macshell/MacShell/SPopUp.qml
+# mode 644 config/macshell/MacShell/SafeCapture.qml
+# mode 644 config/macshell/MacShell/Spring.qml
+# mode 644 config/macshell/MacShell/TLGlyph.qml
+# mode 644 config/macshell/MacShell/VERSION
+# mode 644 config/macshell/MacShell/WGlyph.qml
+# mode 644 config/macshell/MacShell/WeatherHourCol.qml
+# mode 644 config/macshell/MacShell/WeatherIcon.qml
+# mode 644 config/macshell/MacShell/WeatherWidget.qml
+# mode 644 config/macshell/MacShell/Wheel.qml
+# mode 644 config/macshell/MacShell/WidgetVisual.qml
+# mode 644 config/macshell/MacShell/WindowBar.qml
+# mode 644 config/macshell/MacShell/WindowDecor.qml
+# mode 644 config/macshell/MacShell/apple-logo-black.svg
+# mode 644 config/macshell/MacShell/apple-logo-white.svg
+# mode 644 config/macshell/MacShell/assets/apps-dock.svg
+# mode 644 config/macshell/MacShell/assets/credits/0-ss.jpg
+# mode 644 config/macshell/MacShell/assets/credits/vsoultann.png
+# mode 644 config/macshell/MacShell/assets/fonts/OpenRunde-Regular.otf
+# mode 644 config/macshell/MacShell/assets/fonts/OpenRunde-Semibold.otf
+# mode 644 config/macshell/MacShell/assets/idle-music-note.png
+# mode 644 config/macshell/MacShell/assets/macshell-logo.png
+# mode 644 config/macshell/MacShell/assets/music-app.svg
+# mode 644 config/macshell/MacShell/assets/music-note.svg
+# mode 644 config/macshell/MacShell/burn.frag
+# mode 644 config/macshell/MacShell/burn.frag.qsb
+# mode 644 config/macshell/MacShell/contourglow.frag
+# mode 644 config/macshell/MacShell/contourglow.frag.qsb
+# mode 644 config/macshell/MacShell/dockglass.frag
+# mode 644 config/macshell/MacShell/dockglass.frag.qsb
+# mode 644 config/macshell/MacShell/dust.frag
+# mode 644 config/macshell/MacShell/dust.frag.qsb
+# mode 644 config/macshell/MacShell/fade.frag
+# mode 644 config/macshell/MacShell/fade.frag.qsb
+# mode 644 config/macshell/MacShell/folder.svg
+# mode 644 config/macshell/MacShell/genie.frag
+# mode 644 config/macshell/MacShell/genie.frag.qsb
+# mode 644 config/macshell/MacShell/genie.vert
+# mode 644 config/macshell/MacShell/genie.vert.qsb
+# mode 644 config/macshell/MacShell/lang/es.js
+# mode 644 config/macshell/MacShell/lang/ru.js
+# mode 644 config/macshell/MacShell/liquidglass-fixed.frag.qsb
+# mode 644 config/macshell/MacShell/liquidglass.frag
+# mode 644 config/macshell/MacShell/liquidglass.frag.qsb
+# mode 644 config/macshell/MacShell/macshell.lua
+# mode 644 config/macshell/MacShell/shell.qml
+# mode 644 config/macshell/MacShell/tintcard.frag
+# mode 644 config/macshell/MacShell/tintcard.frag.qsb
+# mode 644 config/macshell/hypr-macshell/.gitkeep
+# mode 644 config/macshell/hypr-macshell/75-apple-emoji.conf
+# mode 644 config/macshell/hypr-macshell/scripts.zip
 # mode 644 config/mako/config
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
@@ -425,8 +1118,137 @@
 # mode 755 config/bin/styletext
 # mode 755 config/caelestia/firefox/native_app/app.fish
 # mode 755 config/caelestia/install.sh
+# mode 755 config/darkshadowshell/bin/border-sync
+# mode 755 config/darkshadowshell/bin/desktop-set
+# mode 755 config/darkshadowshell/bin/font-set
+# mode 755 config/darkshadowshell/bin/hypr-set
+# mode 755 config/darkshadowshell/bin/logout
+# mode 755 config/darkshadowshell/bin/mute-state
+# mode 755 config/darkshadowshell/bin/peaclock-live
+# mode 755 config/darkshadowshell/bin/record
+# mode 755 config/darkshadowshell/bin/rice-account
+# mode 755 config/darkshadowshell/bin/rice-app
+# mode 755 config/darkshadowshell/bin/rice-apps-helper
+# mode 755 config/darkshadowshell/bin/rice-backup
+# mode 755 config/darkshadowshell/bin/rice-bar
+# mode 755 config/darkshadowshell/bin/rice-battery
+# mode 755 config/darkshadowshell/bin/rice-bluetooth
+# mode 755 config/darkshadowshell/bin/rice-busy
+# mode 755 config/darkshadowshell/bin/rice-calendar
+# mode 755 config/darkshadowshell/bin/rice-canvasd
+# mode 755 config/darkshadowshell/bin/rice-care
+# mode 755 config/darkshadowshell/bin/rice-cava
+# mode 755 config/darkshadowshell/bin/rice-cc
+# mode 755 config/darkshadowshell/bin/rice-clip
+# mode 755 config/darkshadowshell/bin/rice-colors
+# mode 755 config/darkshadowshell/bin/rice-cursor
+# mode 755 config/darkshadowshell/bin/rice-dashboard
+# mode 755 config/darkshadowshell/bin/rice-desktop
+# mode 755 config/darkshadowshell/bin/rice-doctor
+# mode 755 config/darkshadowshell/bin/rice-effects
+# mode 755 config/darkshadowshell/bin/rice-eq
+# mode 755 config/darkshadowshell/bin/rice-explore
+# mode 755 config/darkshadowshell/bin/rice-files
+# mode 755 config/darkshadowshell/bin/rice-find
+# mode 755 config/darkshadowshell/bin/rice-focus
+# mode 755 config/darkshadowshell/bin/rice-fonts
+# mode 755 config/darkshadowshell/bin/rice-fps
+# mode 755 config/darkshadowshell/bin/rice-gamebar
+# mode 755 config/darkshadowshell/bin/rice-hotcorner
+# mode 755 config/darkshadowshell/bin/rice-infinite
+# mode 755 config/darkshadowshell/bin/rice-keymap
+# mode 755 config/darkshadowshell/bin/rice-launch
+# mode 755 config/darkshadowshell/bin/rice-lock
+# mode 755 config/darkshadowshell/bin/rice-look
+# mode 755 config/darkshadowshell/bin/rice-lyrics
+# mode 755 config/darkshadowshell/bin/rice-media
+# mode 755 config/darkshadowshell/bin/rice-minimal
+# mode 755 config/darkshadowshell/bin/rice-niri
+# mode 755 config/darkshadowshell/bin/rice-notify
+# mode 755 config/darkshadowshell/bin/rice-notifyd
+# mode 755 config/darkshadowshell/bin/rice-nowplaying
+# mode 755 config/darkshadowshell/bin/rice-perf
+# mode 755 config/darkshadowshell/bin/rice-player-mpris
+# mode 755 config/darkshadowshell/bin/rice-power
+# mode 755 config/darkshadowshell/bin/rice-preset
+# mode 755 config/darkshadowshell/bin/rice-profile
+# mode 755 config/darkshadowshell/bin/rice-region
+# mode 755 config/darkshadowshell/bin/rice-report
+# mode 755 config/darkshadowshell/bin/rice-rofi
+# mode 755 config/darkshadowshell/bin/rice-rules
+# mode 755 config/darkshadowshell/bin/rice-run
+# mode 755 config/darkshadowshell/bin/rice-screens
+# mode 755 config/darkshadowshell/bin/rice-screentime
+# mode 755 config/darkshadowshell/bin/rice-sddm
+# mode 755 config/darkshadowshell/bin/rice-security
+# mode 755 config/darkshadowshell/bin/rice-services
+# mode 755 config/darkshadowshell/bin/rice-settings
+# mode 755 config/darkshadowshell/bin/rice-settings-size
+# mode 755 config/darkshadowshell/bin/rice-sfx
+# mode 755 config/darkshadowshell/bin/rice-shadows
+# mode 755 config/darkshadowshell/bin/rice-sound
+# mode 755 config/darkshadowshell/bin/rice-stats
+# mode 755 config/darkshadowshell/bin/rice-sys
+# mode 755 config/darkshadowshell/bin/rice-sysline
+# mode 755 config/darkshadowshell/bin/rice-taskview
+# mode 755 config/darkshadowshell/bin/rice-term
+# mode 755 config/darkshadowshell/bin/rice-theme
+# mode 755 config/darkshadowshell/bin/rice-todo
+# mode 755 config/darkshadowshell/bin/rice-tray
+# mode 755 config/darkshadowshell/bin/rice-uninstall
+# mode 755 config/darkshadowshell/bin/rice-update
+# mode 755 config/darkshadowshell/bin/rice-vibe
+# mode 755 config/darkshadowshell/bin/rice-volume
+# mode 755 config/darkshadowshell/bin/rice-wallpaper
+# mode 755 config/darkshadowshell/bin/rice-walls
+# mode 755 config/darkshadowshell/bin/rice-weather
+# mode 755 config/darkshadowshell/bin/rice-welcome
+# mode 755 config/darkshadowshell/bin/rice-wifi
+# mode 755 config/darkshadowshell/bin/rice-win
+# mode 755 config/darkshadowshell/bin/rice-wm
+# mode 755 config/darkshadowshell/bin/rice-ws-watch
+# mode 755 config/darkshadowshell/bin/screenshot
+# mode 755 config/darkshadowshell/bin/waybar-autohide
+# mode 755 config/darkshadowshell/bin/waybar-preset
+# mode 755 config/darkshadowshell/bin/waybar-reload
+# mode 755 config/darkshadowshell/bin/waybar-set
+# mode 755 config/darkshadowshell/bin/wifi-menu
+# mode 755 config/darkshadowshell/bin/ws-go
+# mode 755 config/darkshadowshell/bin/ws-state
+# mode 755 config/darkshadowshell/bin/ws-watch
+# mode 755 config/darkshadowshell/install.sh
+# mode 755 config/darkshadowshell/quickshell/hyprquickpaper/commands.sh
+# mode 755 config/darkshadowshell/quickshell/rice-desktop/Stats.qml
 # mode 755 config/end4/install.sh
 # mode 755 config/fish/config.fish
+# mode 755 config/macshell/MacGreeter/list.sh
+# mode 755 config/macshell/MacGreeter/macshell-greeter
+# mode 755 config/macshell/MacGreeter/macshell-greeter-apply
+# mode 755 config/macshell/MacGreeter/macshell-greeter-sync
+# mode 755 config/macshell/MacGreeter/net.sh
+# mode 755 config/macshell/MacGreeter/run-greeter.sh
+# mode 755 config/macshell/MacLock/build-shaders.sh
+# mode 755 config/macshell/MacLock/enable-sleep-lock.sh
+# mode 755 config/macshell/MacLock/genius-lyrics.py
+# mode 755 config/macshell/MacLock/lock-via-ipc.sh
+# mode 755 config/macshell/MacLock/spotify-canvas.py
+# mode 755 config/macshell/MacShell/assets/about-info.sh
+# mode 755 config/macshell/MacShell/assets/brightness.sh
+# mode 755 config/macshell/MacShell/assets/check-update.sh
+# mode 755 config/macshell/MacShell/assets/open-folder.sh
+# mode 755 config/macshell/MacShell/assets/open-path.sh
+# mode 755 config/macshell/MacShell/assets/recent-files.sh
+# mode 755 config/macshell/MacShell/assets/tone.sh
+# mode 755 config/macshell/MacShell/fixfont.py
+# mode 755 config/macshell/MacShell/genius-lyrics.py
+# mode 755 config/macshell/MacShell/macshell-update
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-dynwall.sh
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-gaming.sh
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-make-sounds.py
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-setwall.sh
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-wallpaper.sh
+# mode 755 config/macshell/hypr-macshell/scripts/macshell-wallpause.sh
+# mode 755 config/macshell/install.sh
 # mode 755 config/mango/install.sh
 # mode 755 config/mango/install_debian.sh
 # mode 755 config/mango/scripts/apply-matugen-accent
@@ -528,6 +1350,672 @@ ae2926b5bfc827c0a9bd5dcc2a6e46bda3e1b4c6efee39dd3417b0af23629577  config/caelest
 0b04112533cc191c2a1f626d172c014d05d6a55a2af961f27588d5ccf54f45fd  config/caelestia/zed/keymap.json
 b38385df06e138b51de3954e7798bc829d810b7e415d85a261f52a6215c63c54  config/caelestia/zed/settings.json
 3553d38e0fffb31a8e795e051544c83bc20943ffedf63ab04cf4c547bc42be11  config/caelestia/zen/userChrome.css
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/darkshadowshell/assets/.gitkeep
+814bf81a0ea524736b5ce825587628effa459be8d6b5ce1cd623e0b59ca66ef8  config/darkshadowshell/assets/banner-dark.svg
+d54bb2f6d8821b9704c9ef960361d39339d10e9333bfbb7c88b98275f4887d84  config/darkshadowshell/assets/icon.png
+e00c86495010810b68e7945fb3e207c2f1da5aa7536d56b8d61c90f02dc3c5ce  config/darkshadowshell/assets/logo.svg
+20b8857ac1bef3ed80c0b4b39050b5c68568d08e13510efbdd49e48bcfb296b4  config/darkshadowshell/assets/showcase.webp
+c575ac3c083d928cd41b5f1f9bb64c920af7e80edcdbf947eee9c459832c4091  config/darkshadowshell/assets/social-preview.png
+8264ee2274e58ea46ab6a92709a2ae4b978deefee59b5d57cf43a865aa2a41d2  config/darkshadowshell/bin/border-sync
+395d6592ddc6abfea6148b3fcf6eeba0371eb8e4429a2bc0e92ad54e810e46b3  config/darkshadowshell/bin/desktop-set
+bfd1a98cb05adda521a0c839f94a87e350c32d87d06ffa973ab62da652157e34  config/darkshadowshell/bin/font-set
+eb0a52fd5a627274b512144f1100f34b9df33ed5a3ab9abb2e8c3fc49bfec9d3  config/darkshadowshell/bin/hypr-set
+07c791c34c76f28835b9db7ec0a1ff0476ae5c8d9ced7705977a0f2d9cc8bbab  config/darkshadowshell/bin/logout
+5fd15f65634f93c2e0e8cbde7bc480a445392f6861b8a6fdcbd75b6214c47604  config/darkshadowshell/bin/mute-state
+eca9b0c64f13e2e0cf96ea18e8c8ef900781a5e675acb4490346dc437bbbe01e  config/darkshadowshell/bin/peaclock-live
+f4d785ccf2cd3d5d6ea3a35e6d9495eaf6bcb80caa2149cecfcf58cc0ca8d031  config/darkshadowshell/bin/record
+5f05917bc8efe00a5a66f7fab754960cdf20d019c0950011e7a7fc03611a4fe2  config/darkshadowshell/bin/rice-account
+b4a512118c3ab56621fc8aaccd94d4098cfaafbd64e851d759552b0324831321  config/darkshadowshell/bin/rice-app
+47b59095896ef1dfab5f44dd5273b6553dd3084899e9981a47f25979b7af529e  config/darkshadowshell/bin/rice-apps-helper
+11c640d13c642ed9c4255bcdb3e179dc38ce827cdd8deb770c5611d0e063d91f  config/darkshadowshell/bin/rice-backup
+b8510de211418fa444c79d15fc19fdc767ca4923e6b5f4516c4e35e25d555b39  config/darkshadowshell/bin/rice-bar
+4b4c5a6f6c1045808d57e9086d45810df0cd65d6c388e7e09462d6cdc4c0f726  config/darkshadowshell/bin/rice-battery
+7c2af37992390aec26520b85a267957a6e4c46a8cc6f3be0d10b31a4c87816c9  config/darkshadowshell/bin/rice-bluetooth
+31fdc2dcf28dfd240dacdae4cb9ab1d453b3e5d0625fa0e4f9ce4f1908b2db5a  config/darkshadowshell/bin/rice-busy
+9ff3df9dea605ff8ff15ec966fe3bccf019ed8ae5b67a8d8b2425297c8673bba  config/darkshadowshell/bin/rice-calendar
+ec00f2b23ccdc3bd2659123c0413336bcd1ebe94df900173c02d75f3360a05f0  config/darkshadowshell/bin/rice-canvasd
+89a392631397d6466c5ee61e40ffc5de525921436c9100f7b344ac51197c0052  config/darkshadowshell/bin/rice-care
+646235998b07eaefbeff2fb3d7b0186685ef470ed1e7da77444695d484b84d09  config/darkshadowshell/bin/rice-cava
+89679095fdd7d6b78246dd7e61a28defa2a2efafe36ef40efa9ec99ea42d0582  config/darkshadowshell/bin/rice-cc
+aa435cff1650bb98e2f1a0f1d88dae3017baebe2534aad2b8ad064b3d789f89f  config/darkshadowshell/bin/rice-clip
+c0950ebcb7a7c711449b32d24484b2bd4ca1a3893791e5287dca3a626b8c4ebf  config/darkshadowshell/bin/rice-colors
+7bad60689f18e4b71a42761187dc66c1c4e988562d4103b1e5afbf6be873335f  config/darkshadowshell/bin/rice-cursor
+b071c4633fac1e8165dc3ff0cd513f20568d8fc00006dc2a0cffcc052ff0f798  config/darkshadowshell/bin/rice-dashboard
+df40a32926927ce4c76a07640ffde14be8189680bc065be80fde4bf8384a225a  config/darkshadowshell/bin/rice-desktop
+b013fa57edff45b19c1502f834a07abcbbc875b5d489bc1de3f55a4cdd0993ff  config/darkshadowshell/bin/rice-doctor
+701a57fb180ea35dd5a97e98da1439edc2092898af2ae26b4dd4a995c983889a  config/darkshadowshell/bin/rice-effects
+384b7bf67ba3402a38202c7bfa51f2340f52c81ae601b84f51c07608598e03e4  config/darkshadowshell/bin/rice-eq
+618858b9f0944a573cd31a6a16902ab55f0dc2c2c42812742c6909bd0d5cd0c0  config/darkshadowshell/bin/rice-explore
+f83b0e4ce195cd8a69ec0562d7cec9092ec6de5c59b03335a7c47000aff749eb  config/darkshadowshell/bin/rice-files
+c567811f26b92e7152e51a11b6fcba130e55e1ccab18fb17a32fc9ab6d7b137d  config/darkshadowshell/bin/rice-find
+4ab2c7ce3700507c4d9feccdfd339f0195960cdb72120c14b9f9522e99ef4b7b  config/darkshadowshell/bin/rice-focus
+58562005171999a92fc523d00da7a65b43979f82a5420b5c7507a869ac642fa2  config/darkshadowshell/bin/rice-fonts
+2942364dfb641a7ae8066fa55bf2e4ac31414e00521b3d0c4d2ce57c222503e1  config/darkshadowshell/bin/rice-fps
+f76c251fd1af4cd67788eca197929671d5fe731b64f36216af9f60decdbe09c0  config/darkshadowshell/bin/rice-gamebar
+506e12e3130d131d77028b22caafe1a7d95dde8bb3a1669b81195b36fb1d38a2  config/darkshadowshell/bin/rice-hotcorner
+9b57d743d20c12ea50399d3981629effd604408c49d519786c505123be9ded38  config/darkshadowshell/bin/rice-infinite
+2ac05d35d7f4bbdb7a1ce40d38eb7c0c946a3188a9b8642167bd8210e87f06ba  config/darkshadowshell/bin/rice-keymap
+eff1888df6bd1c82222c2f14346ebc8f9abd1c0c754ecba926720ec918f5ae87  config/darkshadowshell/bin/rice-launch
+4c2efebd93fdea1817109bc081a91d9747f9f3e29ab038f1b0f08f4ff4aa5367  config/darkshadowshell/bin/rice-lock
+dc03a18ef29e4a6eb1de0823c09bf1fcf3f7161728c8997a4c4d5a535d6de403  config/darkshadowshell/bin/rice-look
+19b375cc790b27f71405cfc18452cfd01486843697c2d30e75ff695e8bbd9a13  config/darkshadowshell/bin/rice-lyrics
+2384df39375063cc361dc855a022f32a501ac042cc1592c97ec7d8d6268293bc  config/darkshadowshell/bin/rice-media
+7f18b349e0467a51018919c8cdf9221bf029d04ebca93d7aaac688a94ceb161a  config/darkshadowshell/bin/rice-minimal
+921a7d4dd9792c8731a8f6c8e9d71799f56893bd522e4e3c8e348b488679f3fd  config/darkshadowshell/bin/rice-niri
+2bb3a4e1e4b5809323bf100977288c5d58734fb12cc410ed12a70a176d23d355  config/darkshadowshell/bin/rice-notify
+76d37b96d5d54c1b3a96cc459866a78354e306892329650ae62e64fb5a15611d  config/darkshadowshell/bin/rice-notifyd
+bcd9abe26348e26a61505acdfe49792c8e9ca6b14c63b6a6d08bacc6a52c3bf0  config/darkshadowshell/bin/rice-nowplaying
+b0b085f8d2040229c37f9b56fc85fa7adf930b15de942619bc6d9cee681a6d12  config/darkshadowshell/bin/rice-perf
+641789da2fd651987029a5d4e18256dce9d699a2da716697c91018e518e03876  config/darkshadowshell/bin/rice-player-mpris
+85e84101e57d6fa395d98550e2170da5a69b13c080391e235f80ec89c4bdf11e  config/darkshadowshell/bin/rice-power
+18217d4551351b91d0e4abfea56e3e17606c42b759baa56a922ddf4dc6fa6a52  config/darkshadowshell/bin/rice-preset
+16a0fdf370c6a6d1edec0764ba09e710f3c14854579e65ff039084d3bb0bca81  config/darkshadowshell/bin/rice-profile
+14758a4b148bbfcb73f1525c514e2dce945c809210f9e38a7b258083da830d51  config/darkshadowshell/bin/rice-region
+0b64f017ee33675ae8c6663916b081222b3de26e9cc23aa63ef5af5356afba0c  config/darkshadowshell/bin/rice-report
+28618d50d949dd10092c3b645508bb829836d92841094b24a256fcab3a4cdcca  config/darkshadowshell/bin/rice-rofi
+77c3134bce4c5a874eafdcf130c7dd1e644547b9f13d857b1d7a388e1975f174  config/darkshadowshell/bin/rice-rules
+d0af95dafb96f25918f3ff259be6eb0bba0b10e23596f270b9d57c436afdfdd4  config/darkshadowshell/bin/rice-run
+817fe5fdcb2943ed26bb25653ac5bc9e49c3d97c9cbe3caeee9773b83d0b9362  config/darkshadowshell/bin/rice-screens
+16d2827913d217fb16cdde199e8816438388e918e3403d5a4a22e5e5ddc6d5d7  config/darkshadowshell/bin/rice-screentime
+a84afab36a03f81e8368093ea42374b608739474eaaa11d459e9dc60196f32dd  config/darkshadowshell/bin/rice-sddm
+57fd9fc867e46295530f74e990fed098847f21b3b8fbbfb462d3fd854f9c677e  config/darkshadowshell/bin/rice-security
+3454c5c14c5b99d5c05e7a9dd0f0be59dddc0b551cd24601877092b92eb8caf3  config/darkshadowshell/bin/rice-services
+8a46a2e76343ed82aaf52bc71b3814076a7bff01b5625477554a82238bf60b04  config/darkshadowshell/bin/rice-settings
+afc3db4f189ccb7117aed997fdcad14f08029a1045be02370c270513a9ade10b  config/darkshadowshell/bin/rice-settings-size
+fd1c75519202dd930803e420c1bd9d48a508b94ff93aa03a16262e0132fb0870  config/darkshadowshell/bin/rice-sfx
+89f749c34dd8962cca9fd0b02f0133c196d54a8c72ee158485839f77adc7a235  config/darkshadowshell/bin/rice-shadows
+671389866d02fee83653affa202c9bffe16f2c0358d47d85003da6b55b50354f  config/darkshadowshell/bin/rice-sound
+0d8ef098090314ebeb119c618a348325a431d015fdc43871a3f3c27e1fd27649  config/darkshadowshell/bin/rice-stats
+42c65d9f8e530b19238e9546e8650a090bca782797a3fd3db8e53055765b7d9d  config/darkshadowshell/bin/rice-sys
+73d546597b387c47e97f9ad0c8fc7c4ce0c5c18d97675aa982ce459b1d6950e3  config/darkshadowshell/bin/rice-sysline
+db3c93deee388661aa1886f9451a3ff39764d826aee36bb99a4010a788c99088  config/darkshadowshell/bin/rice-taskview
+15d70584aaf47d8917f2087830a006063ba7952c89cdf889fadd033866029fae  config/darkshadowshell/bin/rice-term
+3d32f14394b115dbde2bb777fdd3bda3f80e27b5ffc6b0ef93204935d65190e6  config/darkshadowshell/bin/rice-theme
+bd24439ccd1fb2f5a5f395b4cd15afdb6e76ac5e4b20bf11a0ecfb671277d0a1  config/darkshadowshell/bin/rice-todo
+ec3d3281ef752703e7a8dd4cb8bde10408b6768fd9a66d5d3e1d979b83b292fd  config/darkshadowshell/bin/rice-tray
+adcdca55ab45af1331faf04d6f2143e5222c1474ac61b7a193164a40f70859cd  config/darkshadowshell/bin/rice-uninstall
+72d6eab526abc5708a046645608972e0e79830e12e7a6b41695c364e4d6773a2  config/darkshadowshell/bin/rice-update
+0e8cdbea8ffc5a614bbf6e87188535369f4c676e95b9cc09b7761f32e141040b  config/darkshadowshell/bin/rice-vibe
+80e7cb285b1125377358519e6128a5804dec75b57e6bff18820d5a71b9a569a5  config/darkshadowshell/bin/rice-volume
+803519e45c9e8c93f508a85b2dc000feda0c2b8a9f6286ba52550081664ad812  config/darkshadowshell/bin/rice-wallpaper
+72203123ae6fc78d1cfe96086daafc31a0c1b0c40ef7fd074b40ef53c3fc6671  config/darkshadowshell/bin/rice-walls
+a695a9f294872e01bbc1f80917bbeaa6ab5b3bd17d88d954b134d133ca6b5ca5  config/darkshadowshell/bin/rice-weather
+95ab41fd8942abcb6465929b4e395ccbfc23bf4c70ae88a5672dbb17ccdbae6a  config/darkshadowshell/bin/rice-welcome
+cd109524e92bbd9ea18d9211418f8681a36b225529823c9169e3f2523ee8eaae  config/darkshadowshell/bin/rice-wifi
+32d9244e2ae0be12c166aaf0062a0673f9991ad39541ca53c85bf0094aa14b4f  config/darkshadowshell/bin/rice-win
+113715f68e00ea6495cf87b078f4ff21a907fa32b018c2d5655aba66d29d71a3  config/darkshadowshell/bin/rice-wm
+1d045ae570f2b9510fba95ea680c2eac9570472920746557846cb0f93c250c9f  config/darkshadowshell/bin/rice-ws-watch
+cb7e38b4134a529ba9296dfc8f239eec2b8751273ad335418861e0fe5ff0aa3e  config/darkshadowshell/bin/screenshot
+e08b10071db64257c37a8c02aded6417dc90301b04dc93c0a6643292d20a6c4f  config/darkshadowshell/bin/waybar-autohide
+09039825154285e92d99b229eebc79a4150b67b942f7ae2bbdb45442a3c44d4b  config/darkshadowshell/bin/waybar-preset
+a99a88fafe0954735cdd95f9d7c62e5f8fbd19b96868736bf36c429bd23e0efe  config/darkshadowshell/bin/waybar-reload
+4ce66ead06a515a51489662dceeb6d0f51895b205c4908c7bfedd740d13b67ba  config/darkshadowshell/bin/waybar-set
+c6ddfbb87cd6601e5e282adc90544d722ff84e5b56b1358c409d33d1add76592  config/darkshadowshell/bin/wifi-menu
+eccefd37340e5d84a869dd937f1aa5d064cb2824706a58bc683da6754d7fd463  config/darkshadowshell/bin/ws-go
+c6cd134b23249f1a04c361b42d0e569db97a9debad0956acdae130acd5ab60f2  config/darkshadowshell/bin/ws-state
+c8ee607991f861270254df61da3de2a5e487c47a00c4bc683d50ddf76836103c  config/darkshadowshell/bin/ws-watch
+587e9ece9de89320271804d3f597b9a3126a2202648d1c07d8296f186a1cff2b  config/darkshadowshell/config/btop/themes/darkshadow.theme
+58b8e9239b63a40f46d34ae2e2a3d83dc5bc076fb827cbbcbb419875e7ea75e1  config/darkshadowshell/config/fastfetch/config.jsonc
+b7d7795790f386b67551b3ba17eb1e633969c2b575f8402d45e4887f00a685d8  config/darkshadowshell/config/fish/conf.d/lavat-matugen.fish
+1710f7bd36e8578a9185e33eff9dacf0f492945272ad871a0bae6dd7e00caae3  config/darkshadowshell/config/fish/conf.d/peaclock.fish
+b9785fecbd6437fc391dc9a7190b0e24b6b1b43f19838abd0c0d7b0a75962971  config/darkshadowshell/config/fish/config.fish
+6c9fc3f78e67ce112a0ac96dee498f86449031c531f38be7fe6809c85f38c119  config/darkshadowshell/config/fish/functions/fish_prompt.fish
+8b25ea4ec8db2896969a6019024e58ec6f84be515da4b085377ceeb596a4184e  config/darkshadowshell/config/fish/functions/fish_right_prompt.fish
+77d358d523fc23486b4d92818320a7f5db178e9c07700c9034a10c227e9b5230  config/darkshadowshell/config/hypr/border-colors.txt
+bfb58b19bacc3d2a8d06cfeff8d507805d47569c7dff0d05efca3bdb80064590  config/darkshadowshell/config/hypr/colors.conf
+6d3d9a8bf9d3827e9248c4008923fd93dbddd8594d7be3ba3037a68274708946  config/darkshadowshell/config/hypr/hypridle.conf
+8765ff4b4234de1fac7fd7162445b8309eeec9f03935754875775394f4b1f6cc  config/darkshadowshell/config/hypr/hyprland-gui.lua
+28c6e68b38569fbcbbd51d32bc1f1276ba40ac94135501eeb5c878349e432801  config/darkshadowshell/config/hypr/hyprland.lua
+224556db12b25744a89ba57f119100304d0aff2f5b8bf97b8b4e52968e8a91ee  config/darkshadowshell/config/hypr/hyprlock.conf
+5c82ae8bf6e668bff9162b9f4046561b739e59c0046fbb27815873a4a0ae115d  config/darkshadowshell/config/hypr/rice-dashboard.lua
+494dbf4494bd7c9601d4e4359fc936b61fe6333852ac16d08059058a92cdc4c5  config/darkshadowshell/config/hypr/rice-dock.lua
+c7b56a646ae43a2c40a01e9e89a2dc54dcf49022e3056990bc70cb5401fc5e86  config/darkshadowshell/config/hypr/rice-notify.lua
+8ca4566d8dd7b991ae8a45e5dd3e21d1e4b6bdfc015daec8c8e628680cce68db  config/darkshadowshell/config/hypr/rice-rofi.lua
+cf2a29ef102ae70690f01ccbb4ea5f5f896f8b1940b41cdf93740752a1ee02c0  config/darkshadowshell/config/hypr/rice-settings.lua
+e355b7629a593ab36c2b311b5f2e4fde178a384992af4c0e4e93b6c06850b15e  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/discover_hyprland_api.sh
+525995e82b6be2b60b548dbce98f9580c9568029a4ed308e7a8d810caffbe88b  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/floating_tile_toggle.py
+758dc719cb770b254455110629e1fe2bd652a20a6dc9da5185a73b78bacce42c  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/hypr_ipc.py
+17f4e32a5175e7727e77a306e99d7a961a4022c7583ad165c4b544f15af58412  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/infinite-desktop.sh
+f0fef46a9f5bad66cc5b5eb651eae349896b1de2a94e06027a7c0944b22cd7bb  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/infinite_desktop_core.py
+7e8dbc4cca70ab1e263b025509eb7332e4768ec131722c990b50e3777ac4581f  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/move_window.py
+ddc52e5992d2358e9be8221aad99ad4cf23f6ead0adfe8870b992e2cac8c9cf9  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/move_window_tiled.py
+b2c9d5c7b7a3ee256d14d6159ca75addf9602fa634e686fd1ed76de9aff6dfb7  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/navigate_windows.py
+e63dbd8a5da4717770c4a1b9114b42ea0cc6979138482ae0f81c842afa38ee9e  config/darkshadowshell/config/kitty/Hyprland Infinite Desktop (Do not delete)/resize_window.py
+a635dff7c8f27fd13c9486b714fa10a1793d577aaead115bd980f924975ef5bd  config/darkshadowshell/config/kitty/bg-colors.conf
+1fb6966c14e91648e9a606749b7f6b6fccf7d8d7502fa68893c369579a49352e  config/darkshadowshell/config/kitty/colors.conf
+5ea82031152faf58fabd1a033ec7874144b1c41da4e6376c464785d259f0a7b8  config/darkshadowshell/config/kitty/current-theme.conf
+e52056943afc4e2c14ec1982cad6ce706a435df6613e3275ddd037ef21a3dd4e  config/darkshadowshell/config/kitty/kitty.conf
+46a0eeca405797e2ba591a07e8c45eb18fbfececac9e553c23bcfe681f399b60  config/darkshadowshell/config/matugen/config.toml
+2ce5aeb0bf4ceb5d214b424cd08ed05dc5077bd789626714d2deeee61cf1f02c  config/darkshadowshell/config/matugen/templates/border-colors.txt
+2546e943219e725c510bac06a8a231a5772b3ee95b81f60fec0b22d565347ec4  config/darkshadowshell/config/matugen/templates/btop.theme
+f7c0734e2126a1f0dc0d859865ca4eeba345b6d986f95957954ea677f8d68ef2  config/darkshadowshell/config/matugen/templates/cava
+080605c20ba2970fd05035c04f7242e0a35ff69c441e441d0ac2cc50d41859fb  config/darkshadowshell/config/matugen/templates/kitty.conf
+76aa8a018c3e7cc07474457db0d4966558836c1ca30b087dc15010c2ae5976b3  config/darkshadowshell/config/matugen/templates/palette.json
+ff5bb3e5812a194618077ec38334047a1dbd8900b17a3cbe2455045a80b012b2  config/darkshadowshell/config/matugen/templates/peaclock
+2aaced509a9dc788eea02611c619ac3897a8e0f28a691e704906708e9b9c4819  config/darkshadowshell/config/matugen/templates/waybar.css
+d30dcf18e712721503c78ae72e49e3b90f0ea74433265160c741d4a46115f72f  config/darkshadowshell/config/rofi/colors.rasi
+e778b98653095d9fa1133decfbda956bdfe45aeb5ecb28148ff9956fdfaa32fb  config/darkshadowshell/config/rofi/config.rasi
+368a90aa69256ef01c5043ba69ddb32f5b96399d8ba71770de7ccd793c90cc8e  config/darkshadowshell/config/rofi/shadows.rasi
+753c5ed60a30b545cb5350ec877aff2b6ccc8ae21881b6a0e53c3a73b0b82d46  config/darkshadowshell/config/rofi/tokyo.rasi
+538d791c3495876873d1d515412bf947a8752fdda5ef0d1c583a7869dd7cefc8  config/darkshadowshell/config/swaync/colors.css
+b86ad382e4cb3ed59ce6ecc965b0c0c172255d9d5389b34ad87c8fe25654ab69  config/darkshadowshell/config/swaync/config.json
+bb2121e945ef1541459fbcf95702ead79b1eeab5a649e05776997612dd71d4d6  config/darkshadowshell/config/swaync/custom.css
+c160fc7b995805dca5f5b612b7652d9f28c3178564b8d82dd21d9d0b118b14b4  config/darkshadowshell/config/swaync/icons/backup.png
+6f9d019e8d6bcd43731df2f0f06d28c81f4b2de36c45290b1a92ae3dcab58f26  config/darkshadowshell/config/swaync/icons/battery-quarter-solid.svg
+f56dd3ec87b2678069d5624f1ce62b13445d875c3c1645243163b79561187a78  config/darkshadowshell/config/swaync/icons/battery-status.png
+8b48564fde533103c507b066d7a08eaad1fb43a3c9da36de6f1b8add4fcd5a2e  config/darkshadowshell/config/swaync/icons/brightness-100.png
+8554937c0b7a830a033e2657cb3bba3fd98c721c67027add4b388155eafd0f9f  config/darkshadowshell/config/swaync/icons/brightness-20.png
+a2de3c7e04cdb88c5fc8885c90d7e6b77728386e2709abe3110056512dbc3783  config/darkshadowshell/config/swaync/icons/brightness-40.png
+a83f6719ba8473acda87601a52e908b69069acbbfdc968f926f8df45d2aee935  config/darkshadowshell/config/swaync/icons/brightness-60.png
+482bdaac8a4dff87c1b359703fa6bfd23686c657619b1d0608553bc0db11d0f4  config/darkshadowshell/config/swaync/icons/brightness-80.png
+03611bbead8b62de1ef179cd37250507e6f04c3145f492855d60ee97d3082044  config/darkshadowshell/config/swaync/icons/dropper.png
+54cc37aa18e060363a2e86ce5bebde184ee56b3cb0edeed03b8ba8303967951d  config/darkshadowshell/config/swaync/icons/microphone-mute.png
+10bd36a6f36d350d1b02af6abc4622c85f47aa05916c1cfdc496b706e3005045  config/darkshadowshell/config/swaync/icons/microphone.png
+917f797f54be6f998ec0f9291ec695fc3c8ea182d06e13555257442c3044e9ba  config/darkshadowshell/config/swaync/icons/music.png
+e0e393d578b2fc725f5787aac630abd7d411e6adef42db927a44f55a3bfa0b0c  config/darkshadowshell/config/swaync/icons/palette.png
+077d836939a9fe17e6e8f0ce879e7d397b4cd9205a33601b73ca88a7674300de  config/darkshadowshell/config/swaync/icons/picture.png
+f6bf628de63e0ecaa3acf770a1642685d6438e02f3869c28439b9c723489f345  config/darkshadowshell/config/swaync/icons/timer.png
+c08e80e78ae3878741b1f092c67410d783c362ae111eeda865cb558f8e9f4f4b  config/darkshadowshell/config/swaync/icons/uptime.png
+a49cb6b75465b01e685bc334e5cf4d3ec7a8dafb37dcff2b37332367b10ee62b  config/darkshadowshell/config/swaync/icons/volume-high.png
+65d21a893fe4eb418f45de5525611fefa6f69ef96112cd366541f6dc8af2de1e  config/darkshadowshell/config/swaync/icons/volume-low.png
+0295900d649f439657c48a386bf35ded3c2826ea6fb7f42e7f5e51be84c8a788  config/darkshadowshell/config/swaync/icons/volume-mid.png
+93761ea491e5acf7d3e67860a43d8ff55b60ad33d69c1da1433f642f24ef57ba  config/darkshadowshell/config/swaync/icons/volume-mute.png
+8e22991f9f6d73bcd013e489f0faac562408e0a4df478aceff9a5ea3bb9236cf  config/darkshadowshell/config/swaync/icons/vpn.png
+192393a41b4cec1734e319ac2baded453c61ec0d4f2bdcc0a0e4a651c30cac59  config/darkshadowshell/config/swaync/images/airplane.png
+e6749f1828a24cc9769482374bb0190b63b044ecc5fd14e594fedc1b3be0ce18  config/darkshadowshell/config/swaync/images/bell.png
+ba75965770d7cad7297e7cfe588c099deebd6a5920d75956f53342fc69800196  config/darkshadowshell/config/swaync/images/error.png
+fd791241fa1f102ea13628e79685f589b2bfbbe7d0fcaf0354cced33bdbb9d0f  config/darkshadowshell/config/swaync/images/ja.png
+fc74be3b976b43684a06ed269d75f93cec1e992e7516746d97e10c11e106f282  config/darkshadowshell/config/swaync/images/note.png
+ab35754b90425f8bfa75115a016689297694c0abae8b0cac685d635d25ce7a01  config/darkshadowshell/config/swaync/style.css
+b76869b7247f459be191262ad80b820f48e025dc6f7c98514ecc4abed16ee5e2  config/darkshadowshell/config/swaync/themes/control_center.css
+296a2703feeec82f694920e1eebaea003167c0a4e4eed9efe22aa27b6d3b4a1a  config/darkshadowshell/config/swaync/themes/jakoolit.css
+f093b78f58268058090823f35d59481cfad52b2995bbaef98e0d0272dbd96de6  config/darkshadowshell/config/swaync/themes/notifications.css
+f8c6b30d03558f0c51aa762ef1720799112274c96b8226ae602a4499b789765c  config/darkshadowshell/config/waybar-presets/_last/config.jsonc
+335b35b1409d57376e9a8b6febd884c096550dbadd902c2a46209642238e395d  config/darkshadowshell/config/waybar-presets/_last/style.css
+3e6898891098d016f2f8216b539106169f97273aea2179b03c22df159d461fe5  config/darkshadowshell/config/waybar-presets/current/config.jsonc
+6abb905d2db5c9341762bf1e53494ad70bc2fad4c0eb2e3cde56d91230f6a60f  config/darkshadowshell/config/waybar-presets/current/style.css
+691eb4d065ee355851cae82c82018ace5aa7a7cc77766a5ebfa51b757c88566d  config/darkshadowshell/config/waybar-presets/old/config.jsonc
+74fd18d019d7f87cec5be46f740ece198ecffacfb1935d74f0454e442300d3f9  config/darkshadowshell/config/waybar-presets/old/style.css
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/darkshadowshell/config/waybar/.ui.lock
+64d25b7aab97f54232c25400865eb7c56c887a8510000c31a2264406c9e8365c  config/darkshadowshell/config/waybar/blank.png
+2943550355a8d336842da97f9fef76c7b0675d98b432316fa9758f27f1fdae0f  config/darkshadowshell/config/waybar/colors.css
+f3218e6c6e237ef008bd130b394d45dce8b779040a8e117a83cae2a815a071f9  config/darkshadowshell/config/waybar/config.jsonc
+fc9d904d7eb91c129df5086c4218a7e2d1b3e7595c459f704001140316698c0b  config/darkshadowshell/config/waybar/scripts/README.md
+c7d5652529401b67a5ce76b2ac595599e17493b39691bfe009b95f15d0fc0cf5  config/darkshadowshell/config/waybar/scripts/catloop.sh
+1efe43564c62942e46934a52723bb14b99b6eddfb3da4293f8201d4e184ef198  config/darkshadowshell/config/waybar/scripts/config
+c0b3464e5928831fddc02cc51b33bcbe499a3382e0f5df6c3c8f432506468228  config/darkshadowshell/config/waybar/scripts/fonts/Skulltype.ttf
+5bba2dbeff83868fcdcfd264e9e84364b86b787f3fdf755cf7a0200a273f643f  config/darkshadowshell/config/waybar/scripts/fonts/Waycat.ttf
+91746caf81e1e95644c3dbe5544fa16babe85de2f9751d53707686d921e6811b  config/darkshadowshell/config/waybar/scripts/skull.sh
+679e673e4412afc06313077f4fc2a5e58de5bd65e609f30713fe826d5378981e  config/darkshadowshell/config/waybar/scripts/style.css
+d527b326db8cbb36a1bd2e02914b96f8747d293c0eca8501c26af125ab7aeb90  config/darkshadowshell/config/waybar/style.css
+b9068acf83293166d51a194ecef85d1051f6dc44f2c9ffd79949a176369d7fb3  config/darkshadowshell/config/waybar/ws-active.css
+a502dcee3dbdcbad84173969963e7e79200a083810f3da19993d391eee48acfc  config/darkshadowshell/install.sh
+bec9cb1f09cc0bb0f9a0fbce2d9a2576eef0d1634a7be9c7bd657021298edefe  config/darkshadowshell/lua/rice-desktop.lua
+da5cffd4488848ec849b570d14fcf21ae8a461df8b27bd16e963e02a8906e30d  config/darkshadowshell/lua/rice-guard.lua
+321b30dce14e42baf83dc16cb58098d9a20888e374bca391804b39367d4ba06c  config/darkshadowshell/lua/rice-infinite.lua
+febb09e941318077d328b1a2058ef7722bc64d241c65ed1fe87d48bbedd1047d  config/darkshadowshell/lua/rice-keymap.lua
+c7343774fda70c27169293d88f9abb8ef2903cc3543a4e6af716ed5a01612e84  config/darkshadowshell/lua/rice-keys.lua
+ad9d1b571ff66e0bdbff0b73802c15dae0a4bd62f4918833f73631f2ce49afb8  config/darkshadowshell/quickshell/hyprquickpaper/cache.sh
+1545e4638767fb37d6a02e96b531c2fa6876350b4063901f2b514bf0dd43f69a  config/darkshadowshell/quickshell/hyprquickpaper/commands.sh
+408b8434b2c8d56252827e00d57974e4324018ef16552e8d54febd40d83c35ab  config/darkshadowshell/quickshell/hyprquickpaper/config.json
+d2146769d14586563370e7b75950263068d0e318224cf5024ec387d12acd7724  config/darkshadowshell/quickshell/hyprquickpaper/shell.qml
+a208c8bab660dc1b3edf538717248066e994d46675541b4c30365ff14a8a9dd2  config/darkshadowshell/quickshell/rice-apps/AppIcon.qml
+c0a28838acb70044d39465dc5d21decc268e4348ac169d6a4510373fbbc0e309  config/darkshadowshell/quickshell/rice-apps/Band.qml
+1489aef45aab3fc6fbbb52791245b39d433064c75e0710a8d005031202216ba1  config/darkshadowshell/quickshell/rice-apps/Btn.qml
+dcd11c954949e18cc971d5182e1358705c6edd4ba203212ebda89a664fbec83c  config/darkshadowshell/quickshell/rice-apps/Cell.qml
+6826d3ac18c686fffaf09b41ca2ac0151903facca0b37d252c2fca463f75563f  config/darkshadowshell/quickshell/rice-apps/Chip.qml
+8aa54071d6148711ac815331700f6d6915652b79f0a2ba8d077c177d413c707f  config/darkshadowshell/quickshell/rice-apps/Fab.qml
+4431a43cab209042cc665d3292aa08a83ac6f33a02c5f8e0fd6070ee090cb9a6  config/darkshadowshell/quickshell/rice-apps/FileTile.qml
+79ebd99af32b28ee32652ea99060108b424bb04189af43ba32d4ef6857fffe98  config/darkshadowshell/quickshell/rice-apps/FilesApp.qml
+962636a823ec7c24ac3993b251daed02b6ce6b96bef71d897c90c7b6260af8f8  config/darkshadowshell/quickshell/rice-apps/FilesBar.qml
+3031bcfc9d0cbfd8daa0e9e1118cf64cd2dcc784c4ce33a9aa551d25685e7e9a  config/darkshadowshell/quickshell/rice-apps/FilesDetails.qml
+af2a30b0c65dabc0776f00c59ee624fa784a92b88c17ec06074f9d9ffc2756b1  config/darkshadowshell/quickshell/rice-apps/FilesSide.qml
+68f732fc40534a5f617ef7b94b61bd379cd16d4978b62b6f15ba064a383e4630  config/darkshadowshell/quickshell/rice-apps/FilesView.qml
+ac357d431881f59a6b1d5d39b70e30ee61996ff968b5efc42dff1f323bc2f730  config/darkshadowshell/quickshell/rice-apps/FolderGlyph.qml
+5227dd53e450c84755d98f7e509c0b3dd00efed1ec7eda2ff83e2a89689390cd  config/darkshadowshell/quickshell/rice-apps/Ic.qml
+7750c9bac566e4e97c7693b9f7827d8587eef0a5fd5d97167b9a02c022bd3065  config/darkshadowshell/quickshell/rice-apps/IconBtn.qml
+81fdcc45a75adea7c3f1c5e7d6c6491171bc23f252a384ab8468451c63adb67a  config/darkshadowshell/quickshell/rice-apps/Job.qml
+ba352d1f73c981df597c364a0352d385745dc6e50cf8337d9e246c15ca4ffa4f  config/darkshadowshell/quickshell/rice-apps/Layer.qml
+feddf412301bd6dbe1d8fedb0a2728abd132a9e5b90074fe890e6b3b3efa8bf3  config/darkshadowshell/quickshell/rice-apps/Line.qml
+fbfbaa0d678351e7be0c49a8514629cf4a01837fe6ead7e55983f8f29a2feaee  config/darkshadowshell/quickshell/rice-apps/MiniPlayer.qml
+54e67d8e6ff2e86988431fad47602045b96b2f8ff52926767f8e304b3667f2ad  config/darkshadowshell/quickshell/rice-apps/NavItem.qml
+c838ef5aff79f1e2636f5e8e727f140e0795966c5ce207e28f050895a27a4eb1  config/darkshadowshell/quickshell/rice-apps/NowPlaying.qml
+8d45e6683e22a7ce46b30eca8816805b85f97e9c67cfa72bfb270e788256f2cc  config/darkshadowshell/quickshell/rice-apps/Overlay.qml
+4b93520f7414792f06fdd51491fca7cbe0f9fbee115daf74a9a4ae885bb98e7b  config/darkshadowshell/quickshell/rice-apps/PhotoTile.qml
+691d4c166f62b011849addcfa6504b81ac54a89cc8fb24c31c4d30f0b8a7312f  config/darkshadowshell/quickshell/rice-apps/PhotoViewer.qml
+b0d5424ff52cd899c09970e03003320113bde3a0c89a222ddd49cf99720934e5  config/darkshadowshell/quickshell/rice-apps/PhotosApp.qml
+ed3f1f10633a871d93dddb36803f75f6740b962a9becb6e13400bd87a0a19869  config/darkshadowshell/quickshell/rice-apps/Pic.qml
+554f1ae49d02d15c4528fad518c727e5d6c6bd9de934f0c7c38ebbdc5c1f8eb9  config/darkshadowshell/quickshell/rice-apps/PlayBtn.qml
+2ea4cc98ea899fcd2f5b43fd9fc6fb213ddd2011df0a89b17ba945a629e6be9d  config/darkshadowshell/quickshell/rice-apps/PlayerApp.qml
+8535779c71ee408c87cceaadc8a616ec3bb6488ed4cee35fc0d487c860753e84  config/darkshadowshell/quickshell/rice-apps/PlayerHome.qml
+bf00b9b968f9df9e308e6d805056494e4671960c7c7daffdf304881bdd8ed035  config/darkshadowshell/quickshell/rice-apps/PlayerLibrary.qml
+2bc8c3c2849569d08b6fcc81da3178bac0dcd89fef92d4325cab2f75b7c4da28  config/darkshadowshell/quickshell/rice-apps/QuickLook.qml
+7a7747808d9db11973da979baff062be3dbafc1e735fbefad110ba3f87a1a25c  config/darkshadowshell/quickshell/rice-apps/Rail.qml
+1894917e5d3b8e41d0a010fbbf911923990c848a69889f163b4b6171873e6862  config/darkshadowshell/quickshell/rice-apps/Search.qml
+bab211295c918b491e6627dcbf458da1d8568868983d4e5c995b7c9ee7c0e2e5  config/darkshadowshell/quickshell/rice-apps/Seg.qml
+2ef2b7a2fcbbb4a0f4db74da35b41ee69af2e56988a6863f8eac75ade138d150  config/darkshadowshell/quickshell/rice-apps/Shape.qml
+bbbc16bf4b9a8062cabca95038da7e3753c949b159fdd34f234b7bf664117e84  config/darkshadowshell/quickshell/rice-apps/ShapePic.qml
+258aab32d2ac16f5c242f93a294cfcd9ec0470acb9f4754fa3b66d6404029a6b  config/darkshadowshell/quickshell/rice-apps/Slider.qml
+bb49825225f66faebe8d77b315025c5760ae34c18afc485a72832aef9ef95e88  config/darkshadowshell/quickshell/rice-apps/Sys.qml
+715a97849acc417e2bd0fa4a453a156194f70846b5f7a9aeb28bc5ca4e3c16ac  config/darkshadowshell/quickshell/rice-apps/T.qml
+6476df5eb561d17157dfa5fc99e9471b3d5d1f0f049ba871d68107ccc8ad952b  config/darkshadowshell/quickshell/rice-apps/Theme.qml
+aa2ba2f4fd424aefa0714f184ee239576950c52ebe190e5f33d97887ff0b56c6  config/darkshadowshell/quickshell/rice-apps/TrackRow.qml
+d36f5863ace0c4306699b93cf5bc7dd38b66ce0b52ec397cbb6be8686ca8c2f1  config/darkshadowshell/quickshell/rice-apps/Ui.qml
+276b1959c3a82973e266aaa0e6bf3ce97f77a0af27075b70ead7e51260586dbe  config/darkshadowshell/quickshell/rice-apps/VScroll.qml
+7194d620839d458f89cdcbe57170acb4aea1e3bc9e915c20a8b07ec704d2d13b  config/darkshadowshell/quickshell/rice-apps/VideoStage.qml
+f09a3c2674098179bde6b45d75b2f54926263d1dd2032d6e860ca4b8135db88e  config/darkshadowshell/quickshell/rice-apps/round.frag
+9fba0c5047dcbde9aef276bcf6214a2e5002793de244a23cad12aa3b6cb621b5  config/darkshadowshell/quickshell/rice-apps/round.frag.qsb
+2d7773aed0f66653e3ae564c31c0447826587fb0958a7ec94d1050b1439aefc3  config/darkshadowshell/quickshell/rice-apps/shell.qml
+1f3daabe492a3ea0b12f69d22bcda81d0a66ff88d9321a439be0f58df882758c  config/darkshadowshell/quickshell/rice-desktop/AppIcon.qml
+654c3b950f65139494aab1fd4956e5fb2fc5e0a056c72366585bd6880fb8029d  config/darkshadowshell/quickshell/rice-desktop/Bar.qml
+a16085f9cb837322c09b1426ce880463ef2bae80774d32e6820a806a1c60990d  config/darkshadowshell/quickshell/rice-desktop/BarPop.qml
+d61743470a2791b999bff14bc28d229b9e5fd20769d05d076052442f90ff4406  config/darkshadowshell/quickshell/rice-desktop/BarSvc.qml
+faeea3237b37cbd15884c26bbf33558b8cc22d6f41f3a57d5c6b8c87669c3cec  config/darkshadowshell/quickshell/rice-desktop/BarViz.qml
+17fc4cb97f2f7bdfcf30a8ca18df235687ef00a5569f4dd7122bde96643988b9  config/darkshadowshell/quickshell/rice-desktop/BatteryWidget.qml
+58aa45f12dcef8ffab0a636f3a497876e44274d1db328f401f645d38442ef87f  config/darkshadowshell/quickshell/rice-desktop/BlackHoleMark.qml
+4f5978cc384dd2a2189bbaebce96eac7a9e7033a045b5b5a43e4177be7bb0d0a  config/darkshadowshell/quickshell/rice-desktop/Blob.qml
+2043548caa8c3a15e1e6b5ccc89488319f78c46db7ece0a2c23a3f4a68a5bd0b  config/darkshadowshell/quickshell/rice-desktop/BluetoothMenu.qml
+cae8829ffbe5473d48f87d100614ae8b9c4daa164843ba0594f0f228c84032c1  config/darkshadowshell/quickshell/rice-desktop/CalendarWidget.qml
+0859473af4a1483736b457ea4673e1106c80e70fc10c182cdf3b1d4e792231ce  config/darkshadowshell/quickshell/rice-desktop/Card.qml
+e8fe8be0d4af6c5668713dcca934ac32f53a857199586655814aed2c481215b6  config/darkshadowshell/quickshell/rice-desktop/CavaFeed.qml
+6dc04a9b8a17dd3676257f4f8638b5c6bac251c6f4358d95f00db637a8019922  config/darkshadowshell/quickshell/rice-desktop/CavaUser.qml
+f293a99e73a7b6caf1f6831b9b7c322acd57e1cb4a4f645aad28b08b86050593  config/darkshadowshell/quickshell/rice-desktop/Cheatsheet.qml
+8e9bd55fa5ee889debd937ceb0541cd947679df8494981916e76e7fe15255ce2  config/darkshadowshell/quickshell/rice-desktop/ClipboardPanel.qml
+bdde05340ecae3b0065167ad613ce7923d5a4ba6fca6e4b14dcbd3c2f4f32c0e  config/darkshadowshell/quickshell/rice-desktop/ClockWidget.qml
+3e1abf42c26e316de246ed1f6c74330aac016a916a371ec25616a7872804346c  config/darkshadowshell/quickshell/rice-desktop/ControlCenter.qml
+4c6b7e6a702e48f3bca72ede52f2770ae809eb91718f30edb14b2543818af537  config/darkshadowshell/quickshell/rice-desktop/Conv.qml
+d64e4917e9c5813878726565f659c019bda318577817048204d0fa50f0e0cd62  config/darkshadowshell/quickshell/rice-desktop/DText.qml
+40f39efee2ff72e539e22c3388eb8f80101cf9c9d48af7b2e74f65039e02eb67  config/darkshadowshell/quickshell/rice-desktop/DashFont.qml
+8e0bd30852419c7aa52759e1f2cb6a9598f4bddf807e87a3d39bd4f10140afd2  config/darkshadowshell/quickshell/rice-desktop/DatePillWidget.qml
+3bd94ab6e0b666023dc720d750e930ec79b507c2482b7f6716614235f39bbe19  config/darkshadowshell/quickshell/rice-desktop/DateWidget.qml
+d610ea717309dae3b6702c9142188adc397e611a99ecab5986c0cf966a3d04ec  config/darkshadowshell/quickshell/rice-desktop/DeskMenu.qml
+46594d7073dcfe30d8f3051ee2888750f4f7fadc9edffeff4894d082e5a8f2a5  config/darkshadowshell/quickshell/rice-desktop/Dock.qml
+1a337515f9ee93dac9b5318a1ca100a90fc138609e8b155f7866edd8f328bee9  config/darkshadowshell/quickshell/rice-desktop/DockApps.qml
+7a9f3d440310f71978be06fa1e6ccea4f0cee4ed1d23ef6cf5db078ed2eb215a  config/darkshadowshell/quickshell/rice-desktop/DockEdit.qml
+078db6ed4eaf8a12786d00e7f77d2041b47c4008cdc3e2fb9f934f78925cfafe  config/darkshadowshell/quickshell/rice-desktop/DockMod.qml
+fce63cf9541c1224fa37beeeed5f39f99282f052be61158eef3a0c27f88c01bc  config/darkshadowshell/quickshell/rice-desktop/DynIsland.qml
+9c6a0cb43b51384c5dafd0f27feb8fd3f8c070581e12ac52df81b03ccd6bd864  config/darkshadowshell/quickshell/rice-desktop/EditPanel.qml
+3ea1f8610a9634d1d3454a094cfca22a38f4a74af7ce7746e3e132e84aaff09e  config/darkshadowshell/quickshell/rice-desktop/EditorWindow.qml
+69891d3007fed05c17962b11802f2997f276555b74dce75ff8af0f71e051fcfb  config/darkshadowshell/quickshell/rice-desktop/FocusWidget.qml
+fe1582f8243cb51aa3972f7fa644243f3e300dad4eb497c4ca4460f186b69b86  config/darkshadowshell/quickshell/rice-desktop/Fonts.qml
+aff493bbcb80070e363b9fb7a7969281c3e8ce806a48e3c51d6c253aab7845eb  config/darkshadowshell/quickshell/rice-desktop/ForecastWidget.qml
+fb0570fd50180a0a630279ee49c69ac3bc37ce996529f9180ed1fb8971a8b855  config/darkshadowshell/quickshell/rice-desktop/Frame.qml
+c4336c1ad2b22fe1c4a00e145624187a41fff0d1c298c4349ddf3777f2e2c31d  config/darkshadowshell/quickshell/rice-desktop/GamePanel.qml
+d8e7509d422c6638e0702b65b7a849234a8b8ae4afa62488d5085cedf2572927  config/darkshadowshell/quickshell/rice-desktop/GaugeWidget.qml
+089a54f6b841106c0782ca2d09923da41636e64d8f77727f5720bfc11cec9300  config/darkshadowshell/quickshell/rice-desktop/HoverLine.qml
+33fd82dfd3b09aea1b83f0ee492697e25f1c54737c36dd9aa8189d32e862f443  config/darkshadowshell/quickshell/rice-desktop/HugShape.qml
+a0dc9ca3c19e465812b32f8671baa271277b8956b46f73d9f868624724723157  config/darkshadowshell/quickshell/rice-desktop/Icons.qml
+b5e895d435296bbb2b52ed3df22e08173cc655b0ec7da4cffe9c6eab269d59a4  config/darkshadowshell/quickshell/rice-desktop/Infinite.qml
+2d7499908610b0429dfef21b0a794195b9c0ef9afa8ccd9b0aa599c1dd19e5a6  config/darkshadowshell/quickshell/rice-desktop/Launcher.qml
+509afdb9dcfe7ecf3feffe275825684fb105e695eb02da3a42d7d6aaafd25cb9  config/darkshadowshell/quickshell/rice-desktop/LauncherM3.qml
+1f3d2c5067c5722efbb4062a308bf547e6cc03d69580d477f85f0010dec4b9fa  config/darkshadowshell/quickshell/rice-desktop/LazyPanel.qml
+8e2d7dd4a1dc6b82fa7960db2a4968187d7b7d49a97db117e02d7b10c11e2d30  config/darkshadowshell/quickshell/rice-desktop/LiquidRing.qml
+a31e54a4a1e52715c99f27cb890a6250abb8b812ace0859639706f3bdd9e64ca  config/darkshadowshell/quickshell/rice-desktop/LiquidWave.qml
+e05e3c21126e70c4e31dcb949b075936eecce7f0c28d3185cded2bc5199f103a  config/darkshadowshell/quickshell/rice-desktop/Look.qml
+768026365c4f7ece369fe75a2c41686bb6f15ff6165ccb4f36c38f19b1856aa0  config/darkshadowshell/quickshell/rice-desktop/LyricLine.qml
+5a55d4108f76f45bf3662733fd5457cba69c121e4c32a23354891793db3a5c0f  config/darkshadowshell/quickshell/rice-desktop/Lyrics.qml
+ae915ed68383d18dbe14225ea91f5c4dcb3c4fd574b3122a6d5adb8dff7b0df5  config/darkshadowshell/quickshell/rice-desktop/LyricsUser.qml
+1ddf080f2872258370723035119e707d3ebf3b8e4f71fe0c5e2d9377d14f405c  config/darkshadowshell/quickshell/rice-desktop/LyricsWidget.qml
+d4306523c36d9945d0d1e51c8224cc8733400c8e481d4aed0a35f51fae1d84ce  config/darkshadowshell/quickshell/rice-desktop/MIcon.qml
+5a615a0d89594ec8229264dcac2252270dcab71020293715f132af3715afeba5  config/darkshadowshell/quickshell/rice-desktop/MediaWidget.qml
+ceae39d2726207cfe213dc3463b5f27babe2904ba2128a145a3a7919a0faa879  config/darkshadowshell/quickshell/rice-desktop/Mon.qml
+48b09af5ae6cc670c63b3b37a947e149cc31d9ac27bb60620f773b5ee6f4199d  config/darkshadowshell/quickshell/rice-desktop/MoonMark.qml
+def4aab9a4a7326461537e5f83fce6bca75fd915dff6b842c0e7eb838f4bfd95  config/darkshadowshell/quickshell/rice-desktop/MusicCardWidget.qml
+1e7ecd14306f054fc7ae797ab4af963a4459c21b5a225072e9deaf0e7c1086f9  config/darkshadowshell/quickshell/rice-desktop/MusicPop.qml
+c0703aebedec7dade889afed0efc8e779e5dc01cb6f7fa29193bda7510e8228c  config/darkshadowshell/quickshell/rice-desktop/NPal.qml
+3cf2346fb1d67fca68a91772b0aef6479dc3ac194d116bede5b8a88ab3728091  config/darkshadowshell/quickshell/rice-desktop/NiriBackdrop.qml
+c4aafa111130446c37ad1d9ce8b5a96da91890b51477692a46b818b5d9fb113b  config/darkshadowshell/quickshell/rice-desktop/NiriBlur.qml
+243ff8a1d7234b9c0373023ff8117cffd9a367db7ff1e1e22e74f16bc6b620c4  config/darkshadowshell/quickshell/rice-desktop/NotchShape.qml
+9fc0aa08d87d4b9dbaa5e937905c259a0ce1db8a26209d3ba4e390185738b4df  config/darkshadowshell/quickshell/rice-desktop/NotesWidget.qml
+c2f5e03d88b6931fbd15e9ffc3561d4888feb8deeaa237ca5e5e30a88e97e9da  config/darkshadowshell/quickshell/rice-desktop/NotifCard.qml
+fc491a13ce6b15d76062b8a56a639c5d1fdfe51e0d795ff445797f10140a7c65  config/darkshadowshell/quickshell/rice-desktop/NotifServer.qml
+98c0e84d39f7e57bd03293b5faf943edda3a31848b6491368494a1d03ee2aa12  config/darkshadowshell/quickshell/rice-desktop/Notifs.qml
+380bf1bcebf421128853e8402392cbbd3753403eb81a355f02678259a28a3dac  config/darkshadowshell/quickshell/rice-desktop/NowRingWidget.qml
+cdb645598aea93a072467a7ea690660ac103003b59190b0ba888426789a89dd0  config/darkshadowshell/quickshell/rice-desktop/PlayPillWidget.qml
+4b42b700ea5182cdeef05b98bc8e19c20281606cbbd1ce383d8570a0d99f0877  config/darkshadowshell/quickshell/rice-desktop/Player.qml
+c0b9332c8a3378a2c34bfddb7d8d6de28ed26c526999ce830334efe544d29aab  config/darkshadowshell/quickshell/rice-desktop/PlayerWidget.qml
+7d38660e94aeaee0121791f91c21eafc5358d162940b923b8fb73dc840234eb9  config/darkshadowshell/quickshell/rice-desktop/PowerMenu.qml
+c647b4f76f05a121705262932880ba43ba180efa2c30c9369e08141dba546197  config/darkshadowshell/quickshell/rice-desktop/ProgressWidget.qml
+f140ec7d44f5b43ef730807dc181ed687f9a19b48eb03105dc0b86364ea1f22a  config/darkshadowshell/quickshell/rice-desktop/RecCard.qml
+4b94ca4bc88a102b8b4726700ccbad538a1c9ffe121dcd842b47a1b97188db1b  config/darkshadowshell/quickshell/rice-desktop/ResourcesWidget.qml
+213eccd99108c7330113acae406c8dd15f67fa466cbff5085590428c29227ddd  config/darkshadowshell/quickshell/rice-desktop/RoundImage.qml
+c0485867c6b0d280b40089165caa71c97e3403e50d46ee21b67d7f3e392ffde9  config/darkshadowshell/quickshell/rice-desktop/ScreenFrame.qml
+a6e4b9b17ece7528e755ab41c271d02b6583eee44093626e3ddf3ae15f5399b7  config/darkshadowshell/quickshell/rice-desktop/Sfx.qml
+745cd48adcd3c532aa17fc3d7c895970c840039fef321eb6da7c091e3ea5ccc0  config/darkshadowshell/quickshell/rice-desktop/SfxBank.qml
+5a8e06bb7d57d1849d235414dd960f5162d332a7345cc2ef557c65ffa6fd5a1a  config/darkshadowshell/quickshell/rice-desktop/SfxTap.qml
+0e85151dde2b599acef734181f8653702480fa993cdcb9a3bd54e7a9d16e8cfe  config/darkshadowshell/quickshell/rice-desktop/Shadow.qml
+ee5d487dccb9f4af81b8a97450d5cc8ea68cf7fcbc2162f46316103ada49acb8  config/darkshadowshell/quickshell/rice-desktop/ShapeImage.qml
+1003f6d8e1a5fd72ea19a29f0cfc71f96095f0b4f8738168499ceb7f9c569127  config/darkshadowshell/quickshell/rice-desktop/ShotCard.qml
+ee2ea7b57dde93b124aa11a0563fcda33f14b0d7b873be34015187e914cadac9  config/darkshadowshell/quickshell/rice-desktop/ShotEditor.qml
+0c30eebf21148b9941c742191ff207e3af71812e314a5d4e71983aba7586c047  config/darkshadowshell/quickshell/rice-desktop/ShotPin.qml
+9e340eb57011076b661176ad02c2c1a64c8381d70a948247257154e7485a7b79  config/darkshadowshell/quickshell/rice-desktop/SkyWidget.qml
+88da08ad40f6cb92be0938a84b7e1e3c653b278693f3abf834e637013d1efde7  config/darkshadowshell/quickshell/rice-desktop/SlowSpin.qml
+c696893422767b7b374b14f12c8856ad9683c3bba9ba28d402eef9567a3b760c  config/darkshadowshell/quickshell/rice-desktop/Snip.qml
+284cc864f1140bdf99641f1a2986aa9f6463b6f95bf626c1ea0d50f39b541efd  config/darkshadowshell/quickshell/rice-desktop/SnipResult.qml
+5afdc0050b74eaab2d7e58c59f9087b84648d9c2c5e0915fef6503bb87126cbe  config/darkshadowshell/quickshell/rice-desktop/Sparkline.qml
+4582e84544b87ab0683bd722b6a6a18fc00aca0c3a66350d87f41f9ffc403e0b  config/darkshadowshell/quickshell/rice-desktop/Stats.qml
+ec7760c7c045d676c813d77e8693e244df444e2340ab3cd72e5787ca889bb818  config/darkshadowshell/quickshell/rice-desktop/StatsHold.qml
+f8a146e46492d3458449fd6c14eca657f4da63a758521a527a02dbdb77eaff76  config/darkshadowshell/quickshell/rice-desktop/StorageWidget.qml
+975ecd3f8ba2d6e88dcbdde16ec9897c703eb1cb18cd65ad65ecbe337f336331  config/darkshadowshell/quickshell/rice-desktop/T.qml
+9a8657b585d36cee45aac4f534e4b8928877f41f237b5dab52fdaac26797f44e  config/darkshadowshell/quickshell/rice-desktop/TaskView.qml
+4f22b1016be75d74fcb5bbaa29982ae016727e0747a23c682bfef7be5a9abb36  config/darkshadowshell/quickshell/rice-desktop/ThemeWave.qml
+40cf688f067c67e276cef68dfee13411561885020865e10f08a48f5a9e47679b  config/darkshadowshell/quickshell/rice-desktop/TodoWidget.qml
+29f3a699b08cbb6ddfde6f17743146a0874f47437f8be0238488089b527026f3  config/darkshadowshell/quickshell/rice-desktop/ToolTipLite.qml
+c0685a6d9534278f0a4234f9c0d64be8e684fd3c4e85f26f52b770a299f7e17f  config/darkshadowshell/quickshell/rice-desktop/Tr.qml
+97b6dcac70b77f26231b162a09b20c5830adb51d44d98f9dcaa5187aca7c0d02  config/darkshadowshell/quickshell/rice-desktop/TrayMenu.qml
+1b01402f579dbd32ae1edaf2d2d4e855cd495e31d57fdcc59d6c5e04b903c15c  config/darkshadowshell/quickshell/rice-desktop/Trigger.qml
+44c1abc7621068117ffacb8954a0f7a746765c3a3b02146b290bc9b1a5e842e7  config/darkshadowshell/quickshell/rice-desktop/TrioWidget.qml
+ca5707d4cf864e5a52a3da4de94e308df6880d11ac18669073f78fd3fb9bd74d  config/darkshadowshell/quickshell/rice-desktop/UserCard.qml
+7ebeaa20545e40d639d385a999eb0df57792adf0b6d72b35c5cfbc88ddc33be7  config/darkshadowshell/quickshell/rice-desktop/VBar.qml
+b66a0c582334fd6aa9a84832c211f3741066fed1d5f3ca0bc66b1e9b811e76e0  config/darkshadowshell/quickshell/rice-desktop/Vibe.qml
+12f2ff68b60dd95adf9168ecbe428dd226269552a32d44a58fd69cca0b79279a  config/darkshadowshell/quickshell/rice-desktop/VibeCover.qml
+fefdf080a5c9342bafcb3f788c2a081fc827230bca3e1bd199549d817788f79d  config/darkshadowshell/quickshell/rice-desktop/VibeEdge.qml
+c0c6097e49bf1be2e97103da6e37a95a2cb83680e3360a8b979af58d5624e46a  config/darkshadowshell/quickshell/rice-desktop/VibeLyrics.qml
+6169d0cdb20676d31d9a7afcb4b457a2bc0a06320e5240341a7dfba6918a4462  config/darkshadowshell/quickshell/rice-desktop/VibeUser.qml
+1695b97bc78d4dd8999f2a738cb2e312d63cfc020a35c0d3ff0a524622cf6959  config/darkshadowshell/quickshell/rice-desktop/VibeWeather.qml
+40a913cfe5291ab3ad78118dd135a0d113b07ff865d38120d703baee7e3187d1  config/darkshadowshell/quickshell/rice-desktop/VizStrip.qml
+1e0f9ec81b60afd941a069cd5bf9373ec2502347cd0e50502343d253fad86339  config/darkshadowshell/quickshell/rice-desktop/VizWidget.qml
+14bf7f08d1e5ec38211bdc22046f6bc5186dad3f0e529829787e0b2f37992f9c  config/darkshadowshell/quickshell/rice-desktop/Vol.qml
+d7fbd80dc3f96cd2fe3e563ac3d821069e66559f3e6235c9247865ee90434f29  config/darkshadowshell/quickshell/rice-desktop/VolumeMenu.qml
+e335be80cb079ff681d4b982d7b9740b18e0e46739bbfb4d925e6abc7e7831f7  config/darkshadowshell/quickshell/rice-desktop/VolumeOsd.qml
+02f6bd1148866afef28f48e3dee076056fded62db61f6945200013168131890c  config/darkshadowshell/quickshell/rice-desktop/WPal.qml
+19fe9263407251cac43463b461f05915672c51144c0a68b236b70993588bd3eb  config/darkshadowshell/quickshell/rice-desktop/WallCanvas.qml
+8d9956b368d31d6f592c2be8f69eb68e4d7b39ec1953b037de81a8418066d04b  config/darkshadowshell/quickshell/rice-desktop/WallLum.qml
+782609f0c9c9d817486bb169b1e1b9dc9ee6632fb333fdc0880d84998bf7276b  config/darkshadowshell/quickshell/rice-desktop/WallPicker.qml
+123989ee2650d9337016ed8e76003a2b47aff776d233a8436a50006737a13a0f  config/darkshadowshell/quickshell/rice-desktop/WavyArc.qml
+a130bc8eda6b8fbf238cf4ca7dd969dc4e77500e8ab84bd674999444928c3ab8  config/darkshadowshell/quickshell/rice-desktop/WavyLine.qml
+e5ecb5e3ed985c4676a0d5243faf298c2370d73a69914d99664804d700891bb4  config/darkshadowshell/quickshell/rice-desktop/WeatherPillsWidget.qml
+af52bd14c7cbe428b273d143567c8c32a163dbf07ce9999e47589ff586d3155d  config/darkshadowshell/quickshell/rice-desktop/WeatherWidget.qml
+22f20e15e0658864b41038fd7ce01c13e0fdab2b4653c1f4410ef65fa90f6ce3  config/darkshadowshell/quickshell/rice-desktop/WidgetWindow.qml
+2f4157e1d90ffc4b35883ada166794fd5803c6a1717ad643552ed83f7203ce59  config/darkshadowshell/quickshell/rice-desktop/WifiMenu.qml
+c0bced03c6ba54f10f6b20addd2899f41baa4636d1aae7fe7c019ed31828e212  config/darkshadowshell/quickshell/rice-desktop/Wm.qml
+0087e8f965ce80aaa92c90e863c6999d021298e6d2501e523adf8f0f3a667920  config/darkshadowshell/quickshell/rice-desktop/WsStrip.qml
+c3e3baa1b8e67079a6d63e850a619c2a27d9ed9f091ce9b4bbfcbefe4195d8b0  config/darkshadowshell/quickshell/rice-desktop/WxIcon.qml
+70dacfe55f9bf3489a01956c3fb28d12b126baf87cc7c24125f1a0324863998a  config/darkshadowshell/quickshell/rice-desktop/emoji.json
+8bcf8d04ad63bef82e0246c50c2f2a0273f7c492e67ddb4d20caaffbb0cafcd0  config/darkshadowshell/quickshell/rice-desktop/iconfile.sh
+22eead796bd9f024372287c482b97b3262402f249646b72039b3e3370b3c7b8c  config/darkshadowshell/quickshell/rice-desktop/iconthemes.sh
+ff3a30aa3a00d31131a89ffcd4bf019d949d2ec72e8c9a55d45c56ecbb813426  config/darkshadowshell/quickshell/rice-desktop/lang/cs.json
+26fc676b41d03f08a7bb4701c6f3981a0e6fc1125b48d313e821c192bee9b3b2  config/darkshadowshell/quickshell/rice-desktop/lang/de.json
+f0b75b0b027dc5c455d763533a6b7fa860a6cc52dca1fa20244dbe4c27511040  config/darkshadowshell/quickshell/rice-desktop/lang/es.json
+711e0ef670193b141911b5046b620f819d43d71581fda4378f63f2de5663541f  config/darkshadowshell/quickshell/rice-desktop/lang/fr.json
+99c0b1cd8e66dc7cd5c7581f704b19d9bdffa82de2b12a035f7356e2aaf072c0  config/darkshadowshell/quickshell/rice-desktop/lang/hu.json
+4255583c87e74e92677cd6efaf97990258ce1834e9f8048b64625abb839f8989  config/darkshadowshell/quickshell/rice-desktop/lang/id.json
+c48d72945a73a73fdce81694ea26df9d1979b459c620fc2412fcb76fed9cbd45  config/darkshadowshell/quickshell/rice-desktop/lang/it.json
+97192917ec78b47a564ac686f339691b8a090809be1d5c0b42e2050a2013c8f7  config/darkshadowshell/quickshell/rice-desktop/lang/ja.json
+6008535e89d46b43bc8038ce27c38320ce29ca80599b689d4e5f9bcdf1ef408a  config/darkshadowshell/quickshell/rice-desktop/lang/ko.json
+ab4cc42a91f1fddd5c3f8e870656b47efbc95ac73e3b5ff7b9b736c173b3a6ec  config/darkshadowshell/quickshell/rice-desktop/lang/nl.json
+3c8b87ba92d320c10126530fded7d2ce78c6482a1ffaa10dcff2bc3928ff80e2  config/darkshadowshell/quickshell/rice-desktop/lang/pl.json
+f75e02ac603c21fdd547b2205dca21c7b7fcdb3deb32939bbb7f4df32046e75f  config/darkshadowshell/quickshell/rice-desktop/lang/pt-BR.json
+0161429239887ae214f825e107d25006f99dfe837a39d008888ac9161881231c  config/darkshadowshell/quickshell/rice-desktop/lang/ro.json
+961851ec1f2109ba274fceedc40cd6053b1136280bed1868aabfce45a2e0a630  config/darkshadowshell/quickshell/rice-desktop/lang/ru.json
+5c86118a85f5a81b543deb453b68ce7a1e0a3972ae4fcd483078e5d99202ea04  config/darkshadowshell/quickshell/rice-desktop/lang/sv.json
+5fd16d1a3a1252b00684ce1b2bf2cd657abfa7262290cfe3e96a0d8c1625e53d  config/darkshadowshell/quickshell/rice-desktop/lang/tr.json
+846e26f657fefa63bddbffe153b398e39674c6289a3e1d99722b45f494830c7e  config/darkshadowshell/quickshell/rice-desktop/lang/uk.json
+83a9d87cc58575c62b3905e49580ea00a06a505427708534a83d5b2a9932a3ac  config/darkshadowshell/quickshell/rice-desktop/lang/vi.json
+06e4a3f1570a13d89134a2ae46f2765643dc69013bc5da407a760ab0e42e08e8  config/darkshadowshell/quickshell/rice-desktop/lang/zh-CN.json
+7bca77cdacb17f54ec182d15758005a150cc0c77b378412bd2d0e9abe247dec2  config/darkshadowshell/quickshell/rice-desktop/shell.qml
+559390554bb05c2eff96022604fb5b5a3884685cf70711704b740682140e7aa6  config/darkshadowshell/quickshell/rice-lockscreen/LockBeat.qml
+6fe4588e9bf3bbeab8310624a439f6b355c325a68aa8d98f701b69001dbed16d  config/darkshadowshell/quickshell/rice-lockscreen/LockCards.qml
+023f2dfe3c5d2f585fe816ee887e43f5a7573452b9cabcb1e0b7d1dfc087986d  config/darkshadowshell/quickshell/rice-lockscreen/LockCtx.qml
+6fcd3d8315cfe4df2d9e466e27a71bc01a227887f434cc2ca346f3b233a53a0f  config/darkshadowshell/quickshell/rice-lockscreen/LockGlance.qml
+30778656f662b38f0aa09605a2d57ac6c2c0b7434e069152a35fdb95667285f2  config/darkshadowshell/quickshell/rice-lockscreen/LockPlayer.qml
+12ac4c4b549b969f0aa6682db67be4e2f4e10cfb53ad6ed786e681a05195799b  config/darkshadowshell/quickshell/rice-lockscreen/LockView.qml
+a929dd3fbdc72c3f6d7ce1fe972e9b6b29315dc78fe9da6c1e8b61907bfcf26e  config/darkshadowshell/quickshell/rice-lockscreen/shell.qml
+085f4f6a91503d27d7cfbc98ea03dcba33639a3ade258cbb0d6cdf5c82c0d033  config/darkshadowshell/quickshell/rice-scene/aurora.jpg
+cd4767795c353ac2af0fc0ba71e64c2b69a0058b89862f82ebc5a30f21015129  config/darkshadowshell/quickshell/rice-scene/mesh.jpg
+5a972f4c770758933576afa6115eebce9181b797b76d877cd5a0f0060052b1e1  config/darkshadowshell/quickshell/rice-scene/orbit.jpg
+729ef9813918d3a65ad26f04c394d42a650a51e574af5a728e0827c42b7fd172  config/darkshadowshell/quickshell/rice-scene/shell.qml
+e3555e1e90b2ced6a77bd95057f6a0757f3d87e4b5278baa1bc06877abd5e115  config/darkshadowshell/quickshell/rice-settings/AboutPage.qml
+d390d1fa7dd3de36056809870b58d6da0543b8581b1613d14d7458b0ba0129a8  config/darkshadowshell/quickshell/rice-settings/AccountPage.qml
+735a3fca3be9fdda91275c222dd4c5f59e0922ae312cb237a5acebffc01a75c5  config/darkshadowshell/quickshell/rice-settings/AutostartPage.qml
+ee010c1b0fc521e5ed3cfdfddb540f18130f131ce7a19f88240fe2765ef10f6e  config/darkshadowshell/quickshell/rice-settings/BarLayoutPage.qml
+8cbd034fbaa24359b0df95a452190e9c65b1d22dc9eb77435e00b1291109266a  config/darkshadowshell/quickshell/rice-settings/BarPage.qml
+f5da16d018fab3cdafffce6fb7712a323fdf2cb9bacf20de21089b3302dca3b4  config/darkshadowshell/quickshell/rice-settings/BarStylesPage.qml
+a4aca3b08681a0d31e39ec515225f25f5c21b5e965ed6708e3da250cb5bb20c1  config/darkshadowshell/quickshell/rice-settings/BindsPage.qml
+fba20bf9b9a85ebc29ac5be03aa8e9ec69052955391aebd15d99cfb9db72dbfb  config/darkshadowshell/quickshell/rice-settings/Blob.qml
+b1cf18009d4c609cbb5057380714619fadbe041bde9b656511e61c4ec844cf2e  config/darkshadowshell/quickshell/rice-settings/Btn.qml
+fc053909342c9fca7ef97e145beaceab2daaea353805aaeeeffe88296a3ac827  config/darkshadowshell/quickshell/rice-settings/CarePage.qml
+47aa405e7b19b686abc48990bdeca6200ab2ca1f60432661a99ad264f50a95c2  config/darkshadowshell/quickshell/rice-settings/Chip.qml
+4379dc21b8a9897e7a5f0bf8447f2417ae6a1e5b1b85acf87cdef41317bb85d7  config/darkshadowshell/quickshell/rice-settings/ColorRow.qml
+d5e892923b2d3fe945ca38214f0143f56758b5fc7790fbaa9d561b383826c66d  config/darkshadowshell/quickshell/rice-settings/ColorsPage.qml
+372b1a454f7d665f2000f76e6ed44009732b1fdc432968d9a4006cef94d4a843  config/darkshadowshell/quickshell/rice-settings/ComponentsPage.qml
+4dd35395963cdb95b07dc6b0262ef038dff391d9d0d48cb0d831a9079b82ce76  config/darkshadowshell/quickshell/rice-settings/CursorsPage.qml
+bea94e259702283cf8bfb175134bbd291eb3a97a0827f3363d3a2907c3e57c13  config/darkshadowshell/quickshell/rice-settings/DesktopPage.qml
+84caf15d967887e21ae2dc022d47fb4e2df601b7b6ac5efd289b9d8d5d54aba6  config/darkshadowshell/quickshell/rice-settings/EqualizerPage.qml
+829fcc6d27b8f2c978443ee989b68d3e3d6677b948480498e4a17c2d21912e4d  config/darkshadowshell/quickshell/rice-settings/ExplorePage.qml
+98c35f9af0df0d00198f8d64df90c02cc80e6d22d1b23301dcaa5ecd9f612ffb  config/darkshadowshell/quickshell/rice-settings/FacePicker.qml
+d823f167ea58eba09f23ddc3206bd8730e83ee1a0f1a7701ac5dbd6e930dc2cf  config/darkshadowshell/quickshell/rice-settings/Field.qml
+5f85f92e11088d74c98636606c602d3f50040274e677c904f8cb7d78d729c26c  config/darkshadowshell/quickshell/rice-settings/Fonts.qml
+830250f005a30f0da638e61a571f18cf53f178764d9d4efeb78f490c36b7ddeb  config/darkshadowshell/quickshell/rice-settings/FontsPage.qml
+924647f9c5259c4eb461d5dd38042d87a7941fb67ddf117f0578c128adbb0471  config/darkshadowshell/quickshell/rice-settings/GamingPage.qml
+e3d6ac6882911fc681e0e857782ff9f604bc7c32295da9757eb4b703ae9b8f67  config/darkshadowshell/quickshell/rice-settings/Glyph.qml
+f97d96eb9cd2d928742ddab760a8db0a281f0300f582768d7392f8dfd782f844  config/darkshadowshell/quickshell/rice-settings/HomePage.qml
+23f968069a2be6b34912f2e988bcb3cb27a5af09b503d10ffc5fe34f9fb53096  config/darkshadowshell/quickshell/rice-settings/HyprlandPage.qml
+4d491707dc52d63fd28c6e6240462da07efb32cd06361026ab0ac0605ab53519  config/darkshadowshell/quickshell/rice-settings/I18n.qml
+1d131f3f751e610390edffca6ddeb4c2f57c0b11cba84710d15d75fcc97f6de2  config/darkshadowshell/quickshell/rice-settings/I18nData.qml
+5a4d9f26d7594268cdb4648a6cfe6cd68592964f32006d5f4f0cac5184ce538a  config/darkshadowshell/quickshell/rice-settings/Icon.qml
+c6dbee6136c7190ce9ae9f0af40a018bae044210bdaa826c69c85ca7497e9eed  config/darkshadowshell/quickshell/rice-settings/Icons.qml
+89c40a8b4d8f1488d3d6e2a1dec14cd0c63818d6bd706a8939ebe628cbbc5334  config/darkshadowshell/quickshell/rice-settings/IdlePage.qml
+be007d115a8c88e255adb552bbe830584c47292eeecfc1bcfe53c6ec54e2f4ed  config/darkshadowshell/quickshell/rice-settings/InfinitePage.qml
+bda01a090e54fe4ee610096bf7c5b0def9d430aac598c6183bc3b88cc324e316  config/darkshadowshell/quickshell/rice-settings/InterfacePage.qml
+7110dc666ee446e25b759dbba7db06cef5debe0f3b798cdab50b4cf3f5b3a8c8  config/darkshadowshell/quickshell/rice-settings/IslandPage.qml
+ba1d3077dbdf3634ee5c5fc1030286bd7cde1b143c4cce65b4a7d85619e0c07f  config/darkshadowshell/quickshell/rice-settings/KeybindsPage.qml
+d170859a8740ccd8c0efc85bccb756fdb39466a52d007b027d034ad42bf8f2d1  config/darkshadowshell/quickshell/rice-settings/KeyboardPage.qml
+98271fc15d4f08ca59d7aaedad54a69885bcc89de04ef6e4ff780e2527c7f6cb  config/darkshadowshell/quickshell/rice-settings/LanguagesPage.qml
+07488f2c9dd16ed48ad6a5658e63903208e242fa31fd86c1aaa1723e4984c9f9  config/darkshadowshell/quickshell/rice-settings/LayoutChip.qml
+044f7e7fd2b6c84f690f3ac07b873b57d570647af662dfa81474cfdbe5f2f179  config/darkshadowshell/quickshell/rice-settings/LayoutZone.qml
+a31e54a4a1e52715c99f27cb890a6250abb8b812ace0859639706f3bdd9e64ca  config/darkshadowshell/quickshell/rice-settings/LiquidWave.qml
+29fd719284d4c14c13ee92547bccc0b1d595ecd1aedd251e06c8e681359072e6  config/darkshadowshell/quickshell/rice-settings/LoginScreenCard.qml
+21c8285fa122f777afd6f72705fe31367ea83795327e8324f9153d0175c8e724  config/darkshadowshell/quickshell/rice-settings/LookFeelPage.qml
+5dd45755ac78b3070dbcf5b4919f33fcd7c13b2267cbb6e78f6112d23d216ea5  config/darkshadowshell/quickshell/rice-settings/M3.qml
+b3b31d2104391de8f0a3eafd96cba1551973ee47b97775d153841960b6776e62  config/darkshadowshell/quickshell/rice-settings/MoonLogo.qml
+4ffb201dff14b2f5834512da1dda21f08b9e1bc935c612a687ceef8d84b5013f  config/darkshadowshell/quickshell/rice-settings/MotionPage.qml
+2e6f617838fcdac2a7f94be21d85d709cb5a6ec520003b1b8d1fae2bc9d36fb0  config/darkshadowshell/quickshell/rice-settings/NcMini.qml
+1ac9faac59b256fd547a4cca09481327f77e39647f5743fa776425ef240a5d3a  config/darkshadowshell/quickshell/rice-settings/NotificationsPage.qml
+3681e7aaaef275b466a5f1e71d162d7db06a1c676105055b30b22f5ba1a601a0  config/darkshadowshell/quickshell/rice-settings/OptionsList.qml
+6ab6a8d352fbf91a3b3281faa1d3736b16569776211252a3c672eb30b7878802  config/darkshadowshell/quickshell/rice-settings/PageScroll.qml
+794833c40a05e27b16debc28410b215e2151c09c67f9b473057be38a99e81eb0  config/darkshadowshell/quickshell/rice-settings/PageSlot.qml
+4a109529a3fb6b828e2fd11a019be117c9f77e70358a7709f6b2c6dda6a74fd0  config/darkshadowshell/quickshell/rice-settings/PanelMock.qml
+17e4ae82223b2a9202fd03720b054d47f094f81dfb695f0d280e653f3c6c908e  config/darkshadowshell/quickshell/rice-settings/PassField.qml
+37e2d3bce111fcdec23266c6248496ec892320b7a695fb063d9dd54a1efb5d7d  config/darkshadowshell/quickshell/rice-settings/Pill.qml
+0ce1145485b622a0e058ecc7b9dfef2a41b84a73f6ac643f1e45dcf62674b925  config/darkshadowshell/quickshell/rice-settings/PopupMock.qml
+ecdfb0f90838e29b275e047133e2ab5bc521abc590c5f56dba53d7dc2b552d74  config/darkshadowshell/quickshell/rice-settings/Prefs.qml
+2396efc8985ad45f8910dbe92e34ccf0d9f25cc254b02865d898007f6b300b75  config/darkshadowshell/quickshell/rice-settings/PresetPreview.qml
+d4e0d38505a0b98882a1f57482c2099f7ff81b57c881b0ddbf516b536cf8feb7  config/darkshadowshell/quickshell/rice-settings/PresetScene.qml
+60a3b82a920d2bb5ecd81ca0be3ae9fb7a0f0a9fe646bffbe190f336b14175f7  config/darkshadowshell/quickshell/rice-settings/PresetsPage.qml
+68c259a04626b26a82da3d99b5ab2b64a434d32fbff8d2cb01d7983324b4de4d  config/darkshadowshell/quickshell/rice-settings/ProfilesPage.qml
+0b1395b81799ad6985f7ab6fedf900d802da98cb389d09e0dead7c7299ae2e33  config/darkshadowshell/quickshell/rice-settings/RecorderPage.qml
+c11a9bba3ba39767436ab9246e6f951f1e8d67c32be56d0d05846a024bf76f8c  config/darkshadowshell/quickshell/rice-settings/RegionPage.qml
+19d5b6b449e9e66bf8a7fd8d46357c88e66047f2b41e41e70e016a1c346a636f  config/darkshadowshell/quickshell/rice-settings/RofiPage.qml
+58a24fc7d6d37ff9906b71df4e5e8fb93db01b6926e5b64cc9686c9be56647a8  config/darkshadowshell/quickshell/rice-settings/RoundImage.qml
+2fb217aa60ffc33025bddc397049a526bc5a7264485ceb519b9523045a50e330  config/darkshadowshell/quickshell/rice-settings/SchemeTile.qml
+882e14ed3fd07013b42079c6b172a44e52d97849d9bdcc9eb098a39c441131bb  config/darkshadowshell/quickshell/rice-settings/ScreenPage.qml
+b477ee988d60c46ea99b683b75b7892d4692fa1de67790234430966c6a93592d  config/darkshadowshell/quickshell/rice-settings/ScreenTimePage.qml
+6c0a97a241a8011d819eaf0a4199d4e9efb844aeb019f460677655411fa4b569  config/darkshadowshell/quickshell/rice-settings/SectionTitle.qml
+a563b2edff6da8f65cbf4e73648712f81896419915ab1146dc9cab0ccb928d0f  config/darkshadowshell/quickshell/rice-settings/SecurityPage.qml
+2351d4cbfbea7615a1481ee0109d181a1f15c1e64e2fa2381c6ee7cac8e6218a  config/darkshadowshell/quickshell/rice-settings/Seg.qml
+24ee89467f1b9cea7ad067be607d47f0ac5935ee06a613aaaf7ca83ea1a9af87  config/darkshadowshell/quickshell/rice-settings/SegRow.qml
+8d695c261a5f4fa2afbeac5c11ff0361d3efa123773090a1aecbcadcd8d7aa95  config/darkshadowshell/quickshell/rice-settings/ServicesPage.qml
+a24dcd0e5d417d9befa13fc93105d8da8694d3436a36e776c373910fff8e85f2  config/darkshadowshell/quickshell/rice-settings/SettingRow.qml
+a214276c3ea11fc95f666c8cd261bfa95139cc4d9297a73623f461f3cd116745  config/darkshadowshell/quickshell/rice-settings/Sfx.qml
+72def2146f3c52fa6f1691fd00a7a835fedf3a0d7d2696d7f67df5963eb7e158  config/darkshadowshell/quickshell/rice-settings/SfxBank.qml
+5a8e06bb7d57d1849d235414dd960f5162d332a7345cc2ef557c65ffa6fd5a1a  config/darkshadowshell/quickshell/rice-settings/SfxTap.qml
+1bbc17b6a6160627b49e4213a909517e8a77b84817340138089620300f79756e  config/darkshadowshell/quickshell/rice-settings/ShapeImage.qml
+532ee44b862af34c41ed9705503717fbb47c50371e810188ada30eae5319562b  config/darkshadowshell/quickshell/rice-settings/ShapesPage.qml
+434f582db4399386f6afacbfd7e4cbfc70033021e7eaf898a57352d639ed2503  config/darkshadowshell/quickshell/rice-settings/Slide.qml
+79b77e406cbcbbbe3c32892acec25fdb2e44aab71e0d57460e86fefca546dd8e  config/darkshadowshell/quickshell/rice-settings/SliderRow.qml
+458a266a4dbb77aaca51f22d9de1f1fdc883843dd0fb4ec3a8c5481ef3b74b60  config/darkshadowshell/quickshell/rice-settings/SoundTile.qml
+4f67f139c876cdf666647d5094b484a67350f4198cbd3403e0c5a560954bdedc  config/darkshadowshell/quickshell/rice-settings/SoundsPage.qml
+430c1e252201b01f286538f9c58c0528a87dd003068a1ee6d0710b26bd9036d0  config/darkshadowshell/quickshell/rice-settings/SpringGraph.qml
+e2d700d40984a5059cfc59b838098d8ddd15f50d0208284944edef02a1e2c5d4  config/darkshadowshell/quickshell/rice-settings/StarField.qml
+bf515f4944818cdca45ea980e739b483068bf04e7d4e4eb9e00346eaac70cfca  config/darkshadowshell/quickshell/rice-settings/SystemPage.qml
+30d7180fd184d76ec35d80f3834e3d8176a8906c188dc2afd73a41aa8a3fb8e5  config/darkshadowshell/quickshell/rice-settings/T.qml
+3d15b971b6be9b10aad83eb0c41908b68e91a5d2a858045fa42021092512f439  config/darkshadowshell/quickshell/rice-settings/ThemePage.qml
+052f96e9021457276dc41d27986ebf6b4472f55ecc7032520265a3f9745be230  config/darkshadowshell/quickshell/rice-settings/ThemesPage.qml
+43f8e8b9c6c5bb06220e92030cc9e6b13d893b1cb205f7cab9b08b61b52b7375  config/darkshadowshell/quickshell/rice-settings/Tog.qml
+7dce5e91fd68cc163c40a1b8ed50f3bf89d487184c367725746cb45fe781b447  config/darkshadowshell/quickshell/rice-settings/ToggleRow.qml
+756b243f767e4adf6b5d4dc080289de5fe1719ea1927e7d6edd832da867055ea  config/darkshadowshell/quickshell/rice-settings/Tour.qml
+6afd7cf94e9b9041090f7d4488120722621094aa6f49b066f4798949f36ad1df  config/darkshadowshell/quickshell/rice-settings/UpdatePage.qml
+a02474db10c12965cb8ccfd86e3244c6e9246f99fe0b1f45ffed12e46b674342  config/darkshadowshell/quickshell/rice-settings/VibePage.qml
+7370c66898614bc0200d3ecd99e4db3c6a16f5947d71b22ac10662919f9423d1  config/darkshadowshell/quickshell/rice-settings/WallpaperPage.qml
+58b0ee6cb6f225b5e10e77f81fcfc894d8decaf1b1c236cabd1fb405717dbcdc  config/darkshadowshell/quickshell/rice-settings/WavyBar.qml
+3e038071e4d0d64fdcabd0cb34f35292896f597eb199c1d1463ec63cdf2e16d8  config/darkshadowshell/quickshell/rice-settings/WavyRing.qml
+f27bd97c242ff0627d6e740af797678a8e7c55c7b796429d1405f0cbfb9aec9f  config/darkshadowshell/quickshell/rice-settings/WhatsNew.qml
+b693712af3c520aff99f9f037b18350e75c32f0e1712f05811cb31629823dba1  config/darkshadowshell/quickshell/rice-settings/WheelScroll.qml
+bacd39530abcf45d7bd80582323e94189065424b6c02e72f019b746653fcaffd  config/darkshadowshell/quickshell/rice-settings/WindowRulesPage.qml
+8df59f7b78b7e454b70be845453f00e7cba82646d347d1e33a92c758501a2da2  config/darkshadowshell/quickshell/rice-settings/WindowsPage.qml
+72e1f5a965b76418b1ca17208f638f1f61b5eae56cf0777df7d33ebf38580550  config/darkshadowshell/quickshell/rice-settings/ZoneCard.qml
+0228957435fc4c2c91625a3e734ec7ad5c256fd6fb14c42b3794f31591a0ec1f  config/darkshadowshell/quickshell/rice-settings/iconfile.sh
+490875e73d2d614a725f0f5b93232cc65fec3564faa38173bc8f85b3afbee5de  config/darkshadowshell/quickshell/rice-settings/shell.qml
+fe1582f8243cb51aa3972f7fa644243f3e300dad4eb497c4ca4460f186b69b86  config/darkshadowshell/quickshell/rice-welcome/Fonts.qml
+91d041e9e55a1aa72ace9ff3166bf858699dda401f5b0439b51b14ea743ad3fe  config/darkshadowshell/quickshell/rice-welcome/MoonLogo.qml
+8ad0e082ba1161bedf4266e48bfe88e8698360db97697667b1094e302cdd7270  config/darkshadowshell/quickshell/rice-welcome/Rise.qml
+ea8eca6dd02ea312c9850697db7188676c181a0cd4f6973bc3fbdacb35778e6d  config/darkshadowshell/quickshell/rice-welcome/RoundImage.qml
+1157f741bcb982a2c08279a787953970edecc54183e87b6e72bc88d858537f5a  config/darkshadowshell/quickshell/rice-welcome/Setup.qml
+a214276c3ea11fc95f666c8cd261bfa95139cc4d9297a73623f461f3cd116745  config/darkshadowshell/quickshell/rice-welcome/Sfx.qml
+72def2146f3c52fa6f1691fd00a7a835fedf3a0d7d2696d7f67df5963eb7e158  config/darkshadowshell/quickshell/rice-welcome/SfxBank.qml
+ad53d9d53edd70a1229b868f44ba4a913b1c27bbc289db39bac5bfa341306745  config/darkshadowshell/quickshell/rice-welcome/StarField.qml
+975ecd3f8ba2d6e88dcbdde16ec9897c703eb1cb18cd65ad65ecbe337f336331  config/darkshadowshell/quickshell/rice-welcome/T.qml
+d0b80aabdf04ced148413965f27d743c64f98428715b4212768ef9ab473b7fd9  config/darkshadowshell/quickshell/rice-welcome/shell.qml
+6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5  config/darkshadowshell/settings/rice/color-mode
+8e0926a714c5f566466c25ff1cc447bdd7bc9a48358525915e40aea8b49fe078  config/darkshadowshell/settings/rice/cursor.json
+c475742ef26a50d6d9bd1af88ed5bc2a868d8cda83ef57e34ec04c47bf608393  config/darkshadowshell/settings/rice/dashboard.json
+c36f0dc34105457348eb87475d47ddeb0e873380108f15d26d6043c2df0d25cf  config/darkshadowshell/settings/rice/desktop.json
+804d311e8324e2e404ecebfec5c2ad5ef244b68a57e56347045249861fd198b9  config/darkshadowshell/settings/rice/effects.json
+5763632d4556815930865b8f999271722aeef3fee1258350c459def4f6cd3f22  config/darkshadowshell/settings/rice/hotcorner.json
+12e056863dcaf0f2316074490b9c3adc713386f54bb8d19b1321154c6a6ff94b  config/darkshadowshell/settings/rice/lock.json
+bbe5a57197a891ba624058ece12d82ea94ecf3cf40d29ece964ca7b632a99245  config/darkshadowshell/settings/rice/notify.json
+1203fa9577e93ccbd6343b4477bf7b6f50602ab4a022811cbd033f15678ba8a6  config/darkshadowshell/settings/rice/rofi.json
+f84077f186a98e135ab00a4668676220d2ee803daabf52a23035a9fc449ebab3  config/darkshadowshell/settings/waybar/ui.json
+b91349f4cd927353ec660a14982e5585203963819965c49047aa95358591bddd  config/darkshadowshell/sounds/aurora.wav
+6c9ff1152b3fafeb53407defd51a50460de08b27236e6e0165a9ae7458c05360  config/darkshadowshell/sounds/bubble.wav
+26cdf8ebfe5186cdf7d84204ae8df849b50e22e6b50bedfe29f4c06b62894f48  config/darkshadowshell/sounds/chime.wav
+998c9cae538c4e9c6e80bbaa2a1c9df989a8984f978d3d20c58c7dd2faf1c59a  config/darkshadowshell/sounds/droplet.wav
+ab26bc5cf51cb3c1aa658cfef1eb62b1c340b2b4c2a784a7906e4fd4ce12d9b6  config/darkshadowshell/sounds/glass.wav
+ea7c5993e65e9d1cbdbe8546fcdc78fe33e72abf39e2221a69ab32cfab13afcb  config/darkshadowshell/sounds/harp.wav
+b86bd363d708724ba88b427d8449ba05e71da802d449b9806b34defabc2ef3c5  config/darkshadowshell/sounds/keys.wav
+ada3d8f35b26dbb3d57e20bc0345952b9eb848076bb87748a3fb23296baa1884  config/darkshadowshell/sounds/marimba.wav
+94f66d5640bc2b324f1dd8b8fc906bd7cdbb96311b854a80b4871f1052151697  config/darkshadowshell/sounds/ping.wav
+b6fd15e5917f3fc49cbc0ec2bc3f24e22a0ca952821b9a3327d7257e1b84fd18  config/darkshadowshell/sounds/ripple.wav
+74b71380948b94def42e1e82782b22ac7ece2930615fecf09b04b370c2f875a8  config/darkshadowshell/sounds/sfx/bubble/add.wav
+66b6c8dc119a26b6bc979e4d1b9453c4b95dfab354cbc1fff2093ff7a4fb6f9f  config/darkshadowshell/sounds/sfx/bubble/click.wav
+4ca687886b207c2c6072fe33c65eb97e591fd32eab4940d851df4dc7f3454f0f  config/darkshadowshell/sounds/sfx/bubble/done.wav
+a043d3f60d3adfec03344a91ff74377d4114b216ad9c451148e8f4ed3f25c2c5  config/darkshadowshell/sounds/sfx/bubble/page-next.wav
+0b304dc08f044bede238c5fce7d9dd766240bc18740f968b4ee485d9428d6e58  config/darkshadowshell/sounds/sfx/bubble/page-prev.wav
+36ec2710357da4523b927c36404c5daa35142f5813e7b57bc618bb446cce65e1  config/darkshadowshell/sounds/sfx/bubble/remove.wav
+27ffc5503b95d611354fd312d8075da425fa1fd8420f459a2937599a2b015d06  config/darkshadowshell/sounds/sfx/bubble/select.wav
+64cb0cb23fb544698a15942e04806cffcbc05bfc1f4aa88897ea73cd26a40e35  config/darkshadowshell/sounds/sfx/bubble/slide.wav
+11fc5a86dc7b4d3ca3aa7cd083ce98e753f4a884294231eca06ce62f973c1780  config/darkshadowshell/sounds/sfx/bubble/switch-off.wav
+f5a86a2c5b402097ba677f72d03ee2ff887296268c6adda8071cb4f9ccb6d189  config/darkshadowshell/sounds/sfx/bubble/switch-on.wav
+ae16b0a573862bec66d2ce14939c2506c310cd8386a8ffef27b363ba0ab1d52f  config/darkshadowshell/sounds/sfx/bubble/type.wav
+beeec96c9a138d871f7b488ab1bd9edc556f17f63d75978256385b58bc7241a6  config/darkshadowshell/sounds/sfx/crystal/add.wav
+6302a29fa8896706cae439610eb3593d0039cab345d15a5109ac3af9706c1f1b  config/darkshadowshell/sounds/sfx/crystal/click.wav
+97cdd55455c2bb9dc4b4222053346b1b78fec43a5ed360d250da3b66e4327c0c  config/darkshadowshell/sounds/sfx/crystal/done.wav
+d718cff6fb4a11e2bb0277d050c9accf2c4db0fd05812098bb29473bde40c263  config/darkshadowshell/sounds/sfx/crystal/page-next.wav
+f205f1ef8b916726fb5d47ceb4cdc269c5c167ed8bf0314daaa6bff1d39f584f  config/darkshadowshell/sounds/sfx/crystal/page-prev.wav
+6b1f34e39af1efa125ecefd4dd899382695d7f536040864d3eabbe11324de3f4  config/darkshadowshell/sounds/sfx/crystal/remove.wav
+1498e71f57366290036490ad940c4a08e41320e972bebfb17853da88b10244ad  config/darkshadowshell/sounds/sfx/crystal/select.wav
+77e78ecd21f655cba84b241f673647b34a0abe9a7503d753e62e93b1e2c7aba2  config/darkshadowshell/sounds/sfx/crystal/slide.wav
+a04323073e72fe89499b2175cd0d2d7212a1384ecec562d7ec481db61cdd8aa2  config/darkshadowshell/sounds/sfx/crystal/switch-off.wav
+a4e30eeb42d811bd4624b1441cc66e9e41d311ed4c5a44a0855d8a08d3fc8891  config/darkshadowshell/sounds/sfx/crystal/switch-on.wav
+8b912e3894be7a6fe3c572223a79e6fd7ade40eccce05bdce963c8a9be993365  config/darkshadowshell/sounds/sfx/crystal/type.wav
+40caa76b0adc619e98cb2cbeade115a40b87ddf074e618f90ad62239c127df78  config/darkshadowshell/sounds/sfx/intro/night.wav
+53ffa187a8d83cc3f88aa60e5fbd3215266bf67c1f09940c637fef719baba06a  config/darkshadowshell/sounds/sfx/intro/open.wav
+d6368570b862c421cd1c553d3fcb633f0aa5dd4f42e788ea122655949ef920c6  config/darkshadowshell/sounds/sfx/intro/reveal.wav
+cbb680d31c18789794c610b980f38126099f3b6f2d9bbb727e3d6e45224a11cc  config/darkshadowshell/sounds/sfx/intro/tip.wav
+21dfb71ba0a2d7d2f17444b3ad07191c93a514d1c2acf8cc975d4565bfb7ccf8  config/darkshadowshell/sounds/sfx/keys/add.wav
+7521175d746d30a81f1c9c6d713fb3d4699a643c7977a6d30cca26df4b1f738d  config/darkshadowshell/sounds/sfx/keys/click.wav
+6b104ed53fd43810b9a10dbff88d025a9b88a896d74b969c5f9fdaf06c192563  config/darkshadowshell/sounds/sfx/keys/done.wav
+6ea3b1ab532a8ce82bb7e525ff286b5473c6d3789392b6dad6d03d5c9b5c441c  config/darkshadowshell/sounds/sfx/keys/page-next.wav
+1f1a5887bafb598881b05b210302f668311ce5fb34eca3df4ca32113b9b1666d  config/darkshadowshell/sounds/sfx/keys/page-prev.wav
+3a2b01e8b2e44d283576c6bacf363969427d70a0927a8c62cbc3e612e851a91d  config/darkshadowshell/sounds/sfx/keys/remove.wav
+46cfffc466bbb41fef15c024f613b905b7fde3885f88de1b59ea15143c96b534  config/darkshadowshell/sounds/sfx/keys/select.wav
+a7cca6a50b3d2bec104ece9de0306b2c26f31647926fab7b5946308a5d92f2b9  config/darkshadowshell/sounds/sfx/keys/slide.wav
+1c8e5699697f56c7057bdab4bab96aa1dd94b1f52b476bf50c36c141260b92f7  config/darkshadowshell/sounds/sfx/keys/switch-off.wav
+477c7c7c1e9de3a6ff0025a841274573409ff178c4d5e3bf635c7351e4901ae7  config/darkshadowshell/sounds/sfx/keys/switch-on.wav
+be1e6957a5fd2b70fcd7be55bba173b6604e7c9ff05fdc9b22f88e81ddf213cd  config/darkshadowshell/sounds/sfx/keys/type.wav
+4c17ba3aaa3b21453ac01ab325e7d69e7fa3fc1044dccb9747782f5e28a4ee4c  config/darkshadowshell/sounds/sfx/music/calm.ogg
+54caef81e0ae72f3cdf6338b26b8b1fbb2578ea0a679f719921264ba368bcfec  config/darkshadowshell/sounds/sfx/pebble/add.wav
+1d24e206f417109c881326e54ff03ce6187134d65f464ea7a44c5677adaf89fe  config/darkshadowshell/sounds/sfx/pebble/click.wav
+1c2d02a44331c7e9afba90e538af7e3962cc11be2d5efd7e34a074e1f90fef70  config/darkshadowshell/sounds/sfx/pebble/done.wav
+0f460689b27ececae8119898c1f020da716b8483f0d337ec189cfd5933f89f56  config/darkshadowshell/sounds/sfx/pebble/page-next.wav
+ddad48de011ac9f9e25d2934d9b3de8a1a76b15657a7cd27787b802cce707e97  config/darkshadowshell/sounds/sfx/pebble/page-prev.wav
+15c27a915e0d0eb2793c15c24f913bb525021c98eb2e1d770f339c4e59ceb717  config/darkshadowshell/sounds/sfx/pebble/remove.wav
+9ce2a1019e98671166d37254aa2e84a77f7cec6899662cb59a560652ad52573d  config/darkshadowshell/sounds/sfx/pebble/select.wav
+5b89e9ba4f5c7c0c6f3a5eb5301b855083adcce8bc8b76d54667a511967a9166  config/darkshadowshell/sounds/sfx/pebble/slide.wav
+3a128a183533fe2e27ba05b01e1e9e8a031c17a70480e846e5047fce96476b42  config/darkshadowshell/sounds/sfx/pebble/switch-off.wav
+c84a58db43e5a7487c73b09bc457eab57c97162199d78232192820cd16cb7643  config/darkshadowshell/sounds/sfx/pebble/switch-on.wav
+669d09a0482663d11d7bdb1a6b73cce010db9c689b70918b946c3360de877e72  config/darkshadowshell/sounds/sfx/pebble/type.wav
+38baea1fa27dbac6de1390f0bd7714ae07ca9ee6001984fe3033dc5a8b3d1d25  config/darkshadowshell/sounds/sfx/pluck/add.wav
+1b7fd78076c8a1a5693b8b3984b1edeeabd642988d3f888c85e9890ab4750489  config/darkshadowshell/sounds/sfx/pluck/click.wav
+3a8d1574e0df5c469278b54e4bb9026a5e5e543e3e2913bba52cd745744fbcaa  config/darkshadowshell/sounds/sfx/pluck/done.wav
+97f306e51747733bd9448851c7605a963c04bb44140d2edc79ebb1156b2f55d0  config/darkshadowshell/sounds/sfx/pluck/page-next.wav
+7e8e6ea510d0165ea5a9b593bb9710c1e408acba307dd320c620308978af1965  config/darkshadowshell/sounds/sfx/pluck/page-prev.wav
+425b7f279c0eeeec0dddec7a96ae87cae72876a84599b05610f5d50f03a3738f  config/darkshadowshell/sounds/sfx/pluck/remove.wav
+9b555ec3df94d4c91ea360ff79954a3968c41c05878172043dc9543652a1201e  config/darkshadowshell/sounds/sfx/pluck/select.wav
+6389ee60271ce75843602f64cf97265595f3cc425cc0c79310ab1b8545bfc148  config/darkshadowshell/sounds/sfx/pluck/slide.wav
+9b523a531a4eea6696efae1fe8028c2cbcd420689c7867cb15219a091bc8c2d1  config/darkshadowshell/sounds/sfx/pluck/switch-off.wav
+efdea84ea16c34c4a9f17fd87ecba1b9cc9ce52b31049d1c9cf40644535b3650  config/darkshadowshell/sounds/sfx/pluck/switch-on.wav
+6830ea627f0bb11232666224fd7f3dcfc19f7c53204545ddcc7639f5558ab1fb  config/darkshadowshell/sounds/sfx/pluck/type.wav
+424f1709faed8208ac2d08c025ad8795f8a1b5a999f1ef8001623d04af0b247f  config/darkshadowshell/sounds/sfx/retro/add.wav
+42d64063fc21e0bd52ad4db99da7fc0254573c25ae3bae4bc0a149ee5931ccf3  config/darkshadowshell/sounds/sfx/retro/click.wav
+a25a53a73c351648f194df3cbc960200917e7186c607c56d4731067f01e61835  config/darkshadowshell/sounds/sfx/retro/done.wav
+46357b1317d60e64834e165fb3a5c29aab2a9026b984685271c2b631577c22e5  config/darkshadowshell/sounds/sfx/retro/page-next.wav
+573941574f6e0b5d511e484d66179d3120e87478567549039975b06bd44c1a31  config/darkshadowshell/sounds/sfx/retro/page-prev.wav
+111854aec404601c5544a474e1222452a55fe8e19207a7011f9c1ee460253347  config/darkshadowshell/sounds/sfx/retro/remove.wav
+86b6bdabbc78e24e3e5c3f2d41d1f2f007168fd76154b956f1ea88fe529e6a7f  config/darkshadowshell/sounds/sfx/retro/select.wav
+0cd4b3d2b4cb7f8b5a8e9dd2384f4dedc42a15c37f7874676dba93dc035b6fb2  config/darkshadowshell/sounds/sfx/retro/slide.wav
+775b4472d9a740acd3beb194bfe77958a180310cfcda6f78e9604664c3d0f420  config/darkshadowshell/sounds/sfx/retro/switch-off.wav
+044e521a25ac966339fcb430bde1ae0e11edaad6bca0288bb4784804b4786d0f  config/darkshadowshell/sounds/sfx/retro/switch-on.wav
+409b2779b039deae721907da9132f64de94f6e5997420c11224fbda589a0e675  config/darkshadowshell/sounds/sfx/retro/type.wav
+217ab5306e525134c8e05650abbba30eb466dc356df944aa8194a21195fa8c48  config/darkshadowshell/sounds/sfx/soft/add.wav
+96b5f7318255f1e607c3cdb4fd81513ea58aee657e636735834a40db53cef43d  config/darkshadowshell/sounds/sfx/soft/click.wav
+bbc782ad6926b569425b8a7dd1cca94562c807457891c425e711a438be0ee8dd  config/darkshadowshell/sounds/sfx/soft/done.wav
+647c8f1db225fe46abd45a906307594a419af242920ba3522bd2c13b44da973d  config/darkshadowshell/sounds/sfx/soft/page-next.wav
+0e3b5942b850116ab9a1b08093528a8e5abcc8fd690d6c2eddd14bc63e6b2a47  config/darkshadowshell/sounds/sfx/soft/page-prev.wav
+cd69e178b9a9c76a8b3e47bf054104f532a03b5b7fa59d87dcd9cd2d0d1dfe1b  config/darkshadowshell/sounds/sfx/soft/remove.wav
+a95e45c2843b319e99bba048dbdd245a58f052b9892d471d28dc0c30dab72ed4  config/darkshadowshell/sounds/sfx/soft/select.wav
+a13b4fd293a6af011b4bf1bfbb63fbf810d443c3053360c4cbd3ee8ec2680291  config/darkshadowshell/sounds/sfx/soft/slide.wav
+02a1adaccfddf5f596eddd024f0d26108370aa6f09d9759710c981573b8346e0  config/darkshadowshell/sounds/sfx/soft/switch-off.wav
+ab0e29a5e2496c5770160e1c17baab3c9b820604cd990abe56e927aa5a0d2c8e  config/darkshadowshell/sounds/sfx/soft/switch-on.wav
+593d9bbc0b993362488c840e56422029172563e85db4cfa600d0987a1dc92b0e  config/darkshadowshell/sounds/sfx/soft/type.wav
+37958993f049d5b231aec4ab190fa07b2be500330af90bce35183ae1e73162a6  config/darkshadowshell/sounds/sfx/tap/add.wav
+de1f5777fab640eaad25d648ae0e0b41e9a545f95da4ce78898af3929ea83994  config/darkshadowshell/sounds/sfx/tap/click.wav
+c228869a88288a154d804045d164df93ee730762964e4e5363e34cd160a47835  config/darkshadowshell/sounds/sfx/tap/done.wav
+499ac48ea82020a1756593f76440c3a688ad077685dd14a68e21be5679fe6eba  config/darkshadowshell/sounds/sfx/tap/page-next.wav
+133e189bc801748bc1da3a391cabc18360ed36abbf537b933e704938bc724007  config/darkshadowshell/sounds/sfx/tap/page-prev.wav
+0574b149a2dc5f1687d82e55d320181b0ac3c88550f2b6a0d957b70acfc5e773  config/darkshadowshell/sounds/sfx/tap/remove.wav
+19d83acfa6621a8793bf681cba6ce5a404c6aafc9b5fd095fcf42cb53be65793  config/darkshadowshell/sounds/sfx/tap/select.wav
+e381c13a1e1834fce13794ceb000bd2a0287dfcb10749e713429b22a59d8eca8  config/darkshadowshell/sounds/sfx/tap/slide.wav
+812d9a67f28ca41407f96c57bdff686ad224a57327b67a7d1d2625bfaa713635  config/darkshadowshell/sounds/sfx/tap/switch-off.wav
+25c50bf62f048487325ec491c71ea8d84668f0605b01916f78168756bd6a8a3e  config/darkshadowshell/sounds/sfx/tap/switch-on.wav
+043918ccab0b9455aaaac1457add8022d59a119c38e744c14ed59cab751af2fe  config/darkshadowshell/sounds/sfx/tap/type.wav
+a821ad057bc20811541e53cc13555873b1cdda0c44361bf4a3524595e93c7570  config/darkshadowshell/wallpapers/aurora.jpg
+d38e3a2de951bd565f4b35a0efc7bd2bbefecb9b8dead4a61e9b5462e6ff409d  config/darkshadowshell/wallpapers/black-beach.jpg
+2b583f37a5847c057dcfd031c4bd91547f681d8a8af2d103c348e134cce79eba  config/darkshadowshell/wallpapers/city-night.jpg
+0a7a92497244cb4ef2f3443ef641679614eff935f8eaa79a749823b696738a0c  config/darkshadowshell/wallpapers/cloud-hill.jpg
+59dc2638dac46e6695883e59099d7403a0fee920ad72162f990135458f81000b  config/darkshadowshell/wallpapers/dark-forest.jpg
+c50fcf45d1fe91f9911d6b4ba5a14968001e9a5189325a1e18e86f4cd7273a79  config/darkshadowshell/wallpapers/dawn-ridge.jpg
+f0d164aca8f206af3dada020490934c1fdd5cc4c1a09cdb2e4ca0d89ca4e8103  config/darkshadowshell/wallpapers/evening-sky.jpg
+a4912421a8474ffbcf281f8d14c9da55391e0bc4711be88ba694ce8a3c317307  config/darkshadowshell/wallpapers/fuji-dusk.jpg
+269f36041e7d3ca512c44e0de518c8da2ab198366699b6b5d66f8481e19807a6  config/darkshadowshell/wallpapers/grey-waves.jpg
+4f54cfe33c7c9230c2e5caafdeb84ea0554996b6905c03a8d3f9ee6ec84d98a1  config/darkshadowshell/wallpapers/manga-mono.jpg
+a556fd16fabc77788ed4e940c26bce4e1f1c4b367ae281f7334cfc5488d2235a  config/darkshadowshell/wallpapers/mono-peaks.jpg
+fcd6ad6e1729bd83ac84bee212dca8f531d398770f2f23271bbec8b289ed3a32  config/darkshadowshell/wallpapers/night-peaks.jpg
+79c41d71f3b3477d56e19357512c586ba8a67c8e054d9283786c4579a2053020  config/darkshadowshell/wallpapers/plum-blossom.jpg
+13324f0ffb6e644d14f22ac9700574dd4db403589ad0228e9c68db04f5e9726f  config/darkshadowshell/wallpapers/purple-tree.jpg
+d7236b3e2f343912fb55b8d91c01846c39d51155487a99e8491f3a7e670b2130  config/darkshadowshell/wallpapers/sakura-blue.jpg
+a0357cf997ec3a5569bcc471b07df9478b332bd580ff6d6e65bc9fc2204816fd  config/darkshadowshell/wallpapers/sakura-night.jpg
+9f554d4e279d4d9735f7fc5a6cc47585c60bc94b01aeeb32093aa7474a12fe45  config/darkshadowshell/wallpapers/space-aurora.jpg
+493782a0135829a8e0196db092c6d92703a124f1bcd6c7afbea4aaa292e323c1  config/darkshadowshell/wallpapers/space-black-hole-blue.jpg
+6e61e8f4b560ecc29171c24473b251525b6c97e4817f2fc753fb429af54db337  config/darkshadowshell/wallpapers/space-black-hole.jpg
+c4f9784446f80519fe5821489fa991096c47956e2ff36d2e1591b449788d8f4b  config/darkshadowshell/wallpapers/space-eclipse.jpg
+1a7a8b582212bc848a8b1e7e74503297ade35e34e6ebff7cab52a842d62bcfa6  config/darkshadowshell/wallpapers/space-galaxy.jpg
+0b92ff812477946ab4187c5d1f42b02e15905817490436c5690857c3e7d22d61  config/darkshadowshell/wallpapers/space-nebula.jpg
+3cdca2b41b2dbe5d2b3876d74c99cd8c7e18ffcf18735fd9077ca3fc2b1a6bf2  config/darkshadowshell/wallpapers/space-planet.jpg
+383e6702d3e2f001c5f117f86358a41b87c4b2252802a046046fc7b68cc5aa98  config/darkshadowshell/wallpapers/starfall-lake.jpg
+6f099cfe2a8909b1279eed3146b82db05f8796924c06c3fbf39e8b9b77980756  config/darkshadowshell/wallpapers/teal-street.jpg
+86a6f712ca55a422e6340c76da68fabb0ac9ad0048883e423d91d554195fb468  config/darkshadowshell/wallpapers/torii-mono.jpg
 eb61b501d3e6d3730572db85abad3f556154c2322a0fbce5b37d9fcae76ebe76  config/end4/environment.d/10-cursor.conf
 698817a15e4d9b735492230cb785b2d5bfd2d1d51705c9d334b767cba9e9b06b  config/end4/gtk-3.0/settings.ini
 698817a15e4d9b735492230cb785b2d5bfd2d1d51705c9d334b767cba9e9b06b  config/end4/gtk-4.0/settings.ini
@@ -585,6 +2073,162 @@ c4c239b8ad96927aa120061b6d7b940c054b3e96cfaed5389de68534d3e80635  config/fish/fu
 c6b4f46732f4d16d777e834d62898fb2fd69e6727d1cc2755916c4bcdcc1c9e4  config/foot/foot.ini
 ee60ab2793d7bf5b0717ff7a982745b8bc11927bb04d7493cb762e9ba3d4d648  config/fuzzel/fuzzel.ini
 d2de1d7d62159ebda5d7eb339f3783b786f2f179a1b03bde0ff805952b5bc140  config/install.txt
+b465209f886e73b597ed84a5ad18c88a927b4a59223eec37bf0a59ed3aa3428a  config/macshell/MacGreeter/README.md
+835085d460880f51791b3deae62d8defc1aae35d5d040fc595b03d9f7d9101bf  config/macshell/MacGreeter/hyprland.conf.in
+2c2332ce5d83b2b48030d97dbb5a4ea894bafd0aa7f07945a903cfcd357e87af  config/macshell/MacGreeter/hyprland.lua.in
+c1f79edd0907d2b88ceb871cde282d9aa1faf69c51fad00073e763174bf39207  config/macshell/MacGreeter/list.sh
+5affc68b98046d30edd714bdca48dfa0705eb2a0e2c046336e1fe602ad54c5fe  config/macshell/MacGreeter/macshell-greeter
+a75663ef26e4d3769931214ad3c850434b4791f57854defe94f9641499b6d888  config/macshell/MacGreeter/macshell-greeter-apply
+a5df2125f92f04f5930eb72ce34fd1963b3f90bd5a8342db79ee839e1707f189  config/macshell/MacGreeter/macshell-greeter-sync
+7a63ac2d4cf3f6e9fc48ae7016bbf695c6cce83c266e6b372c8d11bafafa5ff7  config/macshell/MacGreeter/net.sh
+158ee000ab6b3b3a9ca9d093284476c1b2d1a8bc7f0fbd9a385752ee13aa96c4  config/macshell/MacGreeter/run-greeter.sh
+767caf5bd574de327d07e533c831bc9215643e8044290e20192878d317944d3e  config/macshell/MacGreeter/shell.qml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/macshell/MacLock/.gitkeep
+c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad  config/macshell/MacLock/ClockGlyph.qml
+cee641011698c21d089d9937457d3e03c2dc698af7b73d586bde624d214c9e87  config/macshell/MacLock/ContourGlow.qml
+ab3df4cb73b2acea141abef259309c59b45c529bc3b2749961c8eb869373671a  config/macshell/MacLock/Glass.qml
+e12373fe51ccef66380673fbf6145df8d1275caa925adffeea0f1efec880cfc7  config/macshell/MacLock/Glyph.qml
+86caa100d7a4b6e0680a733aa20eb582465437d75552af58719c9c1a4874419b  config/macshell/MacLock/I18n.js
+b7eedef45418996cb36ffe8b58261ca19aa98e1d6b3e6236ca5e1f2791ccb006  config/macshell/MacLock/LockScreen.qml
+e77b8eca1525ef4887c77a5bb29ba18d306cf46d2492d49555147189eec8cde0  config/macshell/MacLock/MorphGlyph.qml
+97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096  config/macshell/MacLock/MorphText.qml
+ba763147d98f4e73e6ff5b5f86ff5e85fc80d0aed8ea1f4566bee387d4387734  config/macshell/MacLock/README.md
+c8a11ec8889026d7e9f94e29b6174a6e923f857e89dd814ca35816d17e024378  config/macshell/MacLock/build-shaders.sh
+cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2  config/macshell/MacLock/burn.frag
+f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69  config/macshell/MacLock/burn.frag.qsb
+4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579  config/macshell/MacLock/contourglow.frag
+5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8  config/macshell/MacLock/contourglow.frag.qsb
+521d4dbc568acc3704141409c897bcb7615fd39e936e27c5cba48770157f93c5  config/macshell/MacLock/enable-sleep-lock.sh
+c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5  config/macshell/MacLock/fade.frag
+4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a  config/macshell/MacLock/fade.frag.qsb
+8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc  config/macshell/MacLock/fonts/OpenRunde-Regular.otf
+39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c  config/macshell/MacLock/fonts/OpenRunde-Semibold.otf
+ea5cd6d986920e52b06f579bdceff9f0f26837724e9910411f6dcf8451170501  config/macshell/MacLock/genius-lyrics.py
+2f4feef2797fefaef9eae8cf6822ceb060257d6f8f13a26b55a76e0e26fa9dd8  config/macshell/MacLock/glasstext.frag
+e58211227bf1a395a687169b6cdb8f05ae54332de891150a5614c1e3dbdf660e  config/macshell/MacLock/glasstext.frag.qsb
+730c699c26738fa41adc89ddca5d09015056d95d7303615f86ed63bf6b72b3fd  config/macshell/MacLock/hyprland.lua
+2d271780c560d4eab742b4906f503d524d2a00c7f4f2570d0c1e2b96a7888f35  config/macshell/MacLock/liquidglass.frag
+d0b03039be856592b1bcbc54f1ff694e2dbb1ea91187e5aadcb4a67f401f6155  config/macshell/MacLock/liquidglass.frag.qsb
+8cd8f4c9fcb113a618776135d801d17f0b6ca57736ac4b0763104de34ae3d6ab  config/macshell/MacLock/lock-via-ipc.sh
+cd0121c3c770a3494538270d1ad485eabfc3d8c5dbc4a98c08c145ccbf912fe6  config/macshell/MacLock/ripple.frag
+9483a3f0aae4ed553ecd7a78c5926a967a364cc33f163e4225452e102eee1f13  config/macshell/MacLock/shell.qml
+7c9ba761ddf634187e76ab177239a313236607b1bb3b90c0a8af6cd3528e80d8  config/macshell/MacLock/spotify-canvas.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/macshell/MacShell/.gitkeep
+2233db977ab65fbf8047abfd15af93d2344b61fb97016947e5307b1116c6b816  config/macshell/MacShell/AboutApp.qml
+785a9ea40f726913bdb1f359aeda8a62afbcd0ccf5b101c7039b5328f020d6a7  config/macshell/MacShell/CCHaloLayer.qml
+c7d127620ebe2c217a664a8f7f4ab8e884671b3ed969434e58fc3e368838b916  config/macshell/MacShell/CalendarWidget.qml
+dd809f02e70f5b1920747a153674a9c5e192f6ee249f69d0977c288ed790965b  config/macshell/MacShell/CaptureGate.js
+c5d341a220a8b936788ce67e3bb5cbdfe924368278c7340730f9d8350ccc68bc  config/macshell/MacShell/CardWidget.qml
+ca6a2fbe63a68428b2798730edb9d63ab704dac2369171e202108aeb6b1a3317  config/macshell/MacShell/ClockApp.qml
+c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad  config/macshell/MacShell/ClockGlyph.qml
+aaa9e68f761b8bf49d65e5268b9fac08d38633510e701b3e5d4c23f2a35b3c83  config/macshell/MacShell/ClockWidget.qml
+9dea2f400dbc1700cfad57eeb93af84b34c843b05cbd7c4b0189f3d3882728fd  config/macshell/MacShell/CornerBorder.qml
+32a039936e792a2324f0f875b07cf339e549bf8ffb0f2df66f1a8835ca17a1eb  config/macshell/MacShell/Desktop.qml
+74b64ba0ba7fed1f661963a7015741cc472e363ac32678c656851c8926010b9f  config/macshell/MacShell/DesktopIcon.qml
+8eb37d84fbfcdcd181e9d722790c2eecb54d94fcfdd5cc9c2b9842fc6bc96fbe  config/macshell/MacShell/DesktopSheet.qml
+1ba63950619e50df1bf710bcff87a37eb04cdb9b238bcb405742b6eb65447770  config/macshell/MacShell/Dissolve.qml
+1fe9c165ce30910e5810810e3cf19be9d18e3bed6f082000c981e72c3c2507da  config/macshell/MacShell/DockGlassPanel.qml
+2b92a4e68383060560b455efb3f2d14a0e017da0cf66a46e527ecdf2f9f8f418  config/macshell/MacShell/EdgeBlur.qml
+756d20c194929668ba505129a4d502567045572c3786e4d3bf59318726738fc1  config/macshell/MacShell/EmojiData.js
+002eea8b25d37c6a84ce5a61bd7d3c9228e7736bae3cf7ea1eb145d41f72cc3d  config/macshell/MacShell/ExtraWidgets.qml
+a90258c0a3b02394e78ebda1ab535d39ab4b38b7e626841cf8c4b5b37c874deb  config/macshell/MacShell/FeatherBlur.qml
+51a7ae8e1cd5c522b6014bc1a4bb57416f8fe1e2d969e5405512710fe165eb6b  config/macshell/MacShell/Fonts.js
+1d34a6b7c3d822fc6b9b75dab0bba1d186df0530612d407291ba459183de214f  config/macshell/MacShell/GlassCapture.qml
+a33a30f0de87d421cd033e93fd715c10d15f9edcfa69e203d5dff08d91f3a2a8  config/macshell/MacShell/GlassSegmented.qml
+73d098b9b200ad6075a558c9a0b91734a78e284f922dcb2602121f7a6076e9a0  config/macshell/MacShell/GlassShape.js
+91365c979a7ae5c0d712f7161d198e32245ea99f1a579094d57a434449eb55ca  config/macshell/MacShell/GlassSlab.qml
+4e414a0bcff5f8ea778de3acf5ee0657647f38b0c27828463b2c53eb0d3f6344  config/macshell/MacShell/GlassSlider.qml
+fbfdf14c264ee30eb16f37f899eeaa40edaaa920b5302323090fe2370577d9ca  config/macshell/MacShell/GlassSwitch.qml
+bbf7b31f981418a6826752d3a15f63179ddc3641705833949a9d8eb72494e046  config/macshell/MacShell/I18n.js
+aeea6af41f8c5ad95dface4f5d1b76e28d9cc1b182384ffb47e6b2a345af5c5e  config/macshell/MacShell/ImageWidget.qml
+a6b049cef32d52ed9c787896173826806af629cc018e62d8e8e57c0e0a026767  config/macshell/MacShell/Installer.qml
+4f0706643b8afe970a32fddc2b3796d18155a9e5ca89c9b0053b8eeaea8de5c8  config/macshell/MacShell/LiquidKnob.qml
+de4ad3a8d505dba5d58cd76f236e2af2852c26b65b607655800022938237ab3e  config/macshell/MacShell/LiquidScrollBar.qml
+4bd489e6e03deab610939c47d5b7a441776fd95ce6137987484c0074cfbb98a0  config/macshell/MacShell/LiquidSlider.qml
+8ec89e8e5915ef0982bd58f1ebd9b89ed6f60281129f7e3c6675f14dc22fdb86  config/macshell/MacShell/LiquidSwitch.qml
+a10afb2fd44e58fa3ac51e01c73ae0a9e3c6c6f9ce7052ec63aef56f4d706887  config/macshell/MacShell/LiveWall.qml
+b0f0e6b242deb8ef6a64e7280c9da511b49431ed0dff3f21d3326a5f7e4f1c7f  config/macshell/MacShell/MacBar.qml
+9d1857952b01b6dc93b508e8b6cc04fcb3192264d9f9f4ccaf8d0da33cc390d4  config/macshell/MacShell/MacDock.qml
+1206dcf1273f611bff99ab7e2790c29514ee07ccb33e65cd3c1e76a913990387  config/macshell/MacShell/MacWidgets.qml
+7e48fc3d4ad74878a4a7fde71b9e2f1e1361b6756c6c4c027c9523910521095d  config/macshell/MacShell/MarqueeText.qml
+d91fdd3487e358c8649f62f609202c6e6ad3259d6860f0c393454954dbf227ad  config/macshell/MacShell/MenuBorder.qml
+0d5a776bf50d8415f23152b9e0cfa012ec6718520bdb73cd2a50cfb0d14a2edc  config/macshell/MacShell/MinimizeFx.qml
+6a7c0fd34d5712fd65558beee481d722976068fec7c026ba215c1a57bddd02f4  config/macshell/MacShell/MorphGlyph.qml
+97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096  config/macshell/MacShell/MorphText.qml
+a218f790c2f5cb41f5e09829b28b1d2de17a0158a07d95664926fe36cde84755  config/macshell/MacShell/PictureSheet.qml
+7550f300d043fb476b7b655dbffdfcd6c00a5c6a858276c1072f38375cc3121e  config/macshell/MacShell/PlayerArt.qml
+663af0369292f6faa811418f4fe324a79aa22d875c778d4179fe1ecf57c87fa6  config/macshell/MacShell/PlayerBtn.qml
+9072d438b29a5b4328de8820869059997a4eb350998dac2a875358fcc764ca00  config/macshell/MacShell/PlayerGlyph.qml
+6974915424a65d79184363e252750aa2ea7cda89e05a16baa866d369424d838b  config/macshell/MacShell/PlayerWidget.qml
+6c7a766ad2fdaf1facfc7d49ea7bda82955a4ebed6a3992f5d79ab5d9026d044  config/macshell/MacShell/ResizeKnob.qml
+29a7cb2354e9ca074840bac9cef195e819450ca2d69bcf9aa4f6e3cf07236971  config/macshell/MacShell/SPopUp.qml
+2c73edc03df4323ecd71d2b0c715f905834b310b228be9291e1e5d24fb9f8e20  config/macshell/MacShell/SafeCapture.qml
+10cb444d65ac6a51628e525d9287d656146aba479d52105bcb9eb707b10789ae  config/macshell/MacShell/Spring.qml
+c9180fd8f207fff3de21bbfbf19c1f642dcd0707838d786f64f757e409048e7a  config/macshell/MacShell/TLGlyph.qml
+27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2  config/macshell/MacShell/VERSION
+f3c5df0b55f425ba36fa9293aec3ceeb032fb8742bd2823f73bf21ea9a1c8ba7  config/macshell/MacShell/WGlyph.qml
+b89dc69d88b34560b72c18548857016cfe74e58e96eaac874837ff901a12f42e  config/macshell/MacShell/WeatherHourCol.qml
+d291c095abca784c7a26147ca0053b3e10eb34baa510c15d4a683b8cc6478d7f  config/macshell/MacShell/WeatherIcon.qml
+3cf767c8631fa22879248f00a41872f3f393c8f1aab3a31c58755e3cb97bb201  config/macshell/MacShell/WeatherWidget.qml
+2f832fc93600265c61bde55982326b976b4a7619565f4f2229dcee12b11fcce8  config/macshell/MacShell/Wheel.qml
+7d819e686470ba0ad1fec573a4ba4669bb2d09308931f09eeb0e524330bd14d8  config/macshell/MacShell/WidgetVisual.qml
+554c7f3a6e9c89d42e3ba20f19a2108e2b1a816bbaae852998537e9d07090d99  config/macshell/MacShell/WindowBar.qml
+00fbb447e9a33cb5becfb29baa807e17828256f616918577cc660a00c30ccc75  config/macshell/MacShell/WindowDecor.qml
+7f5fa66d02c85f8664be7bc10b3e04751d2dbea35e4494df50eac41e0f9cd1ff  config/macshell/MacShell/apple-logo-black.svg
+347bb2985675dafb25e95730503539ba843140fc6ca75004eddb5abbd389cc55  config/macshell/MacShell/apple-logo-white.svg
+1cdc824712160d0b6a7d29578d15d53c79f33a15e9441e38ab96f46d311b607c  config/macshell/MacShell/assets/about-info.sh
+671a090af1c223c71e50377d18d04eaf449ebd9a9a3db8177972a883b46d19a0  config/macshell/MacShell/assets/apps-dock.svg
+03c8c407099621dd58cf4d0fca9af6c3547f6ca7edb731accfd68b9ff5f97514  config/macshell/MacShell/assets/brightness.sh
+7d656f9b1429c5a90a88ead7b66c7c444e9d0bbfb304b722bed7db6401cf8a42  config/macshell/MacShell/assets/check-update.sh
+cf4e03e99f180faef8fa3369a3fae40ae22e2bf7fdff46c93c4e0cdd99527e6b  config/macshell/MacShell/assets/credits/0-ss.jpg
+2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552  config/macshell/MacShell/assets/credits/vsoultann.png
+8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc  config/macshell/MacShell/assets/fonts/OpenRunde-Regular.otf
+39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c  config/macshell/MacShell/assets/fonts/OpenRunde-Semibold.otf
+30270ddde51d71d9df5053eb0683d6a29f198b3f5f0c6c6d9350ddb9b1733391  config/macshell/MacShell/assets/idle-music-note.png
+a8a9ca69c42b0356276dccca6c207c15d9912b6e4c9ea2cecf270a7e9a7c9d04  config/macshell/MacShell/assets/macshell-logo.png
+dc8f1e4942cf4d3adb155b2dcd9c9a600448cd629d961cef26d96462b0e118fd  config/macshell/MacShell/assets/music-app.svg
+14d6cdfdaa6ddbfdb85326973b1a8748d561232adc0db7aa4cbae965258f9217  config/macshell/MacShell/assets/music-note.svg
+dcb867df5564a01027a2b3e3d9fc3d5b1e5e146a8bb162d89b5832ebcbd4e818  config/macshell/MacShell/assets/open-folder.sh
+2723a61478855181ecf123021a78c9189109c091e4a58eb5b5687f0c48fe0a9e  config/macshell/MacShell/assets/open-path.sh
+afe1226cc54b24012463065b2a64b27013c1ff463a3bc70b52a01dde91a94fbf  config/macshell/MacShell/assets/recent-files.sh
+55aa758b0164c2e929f7eede0411caa7ffa44a7f840f9d09f70c0bc989a13a43  config/macshell/MacShell/assets/tone.sh
+cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2  config/macshell/MacShell/burn.frag
+f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69  config/macshell/MacShell/burn.frag.qsb
+4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579  config/macshell/MacShell/contourglow.frag
+5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8  config/macshell/MacShell/contourglow.frag.qsb
+ef1de12cee0207e75602ceccca154310d49f8958a03064c805f168b538c365e8  config/macshell/MacShell/dockglass.frag
+9b943756bbade5dc541d8025994fe3b2b05aac0056dde07dd68cc6be4f1047fc  config/macshell/MacShell/dockglass.frag.qsb
+df220fb441294153943d3aff37aeeb56bced5763b94a9bdd6068981fdd891a3d  config/macshell/MacShell/dust.frag
+b486a2a264e49fb89c99c70176cdb08a2f529287ef435c5662631843a52a7c66  config/macshell/MacShell/dust.frag.qsb
+c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5  config/macshell/MacShell/fade.frag
+4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a  config/macshell/MacShell/fade.frag.qsb
+8f0c19ccb891620ef8d9df5f14ea0f6cd34a3730f7d4ce46ab31612a0119c7dc  config/macshell/MacShell/fixfont.py
+cb015a281fcb60505f1c1d7b0d2cbd8e8d698dd2c6c21f23088252643dc58932  config/macshell/MacShell/folder.svg
+1c3420c589a04d6d80001e02b52970830cc160cb32dd2719a1cb6e1cf7b9f3a3  config/macshell/MacShell/genie.frag
+5deec8dc6863280c0afd51620f5450a1c18ed2a42af63e27fc8563465a00f7ee  config/macshell/MacShell/genie.frag.qsb
+8d849b55b4364507b789a4f47feaf9874363ef92aa1bdd0ca4a966838007efef  config/macshell/MacShell/genie.vert
+a6e9fac09d8079d718b017d8ac8cb298dba1166bec3941773d838d0ea8aa3268  config/macshell/MacShell/genie.vert.qsb
+ea5cd6d986920e52b06f579bdceff9f0f26837724e9910411f6dcf8451170501  config/macshell/MacShell/genius-lyrics.py
+d6c16b712ffddd2657b6ac57a43a8cda1f1ef0716291282cdf5b0c8d2d2e809c  config/macshell/MacShell/lang/es.js
+f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46  config/macshell/MacShell/lang/ru.js
+198f55bfc0dadbc1a31785f54eb54d65b57129cd321cfbf5f2a68da5144588fb  config/macshell/MacShell/liquidglass-fixed.frag.qsb
+22084cbdeb80690649992fd504ba49f1954ad90e3622590abef8143678a5b6a1  config/macshell/MacShell/liquidglass.frag
+8d9292ca1891f9a40587f3034092c6f71ecfc9180c039995bee257156490884e  config/macshell/MacShell/liquidglass.frag.qsb
+9d1d5c0281c7c628e43366601149a576271a739e668975693a4d94f183978fe6  config/macshell/MacShell/macshell-update
+5cefac1baba7f3a7739adfa465431ebae74e781b3e1716a21c6beb7074f0fb9a  config/macshell/MacShell/macshell.lua
+9ccfd70618a02af05262f7b865244c37dc51f66e6134f9d634fd1465b2320026  config/macshell/MacShell/shell.qml
+fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5  config/macshell/MacShell/tintcard.frag
+7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c  config/macshell/MacShell/tintcard.frag.qsb
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  config/macshell/hypr-macshell/.gitkeep
+150d9a73b175e4704169d1b89c6230f3a59a09f63c9a646c296ec46f02bbd675  config/macshell/hypr-macshell/75-apple-emoji.conf
+16c5d7a23ae9aea64295eb63347d7877b836742df2ed2109b31d7568c42f6664  config/macshell/hypr-macshell/scripts.zip
+ff4d7b1eb89cebc3c5669efd4909835289357d04f49b8ac206f22bd84b8bc447  config/macshell/hypr-macshell/scripts/macshell-dynwall.sh
+d9d7b8d7298cbd1c40b70ceed4bb5b62b66b5b5ae0c44098f9e4798ed7996ee6  config/macshell/hypr-macshell/scripts/macshell-gaming.sh
+de2c652e00e35a1b37c0ee04f6424f407309b86e0f1391bb81acc131d668ee03  config/macshell/hypr-macshell/scripts/macshell-make-sounds.py
+da592ffb14097fee3739184ac26488e2fbf5c3773b3a59c852c5826a6f29589b  config/macshell/hypr-macshell/scripts/macshell-setwall.sh
+06adb78309638b37ffb3b6323fb3f6c1e4b48a5c7a5743ef0f6c8902f2307ed5  config/macshell/hypr-macshell/scripts/macshell-wallpaper.sh
+abceb68d3a7d99fa4a8a6b1a817e49a3ea353b3baa7f1f1e32ed344db61ee073  config/macshell/hypr-macshell/scripts/macshell-wallpause.sh
+986a47baf4117cf681e5bdc8bf0b43ae2514b6e1a5240d1da9bdfe8b2c4cd175  config/macshell/install.sh
 2f9bbce8b03d81fa7c657edf60d21544d2cc5e79aa026c578284c5a8a4f7adb0  config/mako/config
 f58e1f37e64bcca820a45d4a108cc809416d490ef192c94f74ec6f3bb2411b53  config/mango/config.conf
 088a3b204c9d26ee359016deeb9b7062ff3f823a40ddae708bcdb9a00a8066ba  config/mango/dock-apps.list
@@ -866,24 +2510,24 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0e7a959f3d4850cf64e776a99b1403ef801a093997e00c81aafb2e7a6620ce5e  modules/README.md
 37d3c639bfbdd982d011adb78f73671ac127c2c1b9640ab82af437142930a1fa  modules/README.ro.md
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
-a0f0452f6aeee611f15132bf2dd9ff71f0e737ea686b74dff39beeb112698840  modules/actions/backup.sh
+03324496af1aa70848e5ab230e23ffb572a93e98fd476039235d83afafcd9b19  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-c6bbd6ff426386e3ce663af7458621bba50df4720d949a3c70e172fb3e89ff47  modules/actions/dotfiles.sh
+4454a6f4999415cc6854f1bfee6cb6a14737996a369c768055ee223995d5f3f0  modules/actions/dotfiles.sh
 2f75abd542402cce0910e41891298bc2be0537441a3a4e8f644e3b7de033b8ba  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
 12a00f1bbb18efa1639098c6717834154f60773bbf6190c4e2dce4756c57dedd  modules/actions/flatpak.sh
-cf7a0469b910f6dea9b872a4007e7e684105c40646643574169c77cfea67c27e  modules/actions/interactive.sh
+79024da8f62a89b627715c4a1e272f023e234eedace32d11cbb9287f4c8c08ad  modules/actions/interactive.sh
 92fa26439b919359162336207042889a40b9f148d3b3e2d0e898bd545cb7964e  modules/actions/media.sh
 d8266ead3ef213f86d13b9ef4469d3b1fe7e09f15ab9dfb72f3192762f17dd3b  modules/actions/neovim.sh
 fbdaf87a4b04d01fb4e47d9fe5a47e8b976a752f78e4e75fd07361974b02ba65  modules/actions/network.sh
 a0e1946b1f0885c392a8e5b562154b80b57be14a66c666971c1dedd203961b41  modules/actions/preflight.sh
 cdeb683a9c6b56bb1c8531d79c8ef4aa13c14bbd0d48899a93103c68ad9fbe03  modules/actions/software.sh
 92344e824939915ebca259e6cb5a07486314330ef8c084893a52c03ce783391c  modules/actions/system.sh
-27baaefc9650d3744431510c469f8ff3b4a8e9061b77357774bad3ad7cc1f2c6  modules/actions/uninstall.sh
+fb6f5d6d9ff74f970f6be74cae37eecaf38bc6f3c42f1619fd17b768a35708a6  modules/actions/uninstall.sh
 410afc4422a6d10581cfb0839b7832ca9ddf30a93ead3fef82982a5f771221bd  modules/lib/common.sh
-951f52f9e6e1895bd7920ce5f64c9277dc8a61daf1a64803147bd4107634b252  modules/lib/i18n.sh
-1852506429fa8351b4864c0ab3322069e5a42164135a6590977c726c439c26b7  modules/lib/loader.sh
+e2f17d9c2507233e806ea1b68f233265ea9568398a31c279ba40494291f6eb8f  modules/lib/i18n.sh
+3a5724db4742bc2416a58f32450217b49327f6de10065f1e1b08281ba379193d  modules/lib/loader.sh
 af6a9ab1a999c18fdd25395c5c7b65a01627ce1e65fb1b412ebe1b17f2a0e370  modules/lib/menu.sh
-536b91915b943f9a7f115c354d776653d1d2b88a6557687607af0e6348206d24  modules/lib/multitool.sh
+815f957dc7bcb9764644aa790090cec679112a66fc86eae10c85bca9b5e61ed4  modules/lib/multitool.sh
 bef714ac4dc76f1ee602e48f00021029dfd1f107f0e0496ac43ab1e233e5472f  modules/lib/platform.sh
