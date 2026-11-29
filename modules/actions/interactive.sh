@@ -27,8 +27,9 @@ action_full_interactive() {
         "4|$(t profile_mango)" \
         "5|$(t profile_macshell)" \
         "6|$(t profile_darkshadowshell)" \
-        "7|$(t profile_serpantinum)" \
-        "8|$(t profile_none)" || return 1
+        "7|$(t profile_stylishshell)" \
+        "8|$(t profile_serpantinum)" \
+        "9|$(t profile_none)" || return 1
     local profile="$MENU_CHOICE"
     local profile_name="" theme_name="" profile_id=""
     case "$profile" in
@@ -38,10 +39,11 @@ action_full_interactive() {
         4) profile_id=mango; profile_name="$(t profile_mango)" ;;
         5) profile_id=macshell; profile_name="$(t profile_macshell)" ;;
         6) profile_id=darkshadowshell; profile_name="$(t profile_darkshadowshell)" ;;
-        7) profile_id=serpantinum; profile_name="$(t profile_serpantinum)"; theme_name=serpantinum ;;
-        8) profile_name="$(t profile_none)" ;;
+        7) profile_id=stylishshell; profile_name="$(t profile_stylishshell)" ;;
+        8) profile_id=serpantinum; profile_name="$(t profile_serpantinum)"; theme_name=serpantinum ;;
+        9) profile_name="$(t profile_none)" ;;
     esac
-    if [[ "$profile" == "8" ]]; then
+    if [[ "$profile" == "9" ]]; then
         menu_select "$(t sddm_theme_select)" \
             "1|$(t profile_caelestia)" \
             "2|$(t profile_end4)" \
@@ -142,7 +144,7 @@ action_full_interactive() {
     [[ -n "$ff_preset" ]] && echo "  - Fastfetch: $ff_preset"
     [[ -n "$cursor_theme" ]] && echo "  - $(t cursor_theme): $cursor_theme"
     [[ "$profile" != "8" ]] && echo "  - $(t overview_profile): $profile_name"
-    if [[ "$profile_id" == "macshell" || "$profile_id" == "darkshadowshell" ]]; then
+    if [[ "$profile_id" == "macshell" || "$profile_id" == "darkshadowshell" || "$profile_id" == "stylishshell" ]]; then
         echo
         echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
         echo -e "${RED}${BOLD}!!  $profile_id: DEPENDENCIES ARE REQUIRED OR IT MAY NOT LAUNCH     !!${NC}"

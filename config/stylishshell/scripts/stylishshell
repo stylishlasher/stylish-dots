@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cmd="${1:-start}"
+case "$cmd" in
+  start)
+    exec qs -c StylishShell
+    ;;
+  reload)
+    qs -c StylishShell ipc call shell reload >/dev/null 2>&1 || pkill -f "qs -c StylishShell" || true
+    exec qs -c StylishShell
+    ;;
+  ipc)
+    shift
+    exec qs -c StylishShell ipc call "$@"
+    ;;
+  *)
+    echo "usage: stylishshell [start|reload|ipc ...]" >&2
+    exit 1
+    ;;
+esac

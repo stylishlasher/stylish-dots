@@ -1034,6 +1034,19 @@
 # mode 644 config/sddm-themes/stylish/widgets/CaelestiaFetch.qml
 # mode 644 config/sddm-themes/stylish/widgets/SystemButtons.qml
 # mode 644 config/sddm-themes/stylish/widgets/WelcomeText.qml
+# mode 644 config/stylishshell/README.md
+# mode 644 config/stylishshell/config.default.json
+# mode 644 config/stylishshell/hypr/stylishshell.hyprland.lua
+# mode 644 config/stylishshell/matugen/config.toml
+# mode 644 config/stylishshell/matugen/templates/stylishshell-colors.json
+# mode 644 config/stylishshell/matugen/templates/stylishshell-hypr.conf
+# mode 644 config/stylishshell/niri/stylishshell.kdl
+# mode 644 config/stylishshell/quickshell/StylishShell/Config.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/NotificationCenter.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Osd.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Style.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/qmldir
+# mode 644 config/stylishshell/quickshell/StylishShell/shell.qml
 # mode 644 config/themes/amber-crt.json
 # mode 644 config/themes/archy-style.json
 # mode 644 config/themes/arctic-glass.json
@@ -1273,6 +1286,10 @@
 # mode 755 config/mango/scripts/wallpaper
 # mode 755 config/mango/scripts/wallpaper-pick
 # mode 755 config/sddm-themes/set-image.sh
+# mode 755 config/stylishshell/install.sh
+# mode 755 config/stylishshell/scripts/stylishshell
+# mode 755 config/stylishshell/scripts/stylishshell-matugen
+# mode 755 config/stylishshell/scripts/stylishshell-wallpaper
 # mode 755 config/waybar/scripts/distro-icon.sh
 7c645804bdf90fc068350a35a960a7f05cd611e527d7279140c5ed00d52dc518  arch_multitool.sh
 011b05fadc66d5d97013a9781c1ac0cbcefcd5943c87b984d7b1d1cc29f09ca2  arch_multitool_debian.sh
@@ -1563,7 +1580,7 @@ d96e4076c040e34946290cec18a9c2035ac2a37d73ea1f1e2505e04c9ec6273e  config/darksha
 bec9cb1f09cc0bb0f9a0fbce2d9a2576eef0d1634a7be9c7bd657021298edefe  config/darkshadowshell/lua/rice-desktop.lua
 da5cffd4488848ec849b570d14fcf21ae8a461df8b27bd16e963e02a8906e30d  config/darkshadowshell/lua/rice-guard.lua
 321b30dce14e42baf83dc16cb58098d9a20888e374bca391804b39367d4ba06c  config/darkshadowshell/lua/rice-infinite.lua
-febb09e941318077d328b1a2058ef7722bc64d241c65ed1fe87d48bbedd1047d  config/darkshadowshell/lua/rice-keymap.lua
+3eda24b713014fc7fc70f0be43b2f4749d127f55829ff3e7aeb47f58f99a8278  config/darkshadowshell/lua/rice-keymap.lua
 c7343774fda70c27169293d88f9abb8ef2903cc3543a4e6af716ed5a01612e84  config/darkshadowshell/lua/rice-keys.lua
 ad9d1b571ff66e0bdbff0b73802c15dae0a4bd62f4918833f73631f2ce49afb8  config/darkshadowshell/quickshell/hyprquickpaper/cache.sh
 1545e4638767fb37d6a02e96b531c2fa6876350b4063901f2b514bf0dd43f69a  config/darkshadowshell/quickshell/hyprquickpaper/commands.sh
@@ -2468,6 +2485,23 @@ acb070b0ae9e319e7f4fa72b5bb93342bfcf16b09d5abf0251c9cc5fa44a1709  config/sddm-th
 2d802693bb7a3e6adc3d255c47daf7972fa6876c1d3ec307a1203133869ed3d6  config/sddm-themes/stylish/widgets/CaelestiaFetch.qml
 90478e115d8febeff7cae2cd45ec1e0d6a7a0b127e10980fc31621af3b22eed3  config/sddm-themes/stylish/widgets/SystemButtons.qml
 a247f51ba9a5f1a11ada19889a933a22d5ceeab481e9ad148c1033e27c789ea2  config/sddm-themes/stylish/widgets/WelcomeText.qml
+f0bb145dc2407cf09630e748261d61fb0c681faed909a4900411c9e4eac44ebf  config/stylishshell/README.md
+25ab4b315899b121c5019486767eee406ff25e13e7c2018e494155cbe3c96b33  config/stylishshell/config.default.json
+21237d762c603bbe0b38d8ff45da782176c8e786bf04d26cf662630052a85c17  config/stylishshell/hypr/stylishshell.hyprland.lua
+49690001e47c84e3a619b7597eb9deba7f79176fd7924da546a554ce9a018776  config/stylishshell/install.sh
+1032a44f7816e2a6960b8eb20c839d25a8c4bdca882a06dc2205d697c4de2c1e  config/stylishshell/matugen/config.toml
+9f484c5415a297a3c2455cc0afc6097d3bc9905e35f2ee913fff7809676e70d3  config/stylishshell/matugen/templates/stylishshell-colors.json
+ae599fd8d74cc0a1b1685f7f8f10367b0f5e9bb7037a92afd56339b5cfcf355e  config/stylishshell/matugen/templates/stylishshell-hypr.conf
+66779eae20b34ebb35b3987177033dcb60af5d9377040338153abc0e0631b1a3  config/stylishshell/niri/stylishshell.kdl
+93cac7b86a6aa559abcca81736e5403a078ee7658b6a2000b9f91c2854541704  config/stylishshell/quickshell/StylishShell/Config.qml
+8773026e89f05c0cd5923b8d34c1bd7dde4fe274a339f7ccb20c297708dda121  config/stylishshell/quickshell/StylishShell/NotificationCenter.qml
+b2ecba6bc2c32f323f5591763fd75f07fdc5e798ed602f384661ff31e1c542c4  config/stylishshell/quickshell/StylishShell/Osd.qml
+45aa6941a948a33995f62623803c899ede9279415c8ad1dd31f646193a245f5e  config/stylishshell/quickshell/StylishShell/Style.qml
+5abda3328489bd6faea32355e2819827ec04e2e42d9b3bfcff40bcf9974292c0  config/stylishshell/quickshell/StylishShell/qmldir
+360eedb11dd4b7851d860c3e2eb59f3e5cf8c978e32ce411acf3626a1ff9be0b  config/stylishshell/quickshell/StylishShell/shell.qml
+ba17f4150af81f127e4ce051a024b4066e8f9678cc6539db0e5f047631fab462  config/stylishshell/scripts/stylishshell
+4cd2a7edb63aacca0d1a57719cfd431e869af5d371c0a837dbc6d74050257a2c  config/stylishshell/scripts/stylishshell-matugen
+a9c11acc511c594a35f0f02396b5ead69188e99d03d957596f55828a6fd3cb91  config/stylishshell/scripts/stylishshell-wallpaper
 39bbfe445125b27c2f6bac7a4d0da757ac4568d1bab14582f973e36d6f83a868  config/themes/amber-crt.json
 71e66f70f0ca30e421e64d89baab5be2dd8bacf7ab3262578a0d15fb9722cd0f  config/themes/archy-style.json
 a9820ca5f4091829ac5d3a296bb562d47072841230cad76ba95d8caa01bd5167  config/themes/arctic-glass.json
@@ -2530,12 +2564,12 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
 bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-a4cd17df6431d7fc70415b148eea1bff39948b4022d35acee3898cc2bf7ca727  modules/actions/dotfiles.sh
+3f5181f9ad8318004153dca700105a6908af82b8e2f0b0e07a2f3d16b3145ba7  modules/actions/dotfiles.sh
 24f8a2210b1d45f65922cef8c89b01303364795f425fe2d91a3a4703b67c1ae1  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
 12a00f1bbb18efa1639098c6717834154f60773bbf6190c4e2dce4756c57dedd  modules/actions/flatpak.sh
-9def0fc4141c81c0251e4d16cb0ce7f4f0ee7a973faaa9cd41c77d722dea46bb  modules/actions/interactive.sh
+36d9b9a24a86f106104f1fc0f66abf96a63e992c1b06ff049d250de525cbbc00  modules/actions/interactive.sh
 92fa26439b919359162336207042889a40b9f148d3b3e2d0e898bd545cb7964e  modules/actions/media.sh
 d8266ead3ef213f86d13b9ef4469d3b1fe7e09f15ab9dfb72f3192762f17dd3b  modules/actions/neovim.sh
 fbdaf87a4b04d01fb4e47d9fe5a47e8b976a752f78e4e75fd07361974b02ba65  modules/actions/network.sh
@@ -2544,7 +2578,7 @@ cdeb683a9c6b56bb1c8531d79c8ef4aa13c14bbd0d48899a93103c68ad9fbe03  modules/action
 92344e824939915ebca259e6cb5a07486314330ef8c084893a52c03ce783391c  modules/actions/system.sh
 fb6f5d6d9ff74f970f6be74cae37eecaf38bc6f3c42f1619fd17b768a35708a6  modules/actions/uninstall.sh
 410afc4422a6d10581cfb0839b7832ca9ddf30a93ead3fef82982a5f771221bd  modules/lib/common.sh
-0b4b446a67d95a450a943b9788956dc5ae074798b78f04da844d8e7b9763776e  modules/lib/i18n.sh
+ff29ebdac09f70088671d0bb6192a6ca3bb182a5c75db887746cac8167ccf85a  modules/lib/i18n.sh
 3a5724db4742bc2416a58f32450217b49327f6de10065f1e1b08281ba379193d  modules/lib/loader.sh
 af6a9ab1a999c18fdd25395c5c7b65a01627ce1e65fb1b412ebe1b17f2a0e370  modules/lib/menu.sh
 815f957dc7bcb9764644aa790090cec679112a66fc86eae10c85bca9b5e61ed4  modules/lib/multitool.sh

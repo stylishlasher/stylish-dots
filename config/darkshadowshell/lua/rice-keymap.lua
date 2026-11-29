@@ -41,7 +41,7 @@ RK.actions = {
     stack_prev= { "SUPER + CTRL + left", exec(BIN .. "rice-win stack-prev"), true },
     join_left = { "SUPER + CTRL + SHIFT + left", exec(BIN .. "rice-win join left"), true },
     join_right= { "SUPER + CTRL + SHIFT + right", exec(BIN .. "rice-win join right"), true },
-    infinite  = { "SUPER + F",         function() return function() if RiceInfinite then RiceInfinite.toggle() end end end },
+    infinite  = { "SUPER + ALT + F",     function() return function() if RiceInfinite then RiceInfinite.toggle() end end end },
 }
 
 RK.cur = RK.cur or {}   -- id -> the keys it has now (when not the default)

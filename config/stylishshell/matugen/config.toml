@@ -1,0 +1,11 @@
+[config]
+
+[templates.stylishshell]
+input_path = '~/.config/matugen/templates/stylishshell-colors.json'
+output_path = '~/.config/stylishshell/colors.json'
+post_hook = 'qs -c StylishShell ipc call theme reload >/dev/null 2>&1 || true'
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/stylishshell-hypr.conf'
+output_path = '~/.config/hypr/stylishshell-colors.conf'
+post_hook = '$HOME/.local/bin/border-sync >/dev/null 2>&1 || true'

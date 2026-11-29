@@ -1,0 +1,26 @@
+{
+  "version": "beta",
+  "theme": {
+    "mode": "dark",
+    "accent": "#7aa2f7",
+    "radius": 18,
+    "blur": true
+  },
+  "bar": {
+    "position": "top",
+    "height": 38,
+    "floating": true
+  },
+  "wallpaper": {
+    "path": "~/Pictures/Wallpapers/StylishShell/default.jpg",
+    "mode": "fill"
+  },
+  "modules": {
+    "launcher": true,
+    "notifications": true,
+    "quickSettings": true,
+    "media": true,
+    "clock": true,
+    "workspaces": true
+  }
+}

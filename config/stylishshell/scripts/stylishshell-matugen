@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+img="${1:-}"
+[ -n "$img" ] && [ -f "$img" ] || exit 0
+MAT="$(command -v matugen 2>/dev/null || true)"
+[ -z "$MAT" ] && [ -x "$HOME/.local/bin/matugen" ] && MAT="$HOME/.local/bin/matugen"
+[ -n "$MAT" ] || exit 0
+"$MAT" image "$img" -m dark --source-color-index 0 >/dev/null 2>&1 || "$MAT" image "$img" -m dark >/dev/null 2>&1 || true

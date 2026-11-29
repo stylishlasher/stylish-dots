@@ -1,0 +1,34 @@
+// StylishShell beta - Niri snippet
+// Include this from your main Niri config.
+
+spawn-at-startup "qs" "-c" "StylishShell"
+spawn-at-startup "stylishshell-wallpaper" "restore"
+
+layout {
+    gaps 14
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        width 2
+        active-color "#7aa2f7"
+        inactive-color "#414868"
+    }
+    border { off; }
+}
+
+window-rule {
+    geometry-corner-radius 18
+    clip-to-geometry true
+}
+
+binds {
+    Mod+Space { spawn "qs" "-c" "StylishShell" "ipc" "call" "launcher" "toggle"; }
+    Mod+N { spawn "qs" "-c" "StylishShell" "ipc" "call" "notifications" "toggle"; }
+    Mod+S { spawn "qs" "-c" "StylishShell" "ipc" "call" "settings" "toggle"; }
+    Mod+W { spawn "qs" "-c" "StylishShell" "ipc" "call" "wallpaper" "toggle"; }
+}

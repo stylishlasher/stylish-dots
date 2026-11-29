@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+CFG="$HOME/.config/stylishshell/config.json"
+WALL_DIR="$HOME/Pictures/Wallpapers/StylishShell"
+mkdir -p "$(dirname "$CFG")" "$WALL_DIR" "$HOME/.cache/stylishshell"
+
+current() {
+  python3 - "$CFG" <<'PY'
+import json,os,sys
+p=os.path.expanduser(sys.argv[1])
+try:
+    d=json.load(open(p))
+    print(os.path.expanduser(d.get('wallpaper',{}).get('path','')))
+except Exception:
+    print('')
+PY
+}
+
+set_wall() {
+  local img="$1"
+  [ -f "$img" ] || { echo "missing wallpaper: $img" >&2; exit 1; }
+  if command -v awww >/dev/null 2>&1; then
+    awww img "$img" --transition-type fade --transition-duration 1 >/dev/null 2>&1 || true
+  elif command -v swww >/dev/null 2>&1; then
+    swww img "$img" --transition-type fade --transition-duration 1 >/dev/null 2>&1 || true
+  fi
+  printf '%s\n' "$img" > "$HOME/.cache/stylishshell/current-wallpaper"
+  python3 - "$CFG" "$img" <<'PY'
+import json,os,sys
+cfg,img=sys.argv[1],sys.argv[2]
+os.makedirs(os.path.dirname(cfg),exist_ok=True)
+try:
+    d=json.load(open(cfg))
+except Exception:
+    d={}
+d.setdefault('wallpaper',{})['path']=img
+json.dump(d,open(cfg,'w'),ensure_ascii=False,indent=2)
+PY
+  "$HOME/.local/bin/stylishshell-matugen" "$img" || true
+}
+
+case "${1:-restore}" in
+  restore)
+    img="$(current)"
+    [ -n "$img" ] && [ -f "$img" ] || img="$(find "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' -o -iname '*.webp' \) | head -1)"
+    [ -n "$img" ] && set_wall "$img"
+    ;;
+  set)
+    [ -n "${2:-}" ] || { echo "usage: stylishshell-wallpaper set /path" >&2; exit 1; }
+    set_wall "$2"
+    ;;
+  *)
+    echo "usage: stylishshell-wallpaper [restore|set path]" >&2
+    exit 1
+    ;;
+esac
