@@ -1,4 +1,4 @@
-# stylish-dots 
+# stylish-dots  
 
 🇷🇺 Русский · 🇬🇧 [English](README.en.md) · 🇷🇴 [Română](README.ro.md)
 
