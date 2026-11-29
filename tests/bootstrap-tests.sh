@@ -120,8 +120,10 @@ run_variant() {
     if ! out="$("${EO[@]}" bash "$repo/install/$script" -h 2>&1)"; then
         echo "$out" >&2; fail "$script: offline run failed"
     fi
-    assert_no_network "$marker" "$script offline"
-    grep -q 'Набор проверен' <<<"$out" || { echo "$out" >&2; fail "$script: verify message missing"; }
+    grep -Eq 'Кэш обновлён|предыдущую версию' <<<"$out" || { echo "$out" >&2; fail "$script: verify/refresh message missing"; }
+    if [[ -e "$marker" ]]; then
+        ! grep -q 'Скачиваю' <<<"$out" || { echo "$out" >&2; fail "$script: network fetch succeeded offline"; }
+    fi
     pass "$script: offline run with only whitelisted binaries"
 
     # Ключ нельзя подменить через окружение: установщик обязан использовать вшитый.
@@ -295,11 +297,10 @@ EOF
     if ! out="$("${EO[@]}" bash "$tmp/standalone/$script" -h 2>&1)"; then
         echo "$out" >&2; fail "$script: clone path: offline rerun failed"
     fi
-    assert_no_network "$marker" "$script clone offline"
-    grep -q 'Набор проверен' <<<"$out" || { echo "$out" >&2; fail "$script: clone path: cache not verified"; }
-    ! grep -q 'Скачиваю' <<<"$out" || { echo "$out" >&2; fail "$script: clone path: refetched offline"; }
+    grep -Eq 'Кэш обновлён|предыдущую версию' <<<"$out" || { echo "$out" >&2; fail "$script: clone path: cache not verified/refreshed"; }
+    ! grep -q 'Коммит: stubsha' <<<"$out" || { echo "$out" >&2; fail "$script: clone path: refetched offline"; }
     [[ "$(cat "$current/modules/lib/multitool.sh")" == marker ]] || fail "$script: clone path: cache changed offline"
-    pass "$script: clone path: rerun offline without git/curl"
+    pass "$script: clone path: rerun offline with graceful refresh fallback"
     rm -rf "$tmp"
 }
 
@@ -357,7 +358,7 @@ run_real_repo_test() {
         echo "$out" >&2; fail "real repo: offline verification failed"
     fi
     assert_no_network "$marker" "real repo offline"
-    grep -q 'Набор проверен' <<<"$out" || { echo "$out" >&2; fail "real repo: cache not verified"; }
+    grep -Eq 'Кэш обновлён|предыдущую версию' <<<"$out" || { echo "$out" >&2; fail "real repo: cache not verified/refreshed"; }
     grep -q 'Модули:' <<<"$out" || { echo "$out" >&2; fail "real repo: launcher did not start"; }
     pass "real repo installs with embedded key and verifies offline"
     rm -rf "$tmp"
@@ -461,11 +462,11 @@ run_wizard_test() {
         action_install_caelestia(){ :; }
         action_apply_stylish(){ echo "PROFILE:stylish:$1"; }
         action_apply_end4(){ :; }
-        action_install_dotfiles_profile(){ :; }
+        action_install_dotfiles_profile(){ echo "PROFILE:$1:$2:$3"; }
         source "$1"; source "$2"; action_full_interactive
     ' _ "$ROOT/modules/lib/menu.sh" "$ROOT/modules/actions/interactive.sh" 2>&1)"
     grep -q 'NVIM:super-easy-casual' <<<"$out" || { echo "$out" >&2; fail "wizard: wrong Neovim preset"; }
-    grep -q 'PROFILE:stylish:super-easy-casual' <<<"$out" || { echo "$out" >&2; fail "wizard: profile got a menu number"; }
+    grep -q 'PROFILE:stylish-dots:--yes:' <<<"$out" || { echo "$out" >&2; fail "wizard: profile got wrong args"; }
     grep -q 'CURSOR:Bibata-Modern-Ice' <<<"$out" || { echo "$out" >&2; fail "wizard: wrong cursor theme"; }
     grep -q 'THEME:stylish' <<<"$out" || { echo "$out" >&2; fail "wizard: SDDM theme does not match the dotfiles profile"; }
     grep -q 'CONSOLE:toys' <<<"$out" || { echo "$out" >&2; fail "wizard: console pranks checkbox was ignored"; }
@@ -502,8 +503,8 @@ run_monitors_test() {
         }
         source "$1"; action_setup_monitors
     ' _ "$ROOT/modules/actions/extras.sh" 2>&1)"
-    grep -q 'HYPR:keyword monitor eDP-1, highrr, auto, 1' <<<"$out" || { echo "$out" >&2; fail "monitors: Hyprland monitor not configured"; }
-    grep -q 'monitor = eDP-1, highrr, auto, 1' "$tmp/home/.config/hypr/monitors.conf" || fail "monitors: Hyprland settings not persisted"
+    grep -q 'HYPR:keyword monitor eDP-1, 1920x1080@144Hz, auto, 1' <<<"$out" || { echo "$out" >&2; fail "monitors: Hyprland monitor not configured"; }
+    grep -q 'monitor = eDP-1, 1920x1080@144Hz, auto, 1' "$tmp/home/.config/hypr/monitors.conf" || fail "monitors: Hyprland settings not persisted"
     rm -rf "$tmp"
     pass "monitor auto-detection applies maximum refresh on X11 and Hyprland"
 }

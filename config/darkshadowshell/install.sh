@@ -66,8 +66,9 @@ if [ -d "$SRC/lua" ]; then
   done
 fi
 
-# shared app configs: only when FULL=1 or target dir missing
-for name in kitty waybar waybar-presets rofi swaync matugen btop fastfetch fish; do
+# shared app configs: only when FULL=1 or target dir missing.
+# matugen is required for DarkShadowShell color sync; refresh its config/templates.
+for name in kitty waybar waybar-presets rofi swaync btop fastfetch fish; do
   [ -d "$SRC/config/$name" ] || continue
   if [ "$FULL" = "1" ] || [ ! -d "$HOME/.config/$name" ]; then
     cdir "$SRC/config/$name" "$HOME/.config/$name" "config/$name"
@@ -75,6 +76,17 @@ for name in kitty waybar waybar-presets rofi swaync matugen btop fastfetch fish;
     echo "kept existing: ~/.config/$name (set DARKSHADOWSHELL_FULL=1 to replace)"
   fi
 done
+if [ -d "$SRC/config/matugen" ]; then
+  if [ "$FULL" = "1" ] || [ ! -d "$HOME/.config/matugen" ]; then
+    cdir "$SRC/config/matugen" "$HOME/.config/matugen" "config/matugen"
+  else
+    bk "$HOME/.config/matugen/config.toml" "config/matugen/config.toml"
+    mkdir -p "$HOME/.config/matugen/templates"
+    cp -a "$SRC/config/matugen/config.toml" "$HOME/.config/matugen/config.toml"
+    cp -a "$SRC/config/matugen/templates/." "$HOME/.config/matugen/templates/"
+    echo "refreshed: ~/.config/matugen config/templates (DarkShadowShell needs these for color sync)"
+  fi
+fi
 
 cdir "$SRC/sounds" "$HOME/.local/share/rice/sounds" "local/share/rice/sounds"
 cdir "$SRC/assets" "$HOME/.local/share/rice/assets" "local/share/rice/assets"

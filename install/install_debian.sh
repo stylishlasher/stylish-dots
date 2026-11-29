@@ -60,6 +60,7 @@ fi
 say()  { printf '%s\n' "${C}$*${N}" >&2; }
 ok()   { printf '%s\n' "${G}$*${N}" >&2; }
 warn() { printf '%s\n' "${Y}$*${N}" >&2; }
+err()  { printf '%s\n' "${R}$*${N}" >&2; }
 die()  { printf '%s\n' "${R}$*${N}" >&2; exit 1; }
 
 banner() {
