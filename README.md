@@ -20,6 +20,7 @@
 - [Neovim presets](#neovim-presets)
 - [Структура репозитория](#структура-репозитория)
 - [Куда применяются конфиги](#куда-применяются-конфиги)
+- [Бинды](#бинды)
 - [end-4 / illogical-impulse](#end-4--illogical-impulse)
 - [MangoWC](#mangowc)
 - [Кастомные фетчи](#кастомные-фетчи)
@@ -176,11 +177,224 @@ stylish-dots/
 
 > Перед заменой существующих конфигов мультитул/скрипты делают бэкап (`*.bak.<timestamp>` или backup dir).
 
-> **Важно:** API-ключи не хранятся в репозитории. AI-ключи для illogical-impulse добавляются через UI и сохраняются в keyring.
+ > **Важно:** API-ключи не хранятся в репозитории. AI-ключи для illogical-impulse добавляются через UI и сохраняются в keyring.
 
 ---
 
-## end-4 / illogical-impulse
+## Бинды
+
+Ниже — бинды из конфигов этого репо. Для DarkShadowShell часть биндов настраивается через `~/.config/rice/keys.conf` / Settings > System > Keybinds; в таблицах указаны дефолты из `config/darkshadowshell/lua/rice-keymap.lua` и `rice-keys.lua`.
+
+### DarkShadowShell (Hyprland Lua preset)
+
+| Бинд | Действие |
+|---|---|
+| `SUPER + Return` | Терминал (`rice-term`) |
+| `SUPER + Q` | Закрыть окно |
+| `SUPER + E` | Файловый менеджер (`rice-files`) |
+| `SUPER + R` / `ALT + Space` | Лаунчер (`rice-launch`) |
+| `SUPER + U` | Настройки DarkShadow (`rice-settings`) |
+| `SUPER + W` | Dashboard/Wallpaper tab |
+| `SUPER + A` | Quick switches / control dashboard |
+| `SUPER + N` | Control Center (`rice-cc`) |
+| `SUPER + G` | Game bar (`rice-gamebar`) |
+| `SUPER + V` | История буфера (`rice-clip toggle`) |
+| `SUPER + L` | Локскрин (`rice-lock now`) |
+| `SUPER + SHIFT + V` | Float/tile окно |
+| `SUPER + H` | Minimize window (`rice-win minimize`) |
+| `SUPER + SHIFT + H` | Restore minimized (`rice-win restore`) |
+| `SUPER + T` | Stack window (`rice-win stack`) |
+| `SUPER + CTRL + ←/→` | Переключение в стеке |
+| `SUPER + CTRL + SHIFT + ←/→` | Join window into stack left/right |
+| `SUPER + F` | Infinite Desktop toggle |
+| `SUPER + ALT + D` | Открыть dashboard |
+| `SUPER + ALT + W` | Редактор виджетов рабочего стола |
+| `SUPER + /` | Cheatsheet всех биндов (`rice-keymap show`) |
+| `SUPER + TAB` | Task view / overview |
+| `ALT + TAB` / `ALT + SHIFT + TAB` | Переключатель окон вперед/назад |
+| `ALT` release | Подтвердить выбор в window switcher |
+| `SUPER` release (опционально) | Task view, если включено в Settings > Desktop > Task view |
+| `SUPER + ←/↑/→/↓` | Фокус окна |
+| `SUPER + 1..0` | Рабочие столы 1..10 |
+| `SUPER + SHIFT + 1..0` | Переместить окно на рабочий стол |
+| `SUPER + S` | Toggle special workspace `magic` |
+| `SUPER + SHIFT + S` | Переместить окно в `special:magic` |
+| `SUPER + P` | Pseudo-tile (dwindle) |
+| `SUPER + J` | Togglesplit (dwindle) |
+| `SUPER + mouse_down/up` | Workspace e+1/e-1 (или панорамирование в Infinite Desktop) |
+| `SUPER + LMB/RMB drag` | Move/resize window |
+| `Print` | Скриншот региона (`rice-hotcorner shot region`) |
+| `SHIFT + Print` | Скриншот всего экрана |
+| `SUPER + SHIFT + R` | Запись региона (повторно — стоп) |
+| `XF86AudioRaise/LowerVolume` | Громкость (`rice-media up/down`) |
+| `XF86AudioMute` | Mute output |
+| `XF86AudioMicMute` | Mute mic |
+| `XF86MonBrightnessUp/Down` | Яркость |
+| `XF86AudioPlay/Pause/Next/Prev` | Media control (`playerctl`) |
+| `ALT + [` / `ALT + ]` | Громкость вниз/вверх (`rice-volume`) |
+| `SUPER + F10/F11/F12` | Mute/Volume down/Volume up |
+
+Infinite Desktop (когда включён, дефолты из `rice-infinite.lua`): `SUPER + F` toggle, `mod_zoom + wheel` zoom, `mod_hold + arrows` pan hold, `mod_go + arrows` jump, `mod_hold + 0` reset zoom. Точные модификаторы берутся из `~/.config/rice/infinite.conf`.
+
+### MacShell (Hyprland Lua preset)
+
+| Бинд | Действие |
+|---|---|
+| `SUPER + Return` | Терминал (`kitty`) |
+| `SUPER + Q` | Закрыть окно |
+| `SUPER + M` | Выход из Hyprland |
+| `SUPER + E` | Файловый менеджер |
+| `SUPER + F` | Браузер |
+| `SUPER + SHIFT + F` | Float/tile окно |
+| `SUPER + P` / `SUPER + J` | Pseudo / togglesplit |
+| `SUPER + ←/↑/→/↓` | Фокус окна |
+| `SUPER + 1..0` | Рабочие столы 1..10 |
+| `SUPER + SHIFT + 1..0` | Переместить окно на рабочий стол |
+| `SUPER + LMB/RMB drag` | Move/resize window |
+| `SUPER + Z` | MacShell settings toggle |
+| `SUPER + V` | Spotlight clipboard |
+| `SUPER + .` | Spotlight emoji |
+| `SUPER + Space` / `ALT + Space` (menu var) | Spotlight toggle |
+| `ALT + TAB` | MacShell switcher next |
+| `CTRL + ALT + W` | Wallpapers toggle |
+| `Print` | Screenshot region |
+| `SUPER + L` | MacLock |
+| `XF86Audio* / XF86MonBrightness*` | Hardware keys через MacShell IPC, fallback на wpctl/brightnessctl/playerctl |
+
+### end-4 / illogical-impulse (upstream + stylish-dots overrides)
+
+База: `config/end4/hypr/hyprland/keybinds.lua` (upstream-style). Пользовательские оверрайды: `config/end4/hypr/custom/keybinds.lua`.
+
+| Бинд | Действие |
+|---|---|
+| `SUPER + Super_L/R` (release) | Toggle search (`qs`/fuzzel fallback) |
+| `SUPER + Tab` | Overview/workspaces |
+| `SUPER + V` | Clipboard overview |
+| `SUPER + .` | Emoji overview |
+| `SUPER + A/B/O` | Left sidebar toggle |
+| `SUPER + N` | Right sidebar toggle |
+| `SUPER + /` | Cheatsheet |
+| `SUPER + K` | On-screen keyboard |
+| `SUPER + M` | Media controls |
+| `SUPER + G` | Widget overlay |
+| `SUPER + J` | Toggle bar |
+| `CTRL + ALT + Delete` | Session menu |
+| `CTRL + SUPER + T` | Wallpaper selector |
+| `CTRL + SUPER + ALT + T` | Random wallpaper |
+| `CTRL + SUPER + SHIFT + D` | Toggle light/dark mode |
+| `CTRL + SUPER + R` | Restart widgets |
+| `SUPER + SHIFT + S` | Region screenshot/snip |
+| `SUPER + SHIFT + A` | Region search / Google Lens |
+| `SUPER + SHIFT + X` | OCR |
+| `SUPER + SHIFT + T` | Screen translate |
+| `SUPER + SHIFT + C` | Color picker |
+| `SUPER + SHIFT + R` | Record region (no sound) |
+| `SUPER + SHIFT + ALT + R` | Record screen with sound |
+| `SUPER + ←/↑/→/↓` | Focus window |
+| `SUPER + SHIFT + ←/↑/→/↓` | Move window |
+| `SUPER + Q` | Close window |
+| `SUPER + ALT + Space` | Float/tile |
+| `SUPER + D/F` | Maximize / fullscreen |
+| `SUPER + P` | Pin window |
+| `SUPER + 1..0` | Focus workspace 1..10 |
+| `SUPER + ALT + 1..0` | Send window to workspace 1..10 |
+| `SUPER + SHIFT + PageUp/Down` | Send window to workspace left/right |
+| `CTRL + SUPER + ←/→` | Focus workspace left/right |
+| `SUPER + S` | Toggle scratchpad special workspace |
+| `SUPER + ALT + S` | Send window to scratchpad |
+| `SUPER + L` | Lock session |
+| `SUPER + SHIFT + L` | Sleep/suspend |
+| `SUPER + Return/T` | Terminal |
+| `SUPER + E` | File manager |
+| `SUPER + W` | Browser |
+| `SUPER + C` | Code editor |
+| `SUPER + X` | Text editor |
+| `SUPER + I` | Settings app |
+| `CTRL + SHIFT + Escape` | Task manager |
+| `XF86Audio*/XF86MonBrightness*` | Media/brightness keys |
+
+Custom overrides (`config/end4/hypr/custom/keybinds.lua`): `Print` — active monitor save+clipboard+notify; `SHIFT + Print` — region; `CTRL + Print` — clipboard only.
+
+### Caelestia (Hyprland Lua, variable-driven)
+
+Бинды заданы в `config/caelestia/hypr/hyprland/keybinds.lua` и берут значения из `config/caelestia/hypr/variables.lua`.
+
+| Бинд (дефолт) | Действие |
+|---|---|
+| `SUPER` release | Launcher |
+| `CTRL + ALT + Delete` | Session menu |
+| `SUPER + N` | Sidebar |
+| `CTRL + ALT + C` | Clear notifications |
+| `SUPER + K` | Show panels |
+| `SUPER + L` / `SUPER + ALT + L` | Lock / restore lock |
+| `SUPER + SHIFT + L` | Sleep |
+| `SUPER + 1..0` | Go to workspace |
+| `SUPER + ALT + 1..0` | Move window to workspace |
+| `SUPER + SHIFT + 1..0` | Move window silently |
+| `CTRL + SUPER + 1..0` | Go to workspace group |
+| `CTRL + SUPER + ALT + 1..0` | Move window to workspace group |
+| `SUPER/CTRL+SUPER + arrows/mouse/page` | Workspace/group navigation |
+| `SUPER + ALT + S` / `CTRL+SUPER+SHIFT+Up/Down` | Move to/from special workspace |
+| `ALT + TAB` / `SHIFT+ALT+TAB` | Window cycle |
+| `CTRL + ALT + TAB` | Group cycle |
+| `SUPER + Comma` / `SUPER + U` | Toggle group / ungroup |
+| `SUPER + ←/↑/→/↓` | Focus window |
+| `SUPER + SHIFT + ←/↑/→/↓` | Move window |
+| `SUPER + Z/X + mouse` | Drag/resize window |
+| `SUPER + Q` | Close window |
+| `SUPER + F` / `SUPER + ALT + F` | Fullscreen / bordered fullscreen |
+| `SUPER + ALT + Space` | Float/tile |
+| `SUPER + P` | Pin window |
+| `SUPER + ALT + Backslash` | Window PiP |
+| `CTRL + SUPER + Backslash` | Center window |
+| `SUPER + S` | Special workspace toggle |
+| `CTRL + SHIFT + Escape` | System monitor special workspace |
+| `SUPER + M/D/R` | Music / communication / todo special workspaces |
+| `SUPER + T/W/C/E` | Terminal / browser / editor / file explorer |
+| `CTRL + ALT + V` | Audio settings |
+| `Print` | Screenshot |
+| `SUPER + SHIFT + S` | Screenshot freeze |
+| `SUPER + SHIFT + ALT + S` | Screenshot region |
+| `CTRL + ALT + R` / `SUPER + ALT + R` / `SUPER + SHIFT + ALT + R` | Record / record sound / record region |
+| `SUPER + SHIFT + C` | Color picker |
+| `CTRL + SUPER + Space` | Media toggle |
+| `CTRL + SUPER + Equal/Minus/Backspace` | Media next/prev/stop |
+| `SUPER + SHIFT + M` | Volume mute |
+| `XF86Audio*/XF86MonBrightness*` | Media/brightness keys |
+| `SUPER + V` / `SUPER + ALT + V` | Clipboard / delete entry |
+| `CTRL + SHIFT + ALT + V` | Paste latest clipboard |
+| `SUPER + .` | Emoji picker |
+
+### MangoWC
+
+| Бинд | Действие |
+|---|---|
+| `SUPER + Return` | Терминал |
+| `SUPER + f/e/s/d` | Browser / files / settings / launcher |
+| `SUPER + b` | Power menu |
+| `SUPER + l` | Lock |
+| `SUPER + c` / `SUPER + SHIFT + c` | Clipboard / clear clipboard |
+| `SUPER + w` / `SUPER + SHIFT + w` | Wallpaper pick / random |
+| `SUPER + SHIFT + d` | Toggle dock |
+| `SUPER + q` | Kill client |
+| `SUPER + SHIFT + f` | Toggle floating |
+| `SUPER + m` | Toggle fullscreen |
+| `SUPER + ←/↑/→/↓` | Focus direction |
+| `SUPER + SHIFT + ←/↑/→/↓` | Exchange client |
+| `SUPER + CTRL + ←/↑/→/↓` | Resize window |
+| `SUPER + CTRL + SHIFT + ←/↑/→/↓` | Move floating window |
+| `SUPER + 1..9` | View workspace 1..9 |
+| `SUPER + SHIFT + 1..9` | Move window to workspace 1..9 |
+| `SUPER + 0` | Overview |
+| `SUPER + \`` | Toggle scroller/tile layout |
+| `SUPER + SHIFT + r` | Reload config |
+| `SUPER + SHIFT + b` | Toggle Waybar |
+| `Print` / `SHIFT + Print` / `SUPER + Print` | Screenshot / full / region edit in satty |
+| `XF86Audio*/XF86MonBrightness*` | Media/brightness |
+| `SUPER + Space` | Play/pause |
+
+---
+
 
 **Credits:** [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) by [end-4](https://github.com/end-4) — оригинальный проект. `config/end4/` в этом репозитории содержит **мои** пользовательские оверрайды/конфиг поверх него, а не замену оригинала.
 
