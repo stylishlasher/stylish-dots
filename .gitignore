@@ -21,3 +21,6 @@ config/bin/__pycache__/
 /DarkShadowShell/
 /MacShell/
 /dots-hyprland/
+
+# local screenshots
+/docs/stylishshell-beta-screenshots/
