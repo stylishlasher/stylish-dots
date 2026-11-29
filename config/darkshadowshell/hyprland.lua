@@ -115,3 +115,15 @@ for i = 1, 10 do
     hl.bind(SUPER .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+
+-- DarkShadowShell modules / keybind layers
+for _, m in ipairs({ "hyprland-gui", "rice-settings", "rice-dock", "rice-notify", "rice-rofi", "rice-desktop" }) do
+    pcall(require, m)
+end
+pcall(require, "rice-keys")
+pcall(require, "rice-infinite")
+pcall(require, "rice-dashboard")
+pcall(require, "rice-gaming")
+pcall(require, "rice-keymap")
+pcall(require, "rice-rules")
+pcall(require, "user")

@@ -698,6 +698,8 @@ elif [[ "$STYLISH_LANG" == "ro" ]]; then
         [profile_stylish]='stylish-dots (fish + Neovim + fetch-uri)'
         [profile_serpantinum]='Serpantinum (instalator extern)'
         [profile_mango]='MangoWC (dotfiles Wayland)'
+        [profile_macshell]='MacShell (Quickshell în stil macOS, doar dotfiles)'
+        [profile_darkshadowshell]='DarkShadowShell (Quickshell rice, doar dotfiles)'
         [comp_browser]='Browser Firefox'
         [comp_discord]='Discord'
         [comp_telegram]='Telegram Desktop'
