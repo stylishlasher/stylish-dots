@@ -24,3 +24,8 @@ config/bin/__pycache__/
 
 # local screenshots
 /docs/stylishshell-beta-screenshots/
+
+# local stylishshell screenshots
+/docs/stylishshell-screenshots/
+/caelestia/
+/serpantinum/

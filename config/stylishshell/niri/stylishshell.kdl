@@ -1,4 +1,4 @@
-// StylishShell beta - Niri snippet
+// StylishShell - Niri snippet
 // Include this from your main Niri config.
 
 spawn-at-startup "qs" "-c" "StylishShell"
@@ -28,6 +28,7 @@ window-rule {
 
 binds {
     Mod+Space { spawn "qs" "-c" "StylishShell" "ipc" "call" "launcher" "toggle"; }
+    Mod+D { spawn "qs" "-c" "StylishShell" "ipc" "call" "dashboard" "toggle"; }
     Mod+N { spawn "qs" "-c" "StylishShell" "ipc" "call" "notifications" "toggle"; }
     Mod+S { spawn "qs" "-c" "StylishShell" "ipc" "call" "settings" "toggle"; }
     Mod+W { spawn "qs" "-c" "StylishShell" "ipc" "call" "wallpaper" "toggle"; }

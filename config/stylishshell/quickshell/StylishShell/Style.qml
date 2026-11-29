@@ -5,24 +5,47 @@ import Quickshell.Io
 
 Singleton {
     id: root
-    property string background: "#111318"
-    property string surface: "#181c22"
-    property string surfaceAlt: "#202633"
-    property string surfaceHigh: "#273041"
-    property string text: "#e5eaf4"
-    property string textDim: "#9ba7be"
-    property string accent: "#7aa2f7"
-    property string accentAlt: "#bb9af7"
-    property string accentText: "#0d1320"
-    property string success: "#9ece6a"
-    property string danger: "#f7768e"
-    property string outline: "#39465d"
-    property real radius: 18
-    property int anim: 180
+    // Matugen-driven palette with polished defaults
+    property string background: "#0f1117"
+    property string surface: "#171923"
+    property string surfaceAlt: "#1e2230"
+    property string surfaceHigh: "#262b3d"
+    property string surfacePop: "#1a1f2b"
+    property string text: "#e7ebf4"
+    property string textDim: "#98a3b8"
+    property string accent: "#89b4fa"
+    property string accentAlt: "#cba6f7"
+    property string accentSoft: "#89b4fa33"
+    property string accentText: "#0b1220"
+    property string success: "#a6e3a1"
+    property string warn: "#f9e2af"
+    property string danger: "#f38ba8"
+    property string outline: "#31394f"
+    property string shadow: "#000000"
 
+    property real radius: 20
+    property real radiusSm: 12
+    property real radiusXs: 8
+    property int animFast: 140
+    property int anim: 220
+    property int animSlow: 360
+    property string font: "Inter"
+    property real barAlpha: 0.82
+    property real panelAlpha: 0.94
+
+    function c(hex, a) {
+        var h = String(hex).replace("#","")
+        if (h.length === 8) h = h.slice(2)
+        var r = parseInt(h.slice(0,2),16)/255
+        var g = parseInt(h.slice(2,4),16)/255
+        var b = parseInt(h.slice(4,6),16)/255
+        return Qt.rgba(r,g,b,a === undefined ? 1 : a)
+    }
     function apply(obj) {
         for (var k in obj) if (root.hasOwnProperty(k)) root[k] = obj[k]
+        root.accentSoft = root.c(root.accent, 0.20)
     }
+    function reload() { loader.running = true }
 
     Process {
         id: loader
@@ -34,6 +57,7 @@ Singleton {
             }
         }
     }
-    Timer { interval: 2500; running: true; repeat: true; onTriggered: loader.running = true }
-    Component.onCompleted: loader.running = true
+    Timer { id: reloadTimer; interval: 120; onTriggered: root.reload() }
+    Timer { interval: 3000; running: true; repeat: true; onTriggered: root.reload() }
+    Component.onCompleted: root.reload()
 }

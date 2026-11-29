@@ -1,15 +1,18 @@
 {
-  "version": "beta",
+  "version": "1.0",
   "theme": {
     "mode": "dark",
-    "accent": "#7aa2f7",
-    "radius": 18,
-    "blur": true
+    "accent": "#89b4fa",
+    "radius": 20,
+    "blur": true,
+    "barAlpha": 0.82,
+    "panelAlpha": 0.94
   },
   "bar": {
     "position": "top",
-    "height": 38,
-    "floating": true
+    "height": 40,
+    "floating": true,
+    "margin": 7
   },
   "wallpaper": {
     "path": "~/Pictures/Wallpapers/StylishShell/default.jpg",
@@ -18,9 +21,19 @@
   "modules": {
     "launcher": true,
     "notifications": true,
-    "quickSettings": true,
+    "dashboard": true,
     "media": true,
     "clock": true,
-    "workspaces": true
+    "workspaces": true,
+    "osd": true
+  },
+  "launcher": {
+    "width": 760,
+    "maxItems": 50
+  },
+  "dashboard": {
+    "showMedia": true,
+    "showToggles": true,
+    "showSliders": true
   }
 }

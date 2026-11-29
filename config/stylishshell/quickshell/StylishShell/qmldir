@@ -1,4 +1,13 @@
 singleton Style 1.0 Style.qml
 singleton Config 1.0 Config.qml
+PanelWindowBase 1.0 PanelWindowBase.qml
+Bar 1.0 Bar.qml
+Launcher 1.0 Launcher.qml
+SettingsPanel 1.0 SettingsPanel.qml
+Dashboard 1.0 Dashboard.qml
 NotificationCenter 1.0 NotificationCenter.qml
+WallpaperPicker 1.0 WallpaperPicker.qml
+PowerMenu 1.0 PowerMenu.qml
+Toast 1.0 Toast.qml
 Osd 1.0 Osd.qml
+Tray 1.0 Tray.qml

@@ -43,6 +43,7 @@ case "${1:-restore}" in
   restore)
     img="$(current)"
     [ -n "$img" ] && [ -f "$img" ] || img="$(find "$WALL_DIR" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' -o -iname '*.webp' \) | head -1)"
+    [ -n "$img" ] || img="$HOME/.local/share/stylishshell/wallpapers/default.jpg"
     [ -n "$img" ] && set_wall "$img"
     ;;
   set)

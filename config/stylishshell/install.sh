@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dotfiles-only installer for StylishShell (beta). No package installs.
+# Dotfiles-only installer for StylishShell. No package installs.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
 TS="$(date +%Y%m%d_%H%M%S_%N)_$$"
@@ -11,11 +11,12 @@ bk() { local t="$1" r="$2"; [ -e "$t" ] || [ -L "$t" ] || return 0; mkdir -p "$B
 cdir() { local s="$1" d="$2" r="$3"; [ -d "$s" ] || return 0; bk "$d" "$r"; mkdir -p "$(d="$d"; dirname "$d")"; mkdir -p "$d"; cp -a "$s/." "$d/"; echo "installed dir: $d"; }
 cfile() { local s="$1" d="$2" r="$3" m="${4:-644}"; [ -f "$s" ] || return 0; bk "$d" "$r"; mkdir -p "$(dirname "$d")"; install -m "$m" "$s" "$d"; echo "installed: $d"; }
 
-echo "=== Installing StylishShell (beta) from $SRC ==="
+echo "=== Installing StylishShell from $SRC ==="
 cdir "$SRC/quickshell/StylishShell" "$HOME/.config/quickshell/StylishShell" "quickshell/StylishShell"
 mkdir -p "$HOME/.config/matugen/templates"
 cfile "$SRC/matugen/templates/stylishshell-colors.json" "$HOME/.config/matugen/templates/stylishshell-colors.json" "matugen/templates/stylishshell-colors.json"
 cfile "$SRC/matugen/templates/stylishshell-hypr.conf" "$HOME/.config/matugen/templates/stylishshell-hypr.conf" "matugen/templates/stylishshell-hypr.conf"
+cfile "$SRC/matugen/templates/stylishshell-hypr-colors.lua" "$HOME/.config/matugen/templates/stylishshell-hypr-colors.lua" "matugen/templates/stylishshell-hypr-colors.lua"
 if [ -f "$HOME/.config/matugen/config.toml" ]; then
   if ! grep -q 'stylishshell-colors.json' "$HOME/.config/matugen/config.toml"; then
     bk "$HOME/.config/matugen/config.toml" "matugen/config.toml"
@@ -24,11 +25,15 @@ if [ -f "$HOME/.config/matugen/config.toml" ]; then
 [templates.stylishshell]
 input_path = '~/.config/matugen/templates/stylishshell-colors.json'
 output_path = '~/.config/stylishshell/colors.json'
-post_hook = 'qs -c StylishShell ipc call theme reload >/dev/null 2>&1 || true'
+post_hook = 'qs -c StylishShell ipc call theme reload >/dev/null 2>&1 || $HOME/.local/bin/border-sync >/dev/null 2>&1 || true'
 
 [templates.stylishshell_hypr]
 input_path = '~/.config/matugen/templates/stylishshell-hypr.conf'
 output_path = '~/.config/hypr/stylishshell-colors.conf'
+
+[templates.stylishshell_hypr_lua]
+input_path = '~/.config/matugen/templates/stylishshell-hypr-colors.lua'
+output_path = '~/.config/hypr/stylishshell-colors.lua'
 TOML
     echo "merged: StylishShell matugen templates into existing config"
   fi
@@ -37,11 +42,13 @@ else
 fi
 cdir "$SRC/scripts" "$HOME/.local/share/stylishshell/scripts" "local/share/stylishshell/scripts"
 cdir "$SRC/wallpapers" "$HOME/Pictures/Wallpapers/StylishShell" "Pictures/Wallpapers/StylishShell"
+cdir "$SRC/wallpapers" "$HOME/.local/share/stylishshell/wallpapers" "local/share/stylishshell/wallpapers"
 
 mkdir -p "$HOME/.local/bin" "$HOME/.config/stylishshell" "$HOME/.cache/stylishshell"
 cfile "$SRC/scripts/stylishshell" "$HOME/.local/bin/stylishshell" "local/bin/stylishshell" 755
 cfile "$SRC/scripts/stylishshell-wallpaper" "$HOME/.local/bin/stylishshell-wallpaper" "local/bin/stylishshell-wallpaper" 755
 cfile "$SRC/scripts/stylishshell-matugen" "$HOME/.local/bin/stylishshell-matugen" "local/bin/stylishshell-matugen" 755
+cfile "$SRC/scripts/border-sync" "$HOME/.local/bin/border-sync" "local/bin/border-sync" 755
 
 # default config
 if [ ! -f "$HOME/.config/stylishshell/config.json" ]; then
@@ -65,4 +72,4 @@ fi
 cfile "$SRC/niri/stylishshell.kdl" "$HOME/.config/niri/stylishshell.kdl" "niri/stylishshell.kdl"
 
 if [ "$BACKED_UP" = 0 ] && [ -d "$BK" ]; then rmdir "$BK" 2>/dev/null || true; fi
-echo "✓ StylishShell beta installed. Start: qs -c StylishShell or stylishshell"
+echo "✓ StylishShell installed. Start with: qs -c StylishShell (or stylishshell). Config: ~/.config/stylishshell/config.json"

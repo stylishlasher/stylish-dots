@@ -1039,14 +1039,25 @@
 # mode 644 config/stylishshell/hypr/stylishshell.hyprland.lua
 # mode 644 config/stylishshell/matugen/config.toml
 # mode 644 config/stylishshell/matugen/templates/stylishshell-colors.json
+# mode 644 config/stylishshell/matugen/templates/stylishshell-hypr-colors.lua
 # mode 644 config/stylishshell/matugen/templates/stylishshell-hypr.conf
 # mode 644 config/stylishshell/niri/stylishshell.kdl
+# mode 644 config/stylishshell/quickshell/StylishShell/Bar.qml
 # mode 644 config/stylishshell/quickshell/StylishShell/Config.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Dashboard.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Launcher.qml
 # mode 644 config/stylishshell/quickshell/StylishShell/NotificationCenter.qml
 # mode 644 config/stylishshell/quickshell/StylishShell/Osd.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/PanelWindowBase.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/PowerMenu.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/SettingsPanel.qml
 # mode 644 config/stylishshell/quickshell/StylishShell/Style.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Toast.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/Tray.qml
+# mode 644 config/stylishshell/quickshell/StylishShell/WallpaperPicker.qml
 # mode 644 config/stylishshell/quickshell/StylishShell/qmldir
 # mode 644 config/stylishshell/quickshell/StylishShell/shell.qml
+# mode 644 config/stylishshell/wallpapers/default.jpg
 # mode 644 config/themes/amber-crt.json
 # mode 644 config/themes/archy-style.json
 # mode 644 config/themes/arctic-glass.json
@@ -1287,6 +1298,7 @@
 # mode 755 config/mango/scripts/wallpaper-pick
 # mode 755 config/sddm-themes/set-image.sh
 # mode 755 config/stylishshell/install.sh
+# mode 755 config/stylishshell/scripts/border-sync
 # mode 755 config/stylishshell/scripts/stylishshell
 # mode 755 config/stylishshell/scripts/stylishshell-matugen
 # mode 755 config/stylishshell/scripts/stylishshell-wallpaper
@@ -2485,23 +2497,35 @@ acb070b0ae9e319e7f4fa72b5bb93342bfcf16b09d5abf0251c9cc5fa44a1709  config/sddm-th
 2d802693bb7a3e6adc3d255c47daf7972fa6876c1d3ec307a1203133869ed3d6  config/sddm-themes/stylish/widgets/CaelestiaFetch.qml
 90478e115d8febeff7cae2cd45ec1e0d6a7a0b127e10980fc31621af3b22eed3  config/sddm-themes/stylish/widgets/SystemButtons.qml
 a247f51ba9a5f1a11ada19889a933a22d5ceeab481e9ad148c1033e27c789ea2  config/sddm-themes/stylish/widgets/WelcomeText.qml
-f0bb145dc2407cf09630e748261d61fb0c681faed909a4900411c9e4eac44ebf  config/stylishshell/README.md
-25ab4b315899b121c5019486767eee406ff25e13e7c2018e494155cbe3c96b33  config/stylishshell/config.default.json
-21237d762c603bbe0b38d8ff45da782176c8e786bf04d26cf662630052a85c17  config/stylishshell/hypr/stylishshell.hyprland.lua
-49690001e47c84e3a619b7597eb9deba7f79176fd7924da546a554ce9a018776  config/stylishshell/install.sh
-1032a44f7816e2a6960b8eb20c839d25a8c4bdca882a06dc2205d697c4de2c1e  config/stylishshell/matugen/config.toml
+c300c513bee940efff9bd1e8162e0bbc1b805d66bcf0f898ff4cab25c61a964d  config/stylishshell/README.md
+ca2879811677214da8b58d52d97e911f0e39560c38d47556375f6754ef7d3bf6  config/stylishshell/config.default.json
+a0aadf225442ba0cf51da271b353bef14d4802455ba0cae5f987c61bfe2b1b77  config/stylishshell/hypr/stylishshell.hyprland.lua
+ffb8d79f8db42ae3642b8bcc6e710b4d835e83f601eb08f164c97586f33bf0ea  config/stylishshell/install.sh
+be977c863685df5a37c399e88dd7a80b6972457dc03767b3746731c667ed6214  config/stylishshell/matugen/config.toml
 9f484c5415a297a3c2455cc0afc6097d3bc9905e35f2ee913fff7809676e70d3  config/stylishshell/matugen/templates/stylishshell-colors.json
+528286be5d1b187415af309530d0de12679e50ffeb313a129e96d4e19ad90ed3  config/stylishshell/matugen/templates/stylishshell-hypr-colors.lua
 ae599fd8d74cc0a1b1685f7f8f10367b0f5e9bb7037a92afd56339b5cfcf355e  config/stylishshell/matugen/templates/stylishshell-hypr.conf
-66779eae20b34ebb35b3987177033dcb60af5d9377040338153abc0e0631b1a3  config/stylishshell/niri/stylishshell.kdl
-93cac7b86a6aa559abcca81736e5403a078ee7658b6a2000b9f91c2854541704  config/stylishshell/quickshell/StylishShell/Config.qml
-8773026e89f05c0cd5923b8d34c1bd7dde4fe274a339f7ccb20c297708dda121  config/stylishshell/quickshell/StylishShell/NotificationCenter.qml
-b2ecba6bc2c32f323f5591763fd75f07fdc5e798ed602f384661ff31e1c542c4  config/stylishshell/quickshell/StylishShell/Osd.qml
-45aa6941a948a33995f62623803c899ede9279415c8ad1dd31f646193a245f5e  config/stylishshell/quickshell/StylishShell/Style.qml
-929c3bd7e814c5932dee9c0923c348917b58b223b47df4c882628ee4c61f3604  config/stylishshell/quickshell/StylishShell/qmldir
-f936df1450b8d3a0596cc03dd950f8db283cd0a7567aa3050a16b7b9f631a520  config/stylishshell/quickshell/StylishShell/shell.qml
+6e0b8244df60463f73948a63697a353a53ab92840c96f277c990727ddb2fba60  config/stylishshell/niri/stylishshell.kdl
+8ac4791b4a04397f0879e02b25f267086a58fb9ac3c763a24626e38f7eb0b996  config/stylishshell/quickshell/StylishShell/Bar.qml
+a3432b5d5f0f2a873e50c6d788d5e56ae726c272db897f14619a3fb7357c4b75  config/stylishshell/quickshell/StylishShell/Config.qml
+813a7e7ae24deedaa4c1551d35f9eca5ecb76cf62045e4cb99e611f936ef60a5  config/stylishshell/quickshell/StylishShell/Dashboard.qml
+89c5ea5a169bbb6bcbf73483df88c1c6e33b0be9d414986496a78494e3fe5d4d  config/stylishshell/quickshell/StylishShell/Launcher.qml
+73723d1db7d0a3d4bbed9c01f20af9552c1d7e79aabec0e48db3deb8c7bab5f3  config/stylishshell/quickshell/StylishShell/NotificationCenter.qml
+58e25db9e63373daf78b6c47ef362cafcf54c603a981e159c4a7315e439f1678  config/stylishshell/quickshell/StylishShell/Osd.qml
+250dd142c8540a53c669efa44e6bdd305195fc5acdd8aaa71f4500b3e408b2be  config/stylishshell/quickshell/StylishShell/PanelWindowBase.qml
+982b027510f14c875802dbdd9fc886f15c7707aa0b258571fe1c73111bd7b820  config/stylishshell/quickshell/StylishShell/PowerMenu.qml
+87aea842b866cee0601e3d6cf29427b74a1e2a78e2e491145e5278bce1ec8ed9  config/stylishshell/quickshell/StylishShell/SettingsPanel.qml
+f6d22fb24bc7a952304ba5faae01db49f0db15e7b8f34bc4499e847e7492f705  config/stylishshell/quickshell/StylishShell/Style.qml
+e9374f39ec82ed1ce9a83851f009c78e9cf1f30e96188888dabcf9a663ad764a  config/stylishshell/quickshell/StylishShell/Toast.qml
+ee37ceef052c71703be8453d9a6a5b04256098b575ae3e3b67d7daeac98965b6  config/stylishshell/quickshell/StylishShell/Tray.qml
+a06dc390f53545036cf1c33f7c883c46e3fa39ea88ec8c4e7164ef3424db7c29  config/stylishshell/quickshell/StylishShell/WallpaperPicker.qml
+a4cdd7969da69bf03fe580b78c5d00bd6ccfd4b72b3f88fa911d2822937d3e8a  config/stylishshell/quickshell/StylishShell/qmldir
+2d6d6c288fc018969a14d82855a0a3219ca2735b33bd088918a6fc805072fb02  config/stylishshell/quickshell/StylishShell/shell.qml
+fc9931c794dca1566428fbf4f7efce4fb9de31bae6c5e54b577a85d8de29ed85  config/stylishshell/scripts/border-sync
 ba17f4150af81f127e4ce051a024b4066e8f9678cc6539db0e5f047631fab462  config/stylishshell/scripts/stylishshell
 4cd2a7edb63aacca0d1a57719cfd431e869af5d371c0a837dbc6d74050257a2c  config/stylishshell/scripts/stylishshell-matugen
-a9c11acc511c594a35f0f02396b5ead69188e99d03d957596f55828a6fd3cb91  config/stylishshell/scripts/stylishshell-wallpaper
+e23025f37dc9c446423d67210aa3147291be7d31646c3dd293c4554da0480d6d  config/stylishshell/scripts/stylishshell-wallpaper
+18836cdcca9e53fe0e24cfdcf9385c1b849a72dfec8cad5bc61659eaac275e96  config/stylishshell/wallpapers/default.jpg
 39bbfe445125b27c2f6bac7a4d0da757ac4568d1bab14582f973e36d6f83a868  config/themes/amber-crt.json
 71e66f70f0ca30e421e64d89baab5be2dd8bacf7ab3262578a0d15fb9722cd0f  config/themes/archy-style.json
 a9820ca5f4091829ac5d3a296bb562d47072841230cad76ba95d8caa01bd5167  config/themes/arctic-glass.json
@@ -2578,7 +2602,7 @@ cdeb683a9c6b56bb1c8531d79c8ef4aa13c14bbd0d48899a93103c68ad9fbe03  modules/action
 92344e824939915ebca259e6cb5a07486314330ef8c084893a52c03ce783391c  modules/actions/system.sh
 fb6f5d6d9ff74f970f6be74cae37eecaf38bc6f3c42f1619fd17b768a35708a6  modules/actions/uninstall.sh
 410afc4422a6d10581cfb0839b7832ca9ddf30a93ead3fef82982a5f771221bd  modules/lib/common.sh
-ff29ebdac09f70088671d0bb6192a6ca3bb182a5c75db887746cac8167ccf85a  modules/lib/i18n.sh
+7c655b9f41ad5fe84e980b4c044df1ab31b3ca3ce6e828cb8b1e186a0d6b7924  modules/lib/i18n.sh
 3a5724db4742bc2416a58f32450217b49327f6de10065f1e1b08281ba379193d  modules/lib/loader.sh
 af6a9ab1a999c18fdd25395c5c7b65a01627ce1e65fb1b412ebe1b17f2a0e370  modules/lib/menu.sh
 815f957dc7bcb9764644aa790090cec679112a66fc86eae10c85bca9b5e61ed4  modules/lib/multitool.sh

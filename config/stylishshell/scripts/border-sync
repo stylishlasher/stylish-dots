@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Sync Hyprland active border from StylishShell matugen colors.
+colors="$HOME/.config/stylishshell/colors.json"
+[ -f "$colors" ] || exit 0
+read -r c1 c2 < <(python3 - "$colors" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+a=d.get('accent','#89b4fa').lstrip('#')
+b=d.get('accentAlt','#cba6f7').lstrip('#')
+print(a[:6], b[:6])
+PY
+)
+[[ "$c1" =~ ^[0-9a-fA-F]{6}$ ]] || exit 0
+[[ "$c2" =~ ^[0-9a-fA-F]{6}$ ]] || exit 0
+hyprctl keyword general:col.active_border "rgba(${c1}ee) rgba(${c2}ee) 45deg" >/dev/null 2>&1 || \
+hyprctl eval "hl.config({ general = { col = { active_border = { colors = {\"rgba(${c1}ee)\", \"rgba(${c2}ee)\"}, angle = 45 } } } })" >/dev/null 2>&1 || true
