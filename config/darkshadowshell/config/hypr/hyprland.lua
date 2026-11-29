@@ -57,7 +57,7 @@ local menu        = "$HOME/.local/bin/rice-launch"   -- the launcher (SUPER + R,
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("$HOME/.local/bin/rice-bar start")
+    hl.exec_cmd("$HOME/.local/bin/rice-desktop start")
    hl.exec_cmd("$HOME/.local/bin/rice-walls awww")
    hl.exec_cmd("$HOME/.local/bin/rice-notifyd")
    hl.exec_cmd("hypridle")

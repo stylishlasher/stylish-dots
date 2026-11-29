@@ -26,7 +26,7 @@ local menu        = "$HOME/.local/bin/rice-launch"
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("$HOME/.local/bin/rice-bar start")
+    hl.exec_cmd("$HOME/.local/bin/rice-desktop start")
     hl.exec_cmd("$HOME/.local/bin/rice-walls awww")
     hl.exec_cmd("$HOME/.local/bin/rice-notifyd")
     hl.exec_cmd("hypridle")
