@@ -117,7 +117,7 @@ end
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 
 -- DarkShadowShell modules / keybind layers
-for _, m in ipairs({ "hyprland-gui", "rice-settings", "rice-dock", "rice-notify", "rice-rofi", "rice-desktop" }) do
+for _, m in ipairs({ "hyprland-gui", "rice-settings", "rice-dock", "rice-notify", "rice-rofi" }) do
     pcall(require, m)
 end
 pcall(require, "rice-keys")
