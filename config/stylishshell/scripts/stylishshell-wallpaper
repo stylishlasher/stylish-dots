@@ -50,8 +50,16 @@ case "${1:-restore}" in
     [ -n "${2:-}" ] || { echo "usage: stylishshell-wallpaper set /path" >&2; exit 1; }
     set_wall "$2"
     ;;
+  random)
+    img="$(python3 -c "import glob,os,random; d=os.path.expanduser('~/Pictures/Wallpapers/StylishShell'); os.makedirs(d,exist_ok=True); f=[];
+for e in ('*.jpg','*.jpeg','*.png','*.webp'):
+ f+=glob.glob(os.path.join(d,e))
+f+=glob.glob(os.path.expanduser('~/.local/share/stylishshell/wallpapers/*.*'))
+print(random.choice(f) if f else '')")"
+    [ -n "$img" ] && [ -f "$img" ] && set_wall "$img" || { echo "no wallpapers found" >&2; exit 1; }
+    ;;
   *)
-    echo "usage: stylishshell-wallpaper [restore|set path]" >&2
+    echo "usage: stylishshell-wallpaper [restore|set path|random]" >&2
     exit 1
     ;;
 esac

@@ -3,202 +3,313 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import Quickshell.Services.Mpris
-import Quickshell.Hyprland
+import Quickshell.Services.SystemTray
 
 PanelWindow {
     id: bar
     required property var screen
+    property var notifServer: null
     screen: bar.screen
-    anchors { top: true; left: true; right: true }
-    implicitHeight: Config.get("bar.height", 40)
+    readonly property string pos: Config.get("bar.position", "top")
+    readonly property bool bottom: pos === "bottom"
+    readonly property bool left: pos === "left"
+    readonly property bool right: pos === "right"
+    readonly property bool vertical: left || right
+    readonly property int barMargin: Config.get("bar.margin", 0)
+    readonly property bool hug: Config.get("bar.hug", false)
+    anchors.top: !bottom
+    anchors.bottom: bottom || vertical
+    anchors.left: !right
+    anchors.right: !left
+    margins.left: (vertical ? (left ? (hug ? 0 : barMargin) : 0) : barMargin)
+    margins.right: (vertical ? (right ? (hug ? 0 : barMargin) : 0) : barMargin)
+    margins.top: vertical ? barMargin : (!bottom ? (hug ? 0 : barMargin) : 0)
+    margins.bottom: vertical ? barMargin : (bottom ? (hug ? 0 : barMargin) : 0)
+    implicitHeight: vertical ? 0 : Config.get("bar.height", 42)
+    implicitWidth: vertical ? Config.get("bar.height", 42) : 0
     color: "transparent"
     exclusionMode: ExclusionMode.Auto
     WlrLayershell.namespace: "stylish-bar"
     WlrLayershell.layer: WlrLayer.Top
 
     readonly property var sink: Pipewire.defaultAudioSink
-    PwObjectTracker { objects: bar.sink ? [bar.sink] : [] }
-    property string activeWs: "1"
-    property var workspaces: [1,2,3,4,5,6]
+    PwObjectTracker { objects: sink ? [sink] : [] }
+
+    property string activeWs: String(Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : "1")
+    property var wsList: {
+        var base = Math.max(5, Config.get("bar.workspaceCount", 5));
+        var maxWs = Math.min(10, Math.max(base, parseInt(bar.activeWs) || 1));
+        if ((parseInt(bar.activeWs)||1) >= maxWs && maxWs < 10) maxWs = Math.min(10, (parseInt(bar.activeWs)||1) + 1);
+        var ids = [];
+        var seen = {};
+        for (var i = 1; i <= maxWs; i++) { ids.push(i); seen[i] = true; }
+        var ws = Hyprland.workspaces ? Hyprland.workspaces.values : [];
+        for (var j = 0; j < ws.length; j++) {
+            var id = ws[j].id;
+            if (id > 0 && !seen[id] && id <= 10) { ids.push(id); seen[id] = true; }
+        }
+        ids.sort(function(a,b){return a-b});
+        return ids;
+    }
+    property string activeTitle: "Desktop"
     property string netName: ""
     property bool netWifi: true
 
-    Process {
-        id: wsProc
-        command: ["sh", "-c", "hyprctl activeworkspace -j 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"id\",1))' 2>/dev/null || echo 1"]
-        stdout: StdioCollector { onStreamFinished: { var t=text.trim(); if(t) bar.activeWs=t } }
+    function refreshActive() {
+        var fw = Hyprland.focusedWorkspace;
+        if (fw && fw.id !== undefined) bar.activeWs = String(fw.id);
+        wsProc.running = true;
     }
-    Process {
-        id: netProc
-        command: ["sh", "-c", "nmcli -t -f ACTIVE,SSID,TYPE dev wifi 2>/dev/null | awk -F: '$1==\"yes\"{print $2; exit}'; echo '###'; nmcli -t -f TYPE,STATE dev 2>/dev/null | grep ':connected' | head -1"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var p = String(text).split("###")
-                bar.netName = (p[0]||"").trim()
-                bar.netWifi = (p[1]||"").indexOf("wifi") !== -1
+    function refreshTitle() {
+        var t = Hyprland.activeToplevel;
+        var title = t ? (t.title || t.wayland?.appId || "") : "";
+        if (title && title.length) { bar.activeTitle = title.slice(0, 60); return; }
+        titleProc.running = true;
+    }
+
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            var n = event.name;
+            if (n === "workspace" || n === "workspacev2" || n === "focusedmon" || n === "createworkspace" || n === "destroyworkspace") {
+                refreshActive(); refreshTitle();
+            } else if (n === "activewindow" || n === "activewindowv2" || n === "openwindow" || n === "closewindow" || n === "windowtitle") {
+                refreshTitle();
             }
         }
     }
-    Timer { interval: 1500; running: true; repeat: true; triggeredOnStart: true; onTriggered: wsProc.running = true }
-    Timer { interval: 8000; running: true; repeat: true; triggeredOnStart: true; onTriggered: netProc.running = true }
+    Connections { target: Hyprland.focusedWorkspace; function onIdChanged() { refreshActive() } }
+
+    Process { id: wsProc; command: ["sh","-c","hyprctl activeworkspace -j 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"id\",1))' 2>/dev/null || echo 1"]
+        stdout: StdioCollector { onStreamFinished: { var t=text.trim(); if(t) bar.activeWs=t } } }
+    Process { id: titleProc; command: ["sh","-c","hyprctl activewindow -j 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get(\"title\") or d.get(\"class\") or \"Desktop\")[:60])' 2>/dev/null || echo Desktop"]
+        stdout: StdioCollector { onStreamFinished: { var t=text.trim(); if(t) bar.activeTitle=t } } }
+    Process { id: netProc; command: ["sh","-c","nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '$1==\"yes\"{print $2; exit}'; echo '###'; nmcli -t -f TYPE,STATE dev 2>/dev/null | grep ':connected' | head -1"]
+        stdout: StdioCollector { onStreamFinished: { var p=String(text).split("###"); bar.netName=(p[0]||"").trim(); bar.netWifi=(p[1]||"").indexOf("wifi")!==-1 } } }
+
+    Timer { interval: 15000; running: true; repeat: true; triggeredOnStart: true; onTriggered: { refreshActive(); refreshTitle(); netProc.running = true } }
+    Timer { interval: 8000; running: true; repeat: true; onTriggered: netProc.running = true }
     Process { id: cmd }
+    function goWorkspace(ws) {
+        var n = parseInt(ws);
+        if (isNaN(n) || n < 1) return;
+        bar.activeWs = String(n);
+        try { Hyprland.dispatch("hl.dsp.focus({ workspace = " + n + " })"); }
+        catch(e) { Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({workspace = " + n + "})"]); }
+    }
+
+    component Pill: Rectangle {
+        id: p
+        property bool hover: ma.containsMouse
+        default property alias content: row.data
+        signal clicked()
+        implicitHeight: 32
+        implicitWidth: row.implicitWidth + 18
+        radius: 16
+        color: hover ? Style.c(Style.surfaceHigh, 0.85) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha))
+        border.color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.outline, hover ? 0.28 : 0.14)
+        border.width: 1
+        Behavior on color { ColorAnimation { duration: Style.animFast } }
+        Behavior on border.color { ColorAnimation { duration: Style.animFast } }
+        RowLayout { id: row; anchors.centerIn: parent; spacing: 8 }
+        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: p.clicked() }
+    }
+    component Dot: Rectangle { width: 4; height: 4; radius: 2; color: Style.c(Style.textDim, 0.5) }
 
     Rectangle {
-        id: bg
+        visible: Config.get("bar.style","islands") === "solid"
         anchors.fill: parent
-        anchors.margins: Config.get("bar.margin", 7)
-        radius: Style.radius
-        color: Style.c(Style.surface, Style.barAlpha)
-        border.color: Style.c(Style.outline, 0.24)
-        border.width: 1
+        radius: bar.hug ? 0 : (bar.barMargin > 0 ? 16 : 0)
+        color: Style.c(Style.surface, 0.96)
+        border.color: Style.c(Style.outline, (!bar.hug && bar.barMargin > 0) ? 0.12 : 0.08)
+        border.width: (!bar.hug && bar.barMargin > 0) ? 1 : 0
+    }
 
-        // subtle top highlight
-        Rectangle {
-            anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-            anchors.margins: 1; height: parent.radius
-            radius: parent.radius - 1
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Style.c("#ffffff", 0.05) }
-                GradientStop { position: 1.0; color: "transparent" }
+    // Horizontal layout
+    Item {
+        visible: !bar.vertical
+        anchors.fill: parent
+        anchors.leftMargin: (Config.get("bar.style","islands") === "solid" && !bar.hug) ? 10 : 8
+        anchors.rightMargin: 8
+
+        RowLayout {
+            anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; spacing: 8
+            Rectangle {
+                id: logoRect
+                implicitWidth: 38; implicitHeight: 32; radius: 16
+                color: logoMa.containsMouse ? Style.c(Style.surfaceHigh, 0.95) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha))
+                border.color: logoMa.containsMouse ? Style.c(Style.outline, 0.28) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.outline, 0.14))
+                border.width: 1
+                property string distroIcon: "󰣇"
+                Process {
+                    running: true
+                    command: ["sh","-c"," . /etc/os-release 2>/dev/null; echo ${ID:-}|tr A-Z a-z; echo '---'; echo ${ID_LIKE:-}|tr A-Z a-z"]
+                    stdout: StdioCollector { onStreamFinished: {
+                        var p = String(text).split('---'); var id = (p[0]||'').trim(); var like = (p[1]||'').trim();
+                        if (id.indexOf('endeavour') !== -1) logoRect.distroIcon = '';
+                        else if (id.indexOf('arch') !== -1 || like.indexOf('arch') !== -1) logoRect.distroIcon = '󰣇';
+                        else if (id.indexOf('nixos') !== -1) logoRect.distroIcon = '󱄅';
+                        else if (id.indexOf('fedora') !== -1) logoRect.distroIcon = '󰣛';
+                        else if (id.indexOf('ubuntu') !== -1) logoRect.distroIcon = '󰕈';
+                        else if (id.indexOf('debian') !== -1) logoRect.distroIcon = '󰣚';
+                        else logoRect.distroIcon = '󰌽';
+                    } }
+                }
+                Text { anchors.centerIn: parent; text: logoRect.distroIcon; color: Style.text; font.pixelSize: 18; font.weight: Font.DemiBold }
+                MouseArea { id: logoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Config.toggle("launcher") }
             }
+            Rectangle {
+                visible: Config.get("modules.workspaces", true)
+                implicitHeight: 32; implicitWidth: wsRow.implicitWidth + 14; radius: 16
+                color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha)
+                border.color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.outline, 0.14)
+                MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; onWheel: (wheel) => { var dir = wheel.angleDelta.y > 0 ? -1 : 1; var cur = parseInt(bar.activeWs)||1; var next = Math.max(1, Math.min(10, cur+dir)); if (next!==cur) bar.goWorkspace(next) } }
+                Row {
+                    id: wsRow; anchors.centerIn: parent; spacing: Config.get("bar.style","islands")==="minimal" ? 3 : 4
+                    Repeater { model: bar.wsList; delegate: Rectangle {
+                        required property var modelData
+                        property bool active: String(modelData) === String(bar.activeWs)
+                        property bool occupied: { var ws = Hyprland.workspaces ? Hyprland.workspaces.values : []; var id = parseInt(modelData); for (var i=0;i<ws.length;i++) if (ws[i].id===id) return true; return false }
+                        width: active ? 30 : 10; height: 10; radius: 5; y: (parent ? (parent.height-height)/2 : 0)
+                        color: active ? Style.accent : (wsMa.containsMouse ? Style.c(Style.textDim, 0.85) : (occupied ? Style.c(Style.textDim, 0.55) : Style.c(Style.textDim, 0.20)))
+                        Behavior on width { NumberAnimation { duration: Style.anim; easing.type: Easing.OutCubic } }
+                        Behavior on color { ColorAnimation { duration: Style.animFast } }
+                        MouseArea { id: wsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bar.goWorkspace(modelData) }
+                    } }
+                }
+            }
+            Pill { visible: bar.activeTitle !== "" && Config.get("bar.style","islands") !== "minimal"; Layout.maximumWidth: 320; onClicked: Config.toggle("launcher")
+                Text { text: ""; color: Style.textDim; font.pixelSize: 12 }
+                Text { text: bar.activeTitle; color: Style.text; font.pixelSize: 12; elide: Text.ElideRight; Layout.maximumWidth: 260 }
+            }
+        }
+
+        Rectangle {
+            id: centerIsland
+            visible: Config.get("modules.clock", true) && Config.get("bar.style","islands") !== "minimal"
+            anchors.horizontalCenter: parent.horizontalCenter; anchors.verticalCenter: parent.verticalCenter
+            implicitHeight: 34; implicitWidth: centerRow.implicitWidth + 24; radius: 17
+            color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Math.min(0.96, Style.barAlpha + 0.08))
+            border.color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.accent, 0.18)
+            border.width: Config.get("bar.style","islands")==="solid" ? 0 : 1
+            property bool hasMedia: Mpris.players.values.length > 0
+            property var player: hasMedia ? Mpris.players.values[0] : null
+            RowLayout {
+                id: centerRow; anchors.centerIn: parent; spacing: 10
+                Rectangle { width: 6; height: 6; radius: 3; color: Style.accent; visible: centerIsland.hasMedia && centerIsland.player && centerIsland.player.playbackState === MprisPlaybackState.Playing
+                    SequentialAnimation on opacity { loops: Animation.Infinite; running: visible; NumberAnimation { to: 0.3; duration: 700 } NumberAnimation { to: 1; duration: 700 } } }
+                Text { id: clockText; text: centerIsland.hasMedia ? ((centerIsland.player.trackTitle || "Playing") + (centerIsland.player.trackArtist ? " • " + centerIsland.player.trackArtist : "")) : Qt.formatDateTime(new Date(), "ddd, dd MMM  •  HH:mm")
+                    color: Style.text; font.pixelSize: 12; font.weight: Font.Medium; elide: Text.ElideRight; Layout.maximumWidth: centerIsland.hasMedia ? 360 : 300
+                    Timer { interval: 10000; running: !centerIsland.hasMedia; repeat: true; triggeredOnStart: true; onTriggered: clockText.text = Qt.formatDateTime(new Date(), "ddd, dd MMM  •  HH:mm") } }
+                Row { visible: centerIsland.hasMedia; spacing: 2
+                    Repeater { model: [ "󰒮", centerIsland.player && centerIsland.player.playbackState === MprisPlaybackState.Playing ? "󰏤" : "󰐊", "󰒭" ]
+                        delegate: Rectangle { required property var modelData; required property int index; width: 24; height: 24; radius: 8; color: cma.containsMouse ? Style.c(Style.accent,0.18) : "transparent"
+                            Text { anchors.centerIn: parent; text: modelData; color: Style.text; font.pixelSize: 12 }
+                            MouseArea { id: cma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (!centerIsland.player) return; if (index===0) centerIsland.player.previous(); else if (index===1) centerIsland.player.togglePlaying(); else centerIsland.player.next() } } } } }
+            }
+            MouseArea { anchors.fill: parent; z: -1; onClicked: Config.toggle("dashboard") }
         }
 
         RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 14
-            anchors.rightMargin: 14
-            spacing: 10
-
-            // Left: launcher + workspaces
-            RowLayout {
-                spacing: 10
-                Rectangle {
-                    width: 32; height: 32; radius: 11
-                    color: logoMa.containsMouse ? Style.c(Style.accent, 0.22) : Style.c(Style.accent, 0.12)
-                    border.color: Style.c(Style.accent, logoMa.containsMouse ? 0.35 : 0.18)
-                    Text { anchors.centerIn: parent; text: "󰣇"; color: Style.accent; font.pixelSize: 17 }
-                    MouseArea { id: logoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Config.toggle("launcher") }
-                }
-
-                Rectangle {
-                    radius: 12; color: Style.c(Style.surfaceAlt, 0.45)
-                    implicitHeight: 30; implicitWidth: wsRow.implicitWidth + 10
-                    Row {
-                        id: wsRow; anchors.centerIn: parent; spacing: 4
-                        Repeater {
-                            model: bar.workspaces
-                            delegate: Rectangle {
-                                required property var modelData
-                                property bool active: String(modelData) === String(bar.activeWs)
-                                width: active ? 30 : 24; height: 24; radius: 12
-                                color: active ? Style.c(Style.accent, 0.22) : (wsMa.containsMouse ? Style.c(Style.surfaceHigh,0.75) : "transparent")
-                                border.color: active ? Style.c(Style.accent,0.32) : "transparent"
-                                Text { anchors.centerIn: parent; text: modelData; color: active ? Style.accent : Style.textDim; font.pixelSize: 10; font.weight: active ? Font.DemiBold : Font.Normal }
-                                MouseArea {
-                                    id: wsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                    onClicked: { cmd.command=["hyprctl","dispatch","workspace", String(modelData)]; cmd.running=true }
-                                }
-                                Behavior on width { NumberAnimation { duration: Style.animFast; easing.type: Easing.OutCubic } }
-                                Behavior on color { ColorAnimation { duration: Style.animFast } }
-                            }
-                        }
-                    }
-                }
+            anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; spacing: 8
+            Rectangle { visible: Config.get("modules.tray", true) && trayRow.implicitWidth > 0; implicitHeight: 32; implicitWidth: trayRow.implicitWidth + 14; radius: 16
+                color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha)
+                border.color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.outline, 0.14)
+                Tray { id: trayRow; anchors.centerIn: parent; barWindow: bar } }
+            Pill { onClicked: Config.toggle("dashboard")
+                Text { text: bar.netWifi ? "󰤨" : "󰈀"; color: Style.textDim; font.pixelSize: 12 }
+                Text { text: bar.netName || "Network"; color: Style.text; font.pixelSize: 11; elide: Text.ElideRight; Layout.maximumWidth: 90 }
+                Dot {}
+                Text { text: bar.sink && bar.sink.audio && bar.sink.audio.muted ? "󰝟" : "󰕾"; color: Style.textDim; font.pixelSize: 12 }
+                Text { text: bar.sink && bar.sink.audio ? Math.round(bar.sink.audio.volume*100)+"%" : "--"; color: Style.text; font.pixelSize: 11 }
+                Dot {}
+                Text { text: UPower.onBattery ? "󰁹" : "󰚥"; color: Style.textDim; font.pixelSize: 12 }
+                Text { text: UPower.displayDevice ? Math.round(UPower.displayDevice.percentage*100)+"%" : "AC"; color: Style.text; font.pixelSize: 11 }
             }
-
-            Item { Layout.fillWidth: true }
-
-            // Center: active media / window title
+            // merged notifications + settings button
             Rectangle {
-                id: centerPill
-                radius: 12; color: Style.c(Style.surfaceAlt, 0.35)
-                border.color: Style.c(Style.outline, 0.08)
-                implicitHeight: 30; implicitWidth: Math.min(420, centerRow.implicitWidth + 20)
-                Layout.maximumWidth: 420
-                property bool hasMedia: Mpris.players.values.length > 0
-                property string activeTitle: ""
-                Process {
-                    id: titleProc
-                    command: ["sh", "-c", "hyprctl activewindow -j 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get(\"title\",\"\")[:80])' 2>/dev/null || true"]
-                    stdout: StdioCollector { onStreamFinished: parent.activeTitle = text.trim() }
-                }
-                Timer { interval: 2000; running: true; repeat: true; triggeredOnStart: true; onTriggered: if (!centerPill.hasMedia) titleProc.running = true }
-                RowLayout {
-                    id: centerRow; anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10; spacing: 8
-                    Text { text: centerPill.hasMedia ? (Mpris.players.values[0].playbackState === MprisPlaybackState.Playing ? "󰐊" : "󰏤") : ""; color: Style.accent; font.pixelSize: 12 }
-                    Text {
-                        Layout.fillWidth: true
-                        text: centerPill.hasMedia ? ((Mpris.players.values[0].trackTitle || "Playing") + (Mpris.players.values[0].trackArtist ? " · " + Mpris.players.values[0].trackArtist : "")) : (centerPill.activeTitle || "Desktop")
-                        color: Style.text; font.pixelSize: 11; elide: Text.ElideRight
+                implicitWidth: 68; implicitHeight: 32; radius: 16
+                color: panelMa.containsMouse ? Style.c(Style.surfaceHigh,0.85) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha))
+                border.color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.outline, 0.14)
+                Row {
+                    anchors.centerIn: parent; spacing: 14
+                    Item { width: 18; height: 18
+                        Text { anchors.centerIn: parent; text: "󰂚"; color: Style.text; font.pixelSize: 15 }
+                        Rectangle { visible: notifServer && notifServer.trackedNotifications.values.length > 0; width: 7; height: 7; radius: 4; color: Style.danger; anchors.top: parent.top; anchors.right: parent.right; anchors.topMargin: -1; anchors.rightMargin: -3 }
+                    }
+                    Item { width: 18; height: 18
+                        Text { anchors.centerIn: parent; text: "󰒓"; color: Style.text; font.pixelSize: 15 }
                     }
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Config.toggle(centerPill.hasMedia ? "dashboard" : "launcher") }
-            }
-
-            Item { Layout.fillWidth: true }
-
-            // Right: status + clock + actions
-            RowLayout {
-                spacing: 6
-                Rectangle { radius: 12; color: Style.c(Style.surfaceAlt, 0.45); border.color: Style.c(Style.outline, 0.08); implicitHeight: 30; implicitWidth: trayRow.implicitWidth + 10; visible: trayRow.implicitWidth > 0
-                    Tray { id: trayRow; anchors.centerIn: parent; barWindow: bar }
-                }
-                StatusPill { icon: bar.netWifi ? "󰤨" : "󰈀"; text: bar.netName || "Network"; onClicked: Config.toggle("dashboard") }
-                StatusPill {
-                    icon: bar.sink && bar.sink.audio && bar.sink.audio.muted ? "󰝟" : "󰕾"
-                    text: bar.sink && bar.sink.audio ? Math.round(bar.sink.audio.volume * 100) + "%" : "--"
-                    onClicked: Config.toggle("dashboard")
-                }
-                StatusPill {
-                    icon: UPower.onBattery ? (UPower.displayDevice && UPower.displayDevice.percentage < 0.2 ? "󰂃" : "󰁹") : "󰚥"
-                    text: UPower.displayDevice ? Math.round(UPower.displayDevice.percentage * 100) + "%" : "AC"
-                    onClicked: Config.toggle("dashboard")
-                }
-                Rectangle {
-                    radius: 12; color: clockMa.containsMouse ? Style.c(Style.surfaceHigh,0.75) : Style.c(Style.surfaceAlt,0.45)
-                    border.color: Style.c(Style.outline, 0.1)
-                    implicitWidth: clockCol.implicitWidth + 18; implicitHeight: 32
-                    Column {
-                        id: clockCol; anchors.centerIn: parent; spacing: -1
-                        Text { id: clockText; anchors.horizontalCenter: parent.horizontalCenter; color: Style.text; font.pixelSize: 12; font.weight: Font.DemiBold; text: Qt.formatDateTime(new Date(), "HH:mm") }
-                        Text { id: dateText; anchors.horizontalCenter: parent.horizontalCenter; color: Style.textDim; font.pixelSize: 9; text: Qt.formatDateTime(new Date(), "ddd dd MMM") }
-                    }
-                    Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: { clockText.text = Qt.formatDateTime(new Date(), "HH:mm"); dateText.text = Qt.formatDateTime(new Date(), "ddd dd MMM") } }
-                    MouseArea { id: clockMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Config.toggle("dashboard") }
-                }
-                IconBtn { icon: "󰂚"; badge: notifServer ? notifServer.trackedNotifications.count : 0; onClicked: Config.toggle("notifications") }
-                IconBtn { icon: "󰒓"; onClicked: Config.toggle("settings") }
-                IconBtn { icon: "⏻"; danger: true; onClicked: Config.toggle("power") }
+                MouseArea { id: panelMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                    onClicked: (mouse) => { if (mouse.x < width/2) Config.toggle("notifications"); else Config.toggle("settings") } }
             }
         }
     }
 
-    property var notifServer: null
+    // Vertical layout
+    Item {
+        visible: bar.vertical
+        anchors.fill: parent
+        anchors.margins: 6
 
-    component IconBtn: Rectangle {
-        id: b; property string icon; property bool danger: false; property int badge: 0; signal clicked()
-        width: 32; height: 32; radius: 11
-        color: ma.containsMouse ? (danger ? Style.c(Style.danger,0.18) : Style.c(Style.accent,0.16)) : Style.c(Style.surfaceAlt,0.45)
-        border.color: ma.containsMouse ? (danger ? Style.c(Style.danger,0.25) : Style.c(Style.accent,0.2)) : Style.c(Style.outline,0.08)
-        Text { anchors.centerIn: parent; text: b.icon; color: b.danger ? Style.danger : Style.text; font.pixelSize: 14 }
-        Rectangle { visible: b.badge > 0; width: 14; height: 14; radius: 7; color: Style.danger; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: -2
-            Text { anchors.centerIn: parent; text: b.badge; color: "white"; font.pixelSize: 8; font.bold: true } }
-        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }
-        Behavior on color { ColorAnimation { duration: Style.animFast } }
-    }
-    component StatusPill: Rectangle {
-        id: p; property string icon; property string text; signal clicked()
-        implicitWidth: row.implicitWidth + 16; implicitHeight: 30; radius: 12
-        color: ma.containsMouse ? Style.c(Style.surfaceHigh,0.75) : Style.c(Style.surfaceAlt,0.45)
-        border.color: Style.c(Style.outline, 0.08)
-        RowLayout { id: row; anchors.centerIn: parent; spacing: 6
-            Text { text: p.icon; color: Style.textDim; font.pixelSize: 12 }
-            Text { text: p.text; color: Style.text; font.pixelSize: 11; elide: Text.ElideRight; Layout.maximumWidth: 110 }
+        ColumnLayout {
+            anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter; spacing: 8
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter; width: 34; height: 34; radius: 12
+                color: vlogoMa.containsMouse ? Style.c(Style.surfaceHigh, 0.95) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha))
+                Text { anchors.centerIn: parent; text: "󰣇"; color: Style.text; font.pixelSize: 18 }
+                MouseArea { id: vlogoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Config.toggle("launcher") }
+            }
+            Rectangle {
+                visible: Config.get("modules.workspaces", true)
+                Layout.alignment: Qt.AlignHCenter; width: 32; implicitHeight: vwsCol.implicitHeight + 12; radius: 16
+                color: Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha)
+                MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; onWheel: (wheel) => { var dir = wheel.angleDelta.y > 0 ? -1 : 1; var cur = parseInt(bar.activeWs)||1; var next = Math.max(1, Math.min(10, cur+dir)); if (next!==cur) bar.goWorkspace(next) } }
+                Column { id: vwsCol; anchors.centerIn: parent; spacing: 4
+                    Repeater { model: bar.wsList; delegate: Rectangle {
+                        required property var modelData
+                        property bool active: String(modelData) === String(bar.activeWs)
+                        property bool occupied: { var ws = Hyprland.workspaces ? Hyprland.workspaces.values : []; var id = parseInt(modelData); for (var i=0;i<ws.length;i++) if (ws[i].id===id) return true; return false }
+                        width: 10; height: active ? 28 : 10; radius: 5
+                        color: active ? Style.accent : (vwsMa.containsMouse ? Style.c(Style.textDim,0.85) : (occupied ? Style.c(Style.textDim,0.55) : Style.c(Style.textDim,0.2)))
+                        Behavior on height { NumberAnimation { duration: Style.anim; easing.type: Easing.OutCubic } }
+                        MouseArea { id: vwsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bar.goWorkspace(modelData) }
+                    } }
+                }
+            }
         }
-        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: p.clicked() }
-        Behavior on color { ColorAnimation { duration: Style.animFast } }
+
+        Column {
+            anchors.centerIn: parent; spacing: 8
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatDateTime(new Date(), "HH"); color: Style.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatDateTime(new Date(), "mm"); color: Style.textDim; font.pixelSize: 13 }
+            Timer { interval: 10000; running: bar.vertical; repeat: true; triggeredOnStart: true; onTriggered: { parent.children[0].text = Qt.formatDateTime(new Date(),"HH"); parent.children[1].text = Qt.formatDateTime(new Date(),"mm") } }
+        }
+
+        ColumnLayout {
+            anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; spacing: 8
+            Text { Layout.alignment: Qt.AlignHCenter; text: bar.sink && bar.sink.audio && bar.sink.audio.muted ? "󰝟" : "󰕾"; color: Style.textDim; font.pixelSize: 14 }
+            Text { Layout.alignment: Qt.AlignHCenter; text: bar.netWifi ? "󰤨" : "󰈀"; color: Style.textDim; font.pixelSize: 14 }
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter; width: 34; height: 58; radius: 12
+                color: vpanelMa.containsMouse ? Style.c(Style.surfaceHigh,0.85) : (Config.get("bar.style","islands")==="solid" ? "transparent" : Style.c(Style.surface, Style.barAlpha))
+                Column { anchors.centerIn: parent; spacing: 10
+                    Item { width: 18; height: 18; anchors.horizontalCenter: parent.horizontalCenter
+                        Text { anchors.centerIn: parent; text: "󰂚"; color: Style.text; font.pixelSize: 15 }
+                        Rectangle { visible: notifServer && notifServer.trackedNotifications.values.length > 0; width: 6; height: 6; radius: 3; color: Style.danger; anchors.top: parent.top; anchors.right: parent.right; anchors.topMargin: -1; anchors.rightMargin: -3 }
+                    }
+                    Item { width: 18; height: 18; anchors.horizontalCenter: parent.horizontalCenter
+                        Text { anchors.centerIn: parent; text: "󰒓"; color: Style.text; font.pixelSize: 15 }
+                    }
+                }
+                MouseArea { id: vpanelMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                    onClicked: (mouse) => { if (mouse.y < height/2) Config.toggle("notifications"); else Config.toggle("settings") } }
+            }
+        }
     }
 }

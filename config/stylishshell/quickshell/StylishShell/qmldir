@@ -11,3 +11,9 @@ PowerMenu 1.0 PowerMenu.qml
 Toast 1.0 Toast.qml
 Osd 1.0 Osd.qml
 Tray 1.0 Tray.qml
+Sidebar 1.0 Sidebar.qml
+Dock 1.0 Dock.qml
+Cheatsheet 1.0 Cheatsheet.qml
+Lock 1.0 Lock.qml
+GamePanel 1.0 GamePanel.qml
+WidgetsPanel 1.0 WidgetsPanel.qml

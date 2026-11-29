@@ -12,7 +12,12 @@ Singleton {
     property bool wallpaperOpen: false
     property bool powerOpen: false
     property bool dashboardOpen: false
+    property bool sidebarOpen: false
+    property bool cheatsheetOpen: false
+    property bool gameOpen: false
+    property bool widgetsOpen: false
     property string wallpaperPath: ""
+    property string launcherMode: "apps"
 
     function get(path, fallback) {
         var parts = String(path).split("."), cur = cfg
@@ -32,13 +37,21 @@ Singleton {
         cfg = JSON.parse(JSON.stringify(cfg))
         save()
     }
+    function moduleEnabled(name) {
+        if (name === "launcher") return get("modules.launcher", true)
+        if (name === "dashboard") return get("modules.dashboard", true)
+        if (name === "sidebar") return get("modules.sidebar", true)
+        if (name === "notifications") return get("modules.notifications", true)
+        return true
+    }
     function toggle(name) {
+        if (!moduleEnabled(name)) return
         var was = root[name + "Open"]
         closePanels()
         root[name + "Open"] = !was
     }
     function closePanels() {
-        launcherOpen = settingsOpen = notificationsOpen = wallpaperOpen = powerOpen = dashboardOpen = false
+        launcherOpen = settingsOpen = notificationsOpen = wallpaperOpen = powerOpen = dashboardOpen = sidebarOpen = cheatsheetOpen = gameOpen = widgetsOpen = false
     }
 
     function load() { loader.running = true }

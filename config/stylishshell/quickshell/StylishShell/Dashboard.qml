@@ -4,8 +4,6 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Services.Pipewire
-import Quickshell.Services.UPower
 import Quickshell.Services.Mpris
 
 PanelWindowBase {
@@ -14,204 +12,192 @@ PanelWindowBase {
     screen: win.screen
     ns: "stylish-dashboard"
     show: Config.dashboardOpen
-    anchors { top: true; right: true }
-    margins.top: 54; margins.right: 12
-    implicitWidth: 400; implicitHeight: 640
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+    anchors { top: true; left: true; right: true }
+    margins.top: 52
+    implicitHeight: 560
+    kbdFocus: WlrKeyboardFocus.None
 
-    readonly property var sink: Pipewire.defaultAudioSink
-    readonly property var source: Pipewire.defaultAudioSource
-    PwObjectTracker { objects: [win.sink, win.source].filter(x => x) }
     readonly property var player: Mpris.players.values.length ? Mpris.players.values[0] : null
 
-    property string netSsid: ""
-    property bool wifiOn: true
-    property bool btOn: true
-    property bool dnd: false
-    property bool night: false
-    property int brightness: 70
+    property string weatherTemp: "--"
+    property string weatherDesc: "Set city in Settings"
+    property string weatherIcon: "󰖐"
+    property string weatherCity: Config.get("weather.city", "")
 
-    function refresh() { statusProc.running = true }
-    onShowChanged: if (show) refresh()
-    Timer { interval: 10000; running: win.show; repeat: true; onTriggered: win.refresh() }
+    function refreshWeather() {
+        var city = Config.get("weather.city", "").trim()
+        weatherCity = city
+        if (!city) { weatherTemp = "--"; weatherDesc = "Set city in Settings"; weatherIcon = "󰖐"; return }
+        weatherProc.command = ["bash","-c","curl -sf --max-time 6 'https://wttr.in/" + encodeURIComponent(city).replace(/'/g,"") + "?format=%t|%C|%c' 2>/dev/null"]
+        weatherProc.running = true
+    }
+    onShowChanged: if (show) refreshWeather()
+    Timer { interval: 30 * 60 * 1000; running: win.show; repeat: true; onTriggered: win.refreshWeather() }
 
     Process {
-        id: statusProc
-        command: ["bash", "-c", "nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '$1==\"yes\"{print $2; exit}'; echo '---'; nmcli -t -f WIFI g 2>/dev/null | head -1; echo '---'; bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off; echo '---'; brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d '%' ; echo '---'; pgrep -x hyprsunset >/dev/null && echo on || echo off"]
+        id: weatherProc
         stdout: StdioCollector {
             onStreamFinished: {
-                var parts = String(text).split("---")
-                win.netSsid = (parts[0]||"").trim()
-                win.wifiOn = (parts[1]||"").trim() === "enabled"
-                win.btOn = (parts[2]||"").trim() === "on"
-                var b = parseInt((parts[3]||"").replace(/[^0-9]/g,"")); if (!isNaN(b)) win.brightness = b
-                win.night = (parts[4]||"").trim() === "on"
+                var s = String(text || "").trim()
+                var p = s.split("|")
+                if (p.length >= 2 && p[0].indexOf("Unknown") === -1) {
+                    win.weatherTemp = p[0].replace(/\+/g,"").trim()
+                    win.weatherDesc = p[1].trim()
+                    var ic = (p[2] || "").trim()
+                    win.weatherIcon = ic.length > 0 ? ic : "󰖐"
+                } else if (!s) {
+                    win.weatherDesc = "Weather unavailable"
+                }
             }
         }
     }
-    Process { id: cmd }
-    Timer { id: refreshTimer; interval: 700; onTriggered: win.refresh() }
+    Process { id: actionProc }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: Style.radius + 2
-        color: Style.c(Style.surface, Style.panelAlpha)
-        border.color: Style.c(Style.outline, 0.28)
-        opacity: win.anim
-        scale: 0.985 + 0.015 * win.anim
-        transformOrigin: Item.TopRight
+    MouseArea { anchors.fill: parent; onClicked: Config.dashboardOpen = false }
 
-        ColumnLayout {
-            anchors.fill: parent; anchors.margins: 18; spacing: 14
+    Loader {
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Math.min(920, parent.width - 40)
+        height: Math.min(parent.height - 20, 520)
+        active: win.show || win.anim > 0.01
+        asynchronous: true
+        sourceComponent: Rectangle {
+            anchors.fill: parent
+            radius: 28
+            color: Style.c(Style.surface, 0.94)
+            border.color: Style.c(Style.outline, 0.16)
+            opacity: win.anim
+            y: 8 - 8 * win.anim
+            scale: 0.985 + 0.015 * win.anim
+            MouseArea { anchors.fill: parent }
 
             RowLayout {
-                Layout.fillWidth: true
-                ColumnLayout { Layout.fillWidth: true; spacing: 0
-                    Text { id: dashClock; text: Qt.formatDateTime(new Date(), "HH:mm"); color: Style.text; font.pixelSize: 28; font.weight: Font.DemiBold }
-                    Text { id: dashDate; text: Qt.formatDateTime(new Date(), "dddd, d MMMM"); color: Style.textDim; font.pixelSize: 12 }
-                    Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: { dashClock.text = Qt.formatDateTime(new Date(), "HH:mm"); dashDate.text = Qt.formatDateTime(new Date(), "dddd, d MMMM") } }
-                }
+                anchors.fill: parent; anchors.margins: 18; spacing: 14
+
+                // Left: clock + calendar + weather
                 Rectangle {
-                    width: 36; height: 36; radius: 12; color: closeMa.containsMouse ? Style.c(Style.surfaceHigh,0.8) : Style.c(Style.surfaceAlt,0.6)
-                    Text { anchors.centerIn: parent; text: "×"; color: Style.textDim; font.pixelSize: 18 }
-                    MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled: true; onClicked: Config.dashboardOpen = false }
-                }
-            }
+                    Layout.preferredWidth: 280; Layout.fillHeight: true
+                    radius: 22; color: Style.c(Style.surfaceAlt, 0.45); border.color: Style.c(Style.outline, 0.08)
+                    ColumnLayout {
+                        anchors.fill: parent; anchors.margins: 18; spacing: 10
+                        Text { id: clock; text: Qt.formatDateTime(new Date(), "HH:mm"); color: Style.text; font.pixelSize: 46; font.weight: Font.DemiBold }
+                        Text { id: date; text: Qt.formatDateTime(new Date(), "dddd, d MMMM"); color: Style.textDim; font.pixelSize: 13 }
+                        Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: { clock.text = Qt.formatDateTime(new Date(), "HH:mm"); date.text = Qt.formatDateTime(new Date(), "dddd, d MMMM") } }
 
-            GridLayout {
-                Layout.fillWidth: true; columns: 2; columnSpacing: 10; rowSpacing: 10
-                QuickTile {
-                    label: win.wifiOn ? (win.netSsid || "Wi-Fi") : "Wi-Fi off"
-                    sub: win.wifiOn ? "Connected" : "Disabled"
-                    icon: win.wifiOn ? "󰤨" : "󰤭"; active: win.wifiOn
-                    onClicked: { cmd.command=["nmcli","radio","wifi", win.wifiOn?"off":"on"]; cmd.running=true; refreshTimer.restart() }
-                }
-                QuickTile {
-                    label: win.btOn ? "Bluetooth" : "Bluetooth off"
-                    sub: win.btOn ? "On" : "Off"
-                    icon: win.btOn ? "󰂯" : "󰂲"; active: win.btOn
-                    onClicked: { cmd.command=["bluetoothctl","power", win.btOn?"off":"on"]; cmd.running=true; refreshTimer.restart() }
-                }
-                QuickTile {
-                    label: win.night ? "Night Light" : "Night Light"
-                    sub: win.night ? "Warm" : "Off"
-                    icon: "󰖔"; active: win.night
-                    onClicked: { cmd.command=["sh","-c","pkill -x hyprsunset || hyprsunset -t 4500"]; cmd.running=true; refreshTimer.restart() }
-                }
-                QuickTile {
-                    label: "Do Not Disturb"
-                    sub: win.dnd ? "On" : "Off"
-                    icon: "󰂛"; active: win.dnd
-                    onClicked: win.dnd = !win.dnd
-                }
-            }
+                        Rectangle {
+                            Layout.fillWidth: true; implicitHeight: 72; radius: 16
+                            color: Style.c(Style.surfaceHigh, 0.35)
+                            RowLayout {
+                                anchors.fill: parent; anchors.margins: 14; spacing: 12
+                                Text { text: win.weatherIcon; color: Style.accent; font.pixelSize: 28 }
+                                ColumnLayout { Layout.fillWidth: true; spacing: 0
+                                    Text { text: win.weatherTemp; color: Style.text; font.pixelSize: 22; font.weight: Font.DemiBold }
+                                    Text { text: win.weatherCity ? (win.weatherDesc + " • " + win.weatherCity) : win.weatherDesc; color: Style.textDim; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true }
+                                }
+                            }
+                        }
 
-            Rectangle {
-                Layout.fillWidth: true; radius: 16; color: Style.c(Style.surfaceAlt, 0.55)
-                implicitHeight: sliders.implicitHeight + 28
-                ColumnLayout {
-                    id: sliders; anchors.fill: parent; anchors.margins: 16; spacing: 14
-                    SliderRow { icon: "󰕾"; label: "Volume"; value: win.sink && win.sink.audio ? win.sink.audio.volume : 0
-                        onMoved: function(v){ if (win.sink && win.sink.audio) win.sink.audio.volume = v } }
-                    SliderRow { icon: "󰃠"; label: "Brightness"; value: win.brightness/100
-                        onMoved: function(v){ win.brightness = Math.round(v*100); cmd.command=["sh","-c","brightnessctl set "+win.brightness+"%"]; cmd.running=true } }
-                }
-            }
+                        Rectangle { Layout.fillWidth: true; height: 1; color: Style.c(Style.outline, 0.1) }
 
-            Rectangle {
-                Layout.fillWidth: true; Layout.preferredHeight: 160; radius: 16
-                color: Style.c(Style.surfaceAlt, 0.45)
-                border.color: Style.c(Style.outline, 0.1)
-                ColumnLayout {
-                    anchors.fill: parent; anchors.margins: 14; spacing: 8
-                    RowLayout { Layout.fillWidth: true
-                        Text { text: "Now Playing"; color: Style.textDim; font.pixelSize: 11; font.weight: Font.DemiBold; Layout.fillWidth: true }
-                        Text { visible: !!win.player; text: win.player ? (win.player.identity || "") : ""; color: Style.textDim; font.pixelSize: 10 }
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: win.player ? (win.player.trackTitle || "Unknown track") : "Nothing playing"
-                        color: Style.text; font.pixelSize: 14; font.weight: Font.Medium; elide: Text.ElideRight
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: win.player ? ((win.player.trackArtist||"") + (win.player.trackAlbum ? " • " + win.player.trackAlbum : "")) : "Play media to see controls here"
-                        color: Style.textDim; font.pixelSize: 12; elide: Text.ElideRight
-                    }
-                    Item { Layout.fillHeight: true }
-                    RowLayout { Layout.alignment: Qt.AlignHCenter; spacing: 14
-                        MediaBtn { label: "󰒮"; onClicked: if (win.player) win.player.previous() }
-                        MediaBtn { label: win.player && win.player.playbackState === MprisPlaybackState.Playing ? "󰏤" : "󰐊"; accent: true; onClicked: if (win.player) win.player.togglePlaying() }
-                        MediaBtn { label: "󰒭"; onClicked: if (win.player) win.player.next() }
+                        GridLayout {
+                            columns: 7; columnSpacing: 4; rowSpacing: 4; Layout.fillWidth: true
+                            Repeater { model: ["M","T","W","T","F","S","S"]; delegate: Text { required property var modelData; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: modelData; color: Style.textDim; font.pixelSize: 10 } }
+                            Repeater {
+                                model: 42
+                                delegate: Rectangle {
+                                    required property int index
+                                    Layout.fillWidth: true; Layout.preferredHeight: 24; radius: 8
+                                    property var cell: {
+                                        var d = new Date(); var f = new Date(d.getFullYear(), d.getMonth(), 1);
+                                        var off = (f.getDay() + 6) % 7; var n = index - off + 1;
+                                        var dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+                                        return { day: n, inMonth: n >= 1 && n <= dim, today: n === d.getDate() }
+                                    }
+                                    color: cell.inMonth && cell.today ? Style.c(Style.accent, 0.22) : "transparent"
+                                    opacity: cell.inMonth ? 1 : 0
+                                    Text { anchors.centerIn: parent; text: cell.inMonth ? cell.day : ""; color: cell.today ? Style.accent : Style.textDim; font.pixelSize: 10; font.weight: cell.today ? Font.DemiBold : Font.Normal }
+                                }
+                            }
+                        }
+                        Item { Layout.fillHeight: true }
                     }
                 }
-            }
 
-            Rectangle {
-                Layout.fillWidth: true; Layout.fillHeight: true; radius: 16
-                color: Style.c(Style.surfaceAlt, 0.35)
-                border.color: Style.c(Style.outline, 0.08)
-                RowLayout {
-                    anchors.fill: parent; anchors.margins: 14; spacing: 12
-                    Rectangle { width: 52; height: 52; radius: 16; color: Style.c(Style.accent, 0.16)
-                        Text { anchors.centerIn: parent; text: "󰃭"; color: Style.accent; font.pixelSize: 24 } }
-                    ColumnLayout { Layout.fillWidth: true; spacing: 2
-                        Text { text: Qt.formatDateTime(new Date(), "dddd"); color: Style.text; font.pixelSize: 14; font.weight: Font.Medium }
-                        Text { text: Qt.formatDateTime(new Date(), "d MMMM yyyy"); color: Style.textDim; font.pixelSize: 12 }
-                        Text { text: "StylishShell is ready"; color: Style.textDim; font.pixelSize: 11 }
+                // Middle: media
+                Rectangle {
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                    radius: 22; color: Style.c(Style.surfaceAlt, 0.45); border.color: Style.c(Style.outline, 0.08)
+                    ColumnLayout {
+                        anchors.fill: parent; anchors.margins: 18; spacing: 12
+                        Text { text: "Now Playing"; color: Style.textDim; font.pixelSize: 11; font.weight: Font.DemiBold }
+
+                        Rectangle {
+                            Layout.fillWidth: true; Layout.fillHeight: true
+                            radius: 18; color: Style.c(Style.surfaceHigh, 0.3)
+                            ColumnLayout {
+                                anchors.fill: parent; anchors.margins: 20; spacing: 8
+                                Rectangle {
+                                    Layout.alignment: Qt.AlignHCenter
+                                    width: 96; height: 96; radius: 24
+                                    color: Style.c(Style.accent, 0.14)
+                                    Text { anchors.centerIn: parent; text: "󰝚"; color: Style.accent; font.pixelSize: 42 }
+                                }
+                                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: win.player ? (win.player.trackTitle || "Unknown track") : "Nothing playing"; color: Style.text; font.pixelSize: 18; font.weight: Font.DemiBold; elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap }
+                                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: win.player ? (win.player.trackArtist || "") : "Play something to see it here"; color: Style.textDim; font.pixelSize: 12; elide: Text.ElideRight }
+                                Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; visible: win.player && (win.player.trackAlbum||"") !== ""; text: win.player ? (win.player.trackAlbum || "") : ""; color: Style.c(Style.textDim,0.7); font.pixelSize: 11; elide: Text.ElideRight }
+                                Item { Layout.fillHeight: true }
+                                RowLayout { Layout.alignment: Qt.AlignHCenter; spacing: 12
+                                    MediaBtn { icon: "󰒮"; onClicked: if (win.player) win.player.previous() }
+                                    MediaBtn { icon: win.player && win.player.playbackState === MprisPlaybackState.Playing ? "󰏤" : "󰐊"; accent: true; big: true; onClicked: if (win.player) win.player.togglePlaying() }
+                                    MediaBtn { icon: "󰒭"; onClicked: if (win.player) win.player.next() }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Right: quick actions / info
+                Rectangle {
+                    Layout.preferredWidth: 230; Layout.fillHeight: true
+                    radius: 22; color: Style.c(Style.surfaceAlt, 0.45); border.color: Style.c(Style.outline, 0.08)
+                    ColumnLayout {
+                        anchors.fill: parent; anchors.margins: 18; spacing: 10
+                        Text { text: "Quick Actions"; color: Style.textDim; font.pixelSize: 11; font.weight: Font.DemiBold }
+                        Action { icon: "󰸉"; label: "Wallpapers"; onClick: function(){ Config.dashboardOpen=false; Config.wallpaperOpen=true } }
+                        Action { icon: "󰒓"; label: "Settings"; onClick: function(){ Config.dashboardOpen=false; Config.settingsOpen=true } }
+                        Action { icon: "󰄀"; label: "Screenshot area"; cmdline: "grim -g \"$(slurp)\" - | wl-copy" }
+                        Action { icon: "󰐥"; label: "Power menu"; onClick: function(){ Config.dashboardOpen=false; Config.powerOpen=true } }
+                        Item { Layout.fillHeight: true }
+                        Rectangle {
+                            Layout.fillWidth: true; implicitHeight: 60; radius: 14
+                            color: Style.c(Style.surfaceHigh, 0.28)
+                            ColumnLayout { anchors.fill: parent; anchors.margins: 12; spacing: 2
+                                Text { text: win.weatherCity ? "Weather for " + win.weatherCity : "No city set"; color: Style.text; font.pixelSize: 12; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
+                                Text { text: win.weatherCity ? "Updates every 30 min" : "Open Settings → Dashboard"; color: Style.textDim; font.pixelSize: 10; elide: Text.ElideRight; Layout.fillWidth: true }
+                            }
+                        }
                     }
                 }
             }
         }
     }
 
-    component QuickTile: Rectangle {
-        id: t
-        property string label; property string sub: ""; property string icon; property bool active: false
-        signal clicked()
-        Layout.fillWidth: true; height: 64; radius: 16
-        color: ma.containsMouse ? Style.c(Style.accent, active ? 0.24 : 0.14) : Style.c(active ? Style.accent : Style.surfaceAlt, active ? 0.18 : 0.55)
-        border.color: active ? Style.c(Style.accent, 0.28) : Style.c(Style.outline, 0.08)
-        RowLayout {
-            anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 12
-            Rectangle { width: 34; height: 34; radius: 12; color: Style.c(active ? Style.accent : Style.surfaceHigh, active ? 0.22 : 0.7)
-                Text { anchors.centerIn: parent; text: t.icon; color: t.active ? Style.accent : Style.text; font.pixelSize: 16 } }
-            ColumnLayout { Layout.fillWidth: true; spacing: 0
-                Text { text: t.label; color: Style.text; font.pixelSize: 12; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
-                Text { text: t.sub; color: Style.textDim; font.pixelSize: 10; elide: Text.ElideRight; Layout.fillWidth: true }
-            }
-        }
-        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: t.clicked() }
-        Behavior on color { ColorAnimation { duration: Style.animFast } }
-    }
-    component SliderRow: ColumnLayout {
-        id: sr; property string icon; property string label; property real value; signal moved(real v)
-        Layout.fillWidth: true; spacing: 6
-        RowLayout { Layout.fillWidth: true
-            Text { text: sr.icon; color: Style.textDim; font.pixelSize: 14 }
-            Text { text: sr.label; color: Style.text; font.pixelSize: 12; font.weight: Font.Medium; Layout.fillWidth: true }
-            Text { text: Math.round(sr.value*100) + "%"; color: Style.textDim; font.pixelSize: 11 }
-        }
-        Slider {
-            Layout.fillWidth: true; from: 0; to: 1; value: sr.value
-            onMoved: sr.moved(value)
-            background: Rectangle {
-                x: parent.leftPadding; y: parent.topPadding + parent.availableHeight/2 - 4
-                width: parent.availableWidth; height: 8; radius: 4; color: Style.c(Style.surfaceHigh, 0.85)
-                Rectangle { width: parent.parent.visualPosition * parent.width; height: parent.height; radius: 4
-                    gradient: Gradient { orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Style.accent } GradientStop { position: 1; color: Style.accentAlt } } }
-            }
-            handle: Rectangle { x: parent.leftPadding + parent.visualPosition * (parent.availableWidth - width); y: parent.topPadding + parent.availableHeight/2 - height/2; width: 18; height: 18; radius: 9; color: Style.text; border.color: Style.c(Style.surface,0.8); border.width: 3 }
-        }
-    }
     component MediaBtn: Rectangle {
-        id: mb; property string label; property bool accent: false; signal clicked()
-        width: accent ? 46 : 38; height: accent ? 46 : 38; radius: accent ? 23 : 19
-        color: ma.containsMouse ? Style.c(Style.accent, 0.22) : (accent ? Style.c(Style.accent, 0.16) : Style.c(Style.surfaceHigh, 0.7))
-        border.color: accent ? Style.c(Style.accent, 0.25) : "transparent"
-        Text { anchors.centerIn: parent; text: mb.label; color: mb.accent ? Style.accent : Style.text; font.pixelSize: accent ? 20 : 16 }
-        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: mb.clicked() }
-        Behavior on color { ColorAnimation { duration: Style.animFast } }
+        id: mb; property string icon; property bool accent: false; property bool big: false; signal clicked()
+        width: big ? 52 : 40; height: big ? 52 : 40; radius: width/2
+        color: mbMa.containsMouse ? Style.c(Style.accent, 0.22) : (accent ? Style.c(Style.accent, 0.16) : Style.c(Style.surfaceHigh, 0.45))
+        Text { anchors.centerIn: parent; text: mb.icon; color: mb.accent ? Style.accent : Style.text; font.pixelSize: mb.big ? 22 : 16 }
+        MouseArea { id: mbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: mb.clicked() }
+    }
+    component Action: Rectangle {
+        id: a; property string icon; property string label; property string cmdline: ""; property var onClick: null
+        Layout.fillWidth: true; height: 40; radius: 12
+        color: ma.containsMouse ? Style.c(Style.surfaceHigh, 0.45) : Style.c(Style.surfaceHigh, 0.18)
+        RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
+            Text { text: a.icon; color: Style.accent; font.pixelSize: 14 }
+            Text { text: a.label; color: Style.text; font.pixelSize: 12; Layout.fillWidth: true }
+        }
+        Process { id: ap }
+        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (a.onClick) { a.onClick(); return } if (a.cmdline !== "") { ap.command = ["sh","-c",a.cmdline]; ap.running = true } } }
     }
 }

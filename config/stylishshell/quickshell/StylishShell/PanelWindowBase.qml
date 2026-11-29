@@ -9,8 +9,10 @@ PanelWindow {
     property string ns: "stylish-panel"
     color: "transparent"
     visible: show || anim > 0.01
+    exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: ns
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: show ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    property int kbdFocus: show ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: kbdFocus
     Behavior on anim { NumberAnimation { duration: Style.anim; easing.type: Easing.OutCubic } }
 }

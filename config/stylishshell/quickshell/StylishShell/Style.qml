@@ -23,15 +23,16 @@ Singleton {
     property string outline: "#31394f"
     property string shadow: "#000000"
 
-    property real radius: 20
-    property real radiusSm: 12
-    property real radiusXs: 8
-    property int animFast: 140
-    property int anim: 220
-    property int animSlow: 360
-    property string font: "Inter"
-    property real barAlpha: 0.82
-    property real panelAlpha: 0.94
+    property real radius: Config.get("theme.radius", 20)
+    property real radiusSm: Math.max(8, radius - 8)
+    property real radiusXs: Math.max(6, radius - 12)
+    readonly property real animScale: Config.get("theme.animScale", 1.0)
+    property int animFast: Math.round(140 * animScale)
+    property int anim: Math.round(220 * animScale)
+    property int animSlow: Math.round(360 * animScale)
+    property string font: Config.get("theme.font", "Inter")
+    property real barAlpha: Config.get("theme.barAlpha", 0.90)
+    property real panelAlpha: Config.get("theme.panelAlpha", 0.96)
 
     function c(hex, a) {
         var h = String(hex).replace("#","")

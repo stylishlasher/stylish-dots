@@ -9,39 +9,66 @@ PanelWindowBase {
     id: win
     property var screen
     property string query: ""
+    property string mode: Config.launcherMode || "apps"
     property var allApps: []
+    property var clipItems: []
+    property var emojiItems: []
     property var filtered: []
     screen: win.screen
     ns: "stylish-launcher"
     show: Config.launcherOpen
     anchors { top: true; bottom: true; left: true; right: true }
 
-    function refresh() { appsProc.running = true }
+    function refreshApps() { appsProc.running = true }
+    function refreshClip() { clipProc.command = ["bash","-c","cliphist list 2>/dev/null | head -60"]; clipProc.running = true }
+    function refreshEmoji() {
+        var list = ["😀 grin","😂 joy","🤣 rofl","😊 smile","😍 heart eyes","🥰 love","😎 cool","🤔 think","😅 sweat","😭 cry","😡 angry","👍 thumbs up","👎 thumbs down","🙏 pray","👏 clap","🔥 fire","✨ sparkles","💯 hundred","🎉 party","❤️ heart","💔 broken heart","✅ check","❌ cross","⚡ zap","⭐ star","🚀 rocket","💡 idea","🎵 music","📌 pin","🐛 bug","💻 laptop","📁 folder","🔒 lock","🔑 key","☕ coffee","🍕 pizza","🧠 brain","👀 eyes","💀 skull","🤝 handshake","🫡 salute","🫠 melt","😴 sleep","🤷 shrug","🫂 hug","🌙 moon","☀️ sun","🌈 rainbow","💤 zzz","📝 memo"];
+        emojiItems = list.map(function(s){ var i=s.indexOf(" "); return {name:s.slice(i+1), emoji:s.slice(0,i), text:s.slice(0,i)+" "+s.slice(i+1)} });
+    }
     function iconSrc(icon) {
         if (!icon) return ""
-        if (icon.indexOf("/") === 0) return "file://" + icon
-        var p = Quickshell.iconPath(icon, true)
-        return p ? ("file://" + p) : ""
+        var s = String(icon)
+        if (s.indexOf("file://") === 0) return s
+        if (s.indexOf("/") === 0) return "file://" + s
+        var p = Quickshell.iconPath(s, true)
+        if (p) return p.indexOf("/") === 0 ? "file://" + p : p
+        p = Quickshell.iconPath(s, false)
+        if (p) return p.indexOf("/") === 0 ? "file://" + p : p
+        return ""
     }
     function applyFilter() {
         var q = query.toLowerCase().trim()
+        var src = mode === "apps" ? allApps : (mode === "clipboard" ? clipItems : emojiItems)
         var out = []
-        for (var i = 0; i < allApps.length; i++) {
-            var a = allApps[i]
-            var hay = (a.name + " " + (a.comment||"") + " " + (a.keywords||"") + " " + (a.exec||"")).toLowerCase()
+        for (var i = 0; i < src.length; i++) {
+            var a = src[i]
+            var hay = mode === "apps"
+                ? (a.name + " " + (a.comment||"") + " " + (a.keywords||"") + " " + (a.exec||"")).toLowerCase()
+                : (mode === "clipboard" ? String(a.text||"").toLowerCase() : String(a.text||"").toLowerCase())
             if (!q || hay.indexOf(q) !== -1) out.push(a)
         }
-        filtered = out.slice(0, 50)
+        filtered = out.slice(0, 60)
     }
     onQueryChanged: applyFilter()
-    onShowChanged: { if (show) { query = ""; refresh(); search.forceActiveFocus() } }
+    onModeChanged: { query = ""; applyFilter(); if (mode === "clipboard") refreshClip(); if (mode === "emoji") refreshEmoji() }
+    onShowChanged: {
+        if (show) {
+            mode = Config.launcherMode || "apps"
+            if (mode === "apps") refreshApps()
+            if (mode === "clipboard") refreshClip()
+            if (mode === "emoji") refreshEmoji()
+            query = ""; applyFilter(); search.forceActiveFocus()
+        }
+    }
+    Connections { target: Config; function onLauncherModeChanged() { if (win.show) { win.mode = Config.launcherMode || "apps"; win.query=""; win.applyFilter(); if (win.mode==="clipboard") win.refreshClip(); if (win.mode==="emoji") win.refreshEmoji(); search.forceActiveFocus() } } }
 
     Process {
         id: appsProc
         command: ["python3", "-c", `
 import json,glob,os,configparser
 apps=[]; seen=set()
-dirs=['/usr/share/applications', '/usr/local/share/applications', os.path.expanduser('~/.local/share/applications')]
+home=os.path.expanduser('~')
+dirs=['/usr/share/applications','/usr/local/share/applications','/var/lib/flatpak/exports/share/applications',home+'/.local/share/applications',home+'/.local/share/flatpak/exports/share/applications']
 for d in dirs:
     for f in glob.glob(os.path.join(d,'*.desktop')):
         try:
@@ -68,6 +95,16 @@ print(json.dumps(apps))
             }
         }
     }
+    Process {
+        id: clipProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var lines = String(text || "").split("\n").filter(function(l){ return l.trim().length > 0 })
+                win.clipItems = lines.map(function(l){ var m=l.match(/^(\S+)\s+(.*)$/); return {id:m?m[1]:l, text:m?m[2]:l} })
+                if (win.mode === "clipboard") win.applyFilter()
+            }
+        }
+    }
     Process { id: launchProc }
     function launchApp(app) {
         var cmd = String(app.exec || "").replace(/%[fFuUdDnNickvm]/g, "").trim()
@@ -77,12 +114,26 @@ print(json.dumps(apps))
         launchProc.running = true
         Config.launcherOpen = false
     }
+    function pickItem(item) {
+        if (mode === "apps") return launchApp(item)
+        if (mode === "clipboard") {
+            launchProc.command = ["bash","-c","cliphist decode " + String(item.id).replace(/[^0-9]/g,"") + " | wl-copy"]
+            launchProc.running = true
+            Config.launcherOpen = false
+            return
+        }
+        if (mode === "emoji") {
+            launchProc.command = ["bash","-c","printf %s " + JSON.stringify(item.emoji) + " | wl-copy"]
+            launchProc.running = true
+            Config.launcherOpen = false
+        }
+    }
 
     Rectangle { anchors.fill: parent; color: Style.c("#000000", 0.30 * win.anim); MouseArea { anchors.fill: parent; onClicked: Config.launcherOpen = false } }
 
     Rectangle {
-        width: Math.min(760, parent.width - 80)
-        height: Math.min(600, parent.height - 100)
+        width: Math.min(860, parent.width - 60)
+        height: Math.min(680, parent.height - 80)
         anchors.centerIn: parent
         radius: Style.radius + 8
         color: Style.c(Style.surface, Style.panelAlpha)
@@ -90,17 +141,28 @@ print(json.dumps(apps))
         border.width: 1
         opacity: win.anim
         scale: 0.965 + 0.035 * win.anim
+        MouseArea { anchors.fill: parent }
 
         ColumnLayout {
-            anchors.fill: parent; anchors.margins: 24; spacing: 16
+            anchors.fill: parent; anchors.margins: 24; spacing: 14
             RowLayout {
-                Layout.fillWidth: true; spacing: 12
-                Rectangle { width: 40; height: 40; radius: 12; color: Style.c(Style.accent, 0.16)
-                    Text { anchors.centerIn: parent; text: "󰀻"; font.pixelSize: 22; color: Style.accent } }
-                ColumnLayout { Layout.fillWidth: true; spacing: 0
-                    Text { text: "Launcher"; color: Style.text; font.pixelSize: 24; font.weight: Font.DemiBold }
-                    Text { text: "Apps, commands, quick actions"; color: Style.textDim; font.pixelSize: 12 }
+                Layout.fillWidth: true; spacing: 8
+                Repeater {
+                    model: [{id:"apps",l:"Apps",i:"󰀻"},{id:"clipboard",l:"Clipboard",i:"󰅌"},{id:"emoji",l:"Emoji",i:"󰞅"}]
+                    delegate: Rectangle {
+                        required property var modelData
+                        property bool active: win.mode === modelData.id
+                        width: tabRow.implicitWidth + 24; height: 34; radius: 10
+                        color: active ? Style.c(Style.accent, 0.18) : (tabMa.containsMouse ? Style.c(Style.surfaceHigh,0.6) : "transparent")
+                        border.color: active ? Style.c(Style.accent,0.25) : "transparent"
+                        Row { id: tabRow; anchors.centerIn: parent; spacing: 6
+                            Text { text: modelData.i; color: active ? Style.accent : Style.textDim; font.pixelSize: 13 }
+                            Text { text: modelData.l; color: active ? Style.text : Style.textDim; font.pixelSize: 12; font.weight: Font.Medium }
+                        }
+                        MouseArea { id: tabMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { Config.launcherMode = modelData.id; win.mode = modelData.id } }
+                    }
                 }
+                Item { Layout.fillWidth: true }
                 Text { text: filtered.length; color: Style.textDim; font.pixelSize: 12 }
             }
 
@@ -116,7 +178,7 @@ print(json.dumps(apps))
                         id: search
                         Layout.fillWidth: true
                         background: null; color: Style.text
-                        placeholderText: "Search apps or type a command..."
+                        placeholderText: win.mode === "apps" ? "Search apps or type a command..." : (win.mode === "clipboard" ? "Search clipboard..." : "Search emoji...")
                         placeholderTextColor: Style.textDim
                         font.pixelSize: 15
                         text: win.query
@@ -125,8 +187,8 @@ print(json.dumps(apps))
                         Keys.onDownPressed: appList.incrementCurrentIndex()
                         Keys.onUpPressed: appList.decrementCurrentIndex()
                         Keys.onReturnPressed: {
-                            if (appList.currentItem && appList.currentItem.appData) win.launchApp(appList.currentItem.appData)
-                            else if (text.trim()) { launchProc.command = ["sh","-c",text.trim()]; launchProc.running=true; Config.launcherOpen=false }
+                            if (appList.currentItem && appList.currentItem.appData) win.pickItem(appList.currentItem.appData)
+                            else if (win.mode === "apps" && text.trim()) { launchProc.command = ["sh","-c",text.trim()]; launchProc.running=true; Config.launcherOpen=false }
                         }
                     }
                     Rectangle { visible: search.text.length > 0; width: 22; height: 22; radius: 11; color: Style.c(Style.surfaceHigh,0.8)
@@ -145,32 +207,35 @@ print(json.dumps(apps))
                     required property var modelData
                     required property int index
                     property var appData: modelData
-                    width: ListView.view.width; height: 58; radius: 14
+                    width: ListView.view.width; height: win.mode === "emoji" ? 48 : 58; radius: 14
                     color: ListView.isCurrentItem || ma.containsMouse ? Style.c(Style.accent, 0.14) : Style.c(Style.surfaceAlt, 0.35)
                     border.color: ListView.isCurrentItem ? Style.c(Style.accent, 0.30) : "transparent"
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 14; spacing: 12
                         Rectangle {
+                            visible: win.mode !== "clipboard"
                             width: 38; height: 38; radius: 12; color: Style.c(Style.surfaceHigh, 0.7)
                             Image {
                                 anchors.centerIn: parent; width: 28; height: 28
-                                source: win.iconSrc(modelData.icon)
+                                source: win.mode === "apps" ? win.iconSrc(modelData.icon) : ""
                                 sourceSize.width: 64; sourceSize.height: 64
                                 fillMode: Image.PreserveAspectFit; smooth: true; asynchronous: true
-                                visible: status === Image.Ready
+                                visible: win.mode === "apps" && status === Image.Ready
                             }
-                            Text { anchors.centerIn: parent; visible: !parent.children[0].visible; text: (modelData.name||"?")[0].toUpperCase(); color: Style.accent; font.bold: true; font.pixelSize: 16 }
+                            Text { anchors.centerIn: parent; visible: win.mode === "emoji" || (win.mode === "apps" && !parent.children[0].visible)
+                                text: win.mode === "emoji" ? (modelData.emoji||"") : (modelData.name||"?")[0].toUpperCase()
+                                color: win.mode === "emoji" ? Style.text : Style.accent; font.bold: win.mode !== "emoji"; font.pixelSize: win.mode === "emoji" ? 22 : 16 }
                         }
                         ColumnLayout { Layout.fillWidth: true; spacing: 1
-                            Text { text: modelData.name; color: Style.text; font.pixelSize: 14; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
-                            Text { text: modelData.comment || modelData.exec; color: Style.textDim; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true; maximumLineCount: 1 }
+                            Text { text: win.mode === "apps" ? modelData.name : (win.mode === "clipboard" ? (modelData.text||"") : (modelData.name||"")); color: Style.text; font.pixelSize: 14; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true; maximumLineCount: 1 }
+                            Text { visible: win.mode !== "emoji"; text: win.mode === "apps" ? (modelData.comment || modelData.exec) : "Clipboard item"; color: Style.textDim; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true; maximumLineCount: 1 }
                         }
                         Rectangle { visible: row.ListView.isCurrentItem; width: 44; height: 24; radius: 8; color: Style.c(Style.accent,0.18)
                             Text { anchors.centerIn: parent; text: "Enter"; color: Style.accent; font.pixelSize: 10; font.weight: Font.Medium } }
                     }
-                    MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onEntered: appList.currentIndex = index; onClicked: win.launchApp(modelData) }
+                    MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onEntered: appList.currentIndex = index; onClicked: win.pickItem(modelData) }
                 }
-                Text { anchors.centerIn: parent; visible: !appList.count; text: win.query ? "No match — press Enter to run as command" : "Loading apps..."; color: Style.textDim }
+                Text { anchors.centerIn: parent; visible: !appList.count; text: win.mode === "apps" ? (win.query ? "No match — press Enter to run as command" : "Loading apps...") : "No results"; color: Style.textDim }
             }
         }
     }
