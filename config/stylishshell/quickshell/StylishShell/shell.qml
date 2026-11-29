@@ -99,7 +99,7 @@ ShellRoot {
 
                 Loader { active: Config.launcherOpen; sourceComponent: launcherComp; onLoaded: item.screen = modelData }
                 Loader { active: Config.settingsOpen; sourceComponent: settingsComp; onLoaded: item.screen = modelData }
-                NotificationCenter { screen: modelData; notifServer: notifServer }
+                Loader { active: Config.notificationsOpen; sourceComponent: notifComp; onLoaded: { item.screen = modelData; item.notifServer = notifServer } }
                 Loader { active: Config.wallpaperOpen; sourceComponent: wallpaperComp; onLoaded: item.screen = modelData }
                 Loader { active: Config.powerOpen; sourceComponent: powerComp; onLoaded: item.screen = modelData }
             }
@@ -169,6 +169,10 @@ ShellRoot {
         }
     }
 
+    Component { id: notifComp
+        NotificationCenter {}
+    }
+
     Component { id: wallpaperComp
         PanelWindow {
             id: win; property var screen; screen: win.screen
@@ -219,3 +223,4 @@ ShellRoot {
         }
     }
 }
+
