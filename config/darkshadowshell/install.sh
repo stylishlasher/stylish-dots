@@ -34,6 +34,11 @@ done
 
 # hypr: always install rice lua files; install full hypr config only when FULL=1 or no hyprland.lua
 mkdir -p "$HOME/.config/hypr"
+HL="$HOME/.config/hypr/hyprland.lua"
+has_other_shell=0
+if [ -f "$HL" ] && grep -Eq "macshell-start|MacShell module|qs -c MacShell" "$HL"; then
+  has_other_shell=1
+fi
 if [ -d "$SRC/config/hypr" ]; then
   for f in "$SRC/config/hypr/"*; do
     [ -e "$f" ] || continue
@@ -41,8 +46,9 @@ if [ -d "$SRC/config/hypr" ]; then
     if [ "$base" = "hyprland.lua" ] || [ "$base" = "hyprland-gui.lua" ] || [ "$base" = "hyprlock.conf" ] || [ "$base" = "hypridle.conf" ]; then
       srcf="$f"
       [ "$base" = "hyprland.lua" ] && [ -f "$SRC/hyprland.lua" ] && srcf="$SRC/hyprland.lua"
-      if [ "$FULL" = "1" ] || [ ! -e "$HOME/.config/hypr/$base" ]; then
+      if [ "$FULL" = "1" ] || [ "${DARKSHADOWSHELL_APPLY_HYPR_PRESET:-0}" = "1" ] || [ ! -e "$HOME/.config/hypr/$base" ] || { [ "$base" = "hyprland.lua" ] && [ "$has_other_shell" = "1" ]; }; then
         cfile "$srcf" "$HOME/.config/hypr/$base" "config/hypr/$base"
+        [ "$base" = "hyprland.lua" ] && [ "$has_other_shell" = "1" ] && echo "replaced: MacShell Hyprland config with DarkShadowShell preset (backup kept)"
       else
         cfile "$srcf" "$HOME/.config/hypr/$base.darkshadowshell-example" "config/hypr/$base.darkshadowshell-example"
         echo "kept existing: ~/.config/hypr/$base (example: $base.darkshadowshell-example)"
