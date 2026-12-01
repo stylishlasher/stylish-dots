@@ -20,7 +20,7 @@
     },
     "appearance": {
         "extraBackgroundTint": true,
-        "fakeScreenRounding": 2,
+        "fakeScreenRounding": 0,
         "fonts": {
             "expressive": "Space Grotesk",
             "iconNerd": "JetBrains Mono NF",
@@ -123,7 +123,7 @@
         "splitRatio": "100",
         "splitSide": "left",
         "thumbnailPath": "",
-        "wallpaperAnimation": "",
+        "wallpaperAnimation": "dissolve",
         "wallpaperPath": "/home/lislash/Изображения/Wallpapers/TMS_3840x2160_PACK (784).jpg",
         "widgets": {
             "blurRadius": 32,
@@ -669,7 +669,7 @@
         "timeout": 1000
     },
     "osk": {
-        "layout": "English",
+        "layout": "Russian",
         "pinnedOnStartup": false
     },
     "overlay": {
@@ -826,7 +826,7 @@
             "soundVolume": 100
         },
         "keepRightSidebarLoaded": true,
-        "leftLastPage": "home",
+        "leftLastPage": "media",
         "leftRememberPage": true,
         "media": {
             "artColors": false,
