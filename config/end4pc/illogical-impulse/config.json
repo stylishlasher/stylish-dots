@@ -428,7 +428,7 @@
         "showBackground": true,
         "showFrame": false,
         "tooltips": {
-            "clickToShow": false,
+            "clickToShow": true,
             "enable": true,
             "style": "default"
         },
