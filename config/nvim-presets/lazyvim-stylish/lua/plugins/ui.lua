@@ -9,7 +9,7 @@ return {
   / __/ / /_ __ __/ (_)___ / /  
  _\ \  / __// // / / /(_-</ _ \ 
 /___/  \__/ \_, /_/_//___/_//_/ 
-            /___/   lazyvim-stylish ]],
+           /___/   lazyvim-stylish ]],
         },
         sections = {
           { section = "header" },
