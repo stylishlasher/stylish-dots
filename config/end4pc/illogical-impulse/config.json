@@ -116,8 +116,7 @@
             "widgetsFactor": 1.2,
             "workspaceZoom": 1
         },
-        "screenList": [
-        ],
+        "screenList": [],
         "showBlur": false,
         "showGrid": true,
         "showSnapLines": true,
@@ -248,8 +247,7 @@
                 "y": 216,
                 "z": 10
             },
-            "menuHidden": [
-            ],
+            "menuHidden": [],
             "notes": {
                 "enable": false,
                 "placementStrategy": "free",
@@ -268,8 +266,7 @@
             "shadow": true,
             "sticker": {
                 "enable": false,
-                "items": [
-                ],
+                "items": [],
                 "outlineColor": "#ffffff",
                 "outlineWidth": 8,
                 "path": "",
@@ -427,8 +424,7 @@
             "style": "filled",
             "swapWarningThreshold": 85
         },
-        "screenList": [
-        ],
+        "screenList": [],
         "showBackground": true,
         "showFrame": false,
         "tooltips": {
@@ -457,14 +453,12 @@
             "fetchInterval": 10,
             "useUSCS": false
         },
-        "widgetStyles": [
-        ],
+        "widgetStyles": [],
         "workspaces": {
             "alwaysShowNumbers": true,
             "indicatorStyle": "dot",
             "monochromeIcons": true,
-            "numberMap": [
-            ],
+            "numberMap": [],
             "showAppIcons": true,
             "showNumberDelay": 300,
             "shown": 10,
@@ -509,8 +503,7 @@
         "hoverToReveal": true,
         "iconSize": 33,
         "iconSpacing": 0,
-        "ignoredAppRegexes": [
-        ],
+        "ignoredAppRegexes": [],
         "magnification": 1.2,
         "magnify": false,
         "monochromeIcons": false,
@@ -542,8 +535,7 @@
             "enable": true
         },
         "autostartApps": {
-            "apps": [
-            ],
+            "apps": [],
             "enable": false
         },
         "decoration": {
@@ -635,8 +627,8 @@
         "night": {
             "automatic": true,
             "colorTemperature": 5000,
-            "from": "19:00",
-            "to": "06:30"
+            "from": "21:00",
+            "to": "07:00"
         }
     },
     "lock": {
@@ -746,8 +738,7 @@
         "savePath": ""
     },
     "search": {
-        "clipboardPins": [
-        ],
+        "clipboardPins": [],
         "clipboardPreviewPopup": false,
         "engineBaseUrl": "https://duckduckgo.com/?q=",
         "excludedSites": [
@@ -784,8 +775,7 @@
         "animationSpeed": 1,
         "borderColor": "layer0Border",
         "borderSize": 1,
-        "collapsedSections": [
-        ],
+        "collapsedSections": [],
         "style": "dashboard"
     },
     "sidebar": {
