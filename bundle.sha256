@@ -659,7 +659,6 @@
 # mode 644 config/end4pc/hypr/custom/scripts/__restore_video_wallpaper.sh
 # mode 644 config/end4pc/hypr/custom/variables.lua
 # mode 644 config/end4pc/hypr/hyprland/keybinds.lua
-# mode 644 config/end4pc/illogical-impulse/config.json
 # mode 644 config/end4pc/install.sh
 # mode 644 config/fastfetch/README.md
 # mode 644 config/fastfetch/presets/default.jsonc
@@ -1269,7 +1268,6 @@
 # mode 755 config/darkshadowshell/quickshell/hyprquickpaper/commands.sh
 # mode 755 config/darkshadowshell/quickshell/rice-desktop/Stats.qml
 # mode 755 config/end4/install.sh
-# mode 755 config/end4pc/hypr/custom/scripts/keybinds-cheatsheet.sh
 # mode 755 config/fish/config.fish
 # mode 755 config/macshell/MacGreeter/list.sh
 # mode 755 config/macshell/MacGreeter/macshell-greeter
@@ -2090,14 +2088,12 @@ bdecef208b63d327049b8ad9ec3a76ecb2830d3c74ac5275f3066b9afb93e6f9  config/end4/il
 e0dd25fc6c5f1bd72208b0e7fe0af9f640d2ec8098498f1b33a2ac5ea73e3d60  config/end4pc/hypr/custom/env.lua
 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  config/end4pc/hypr/custom/execs.lua
 5fdc1383216032d35417202500e1b0d8fb835506a58cb0fd5400b9f0c9282080  config/end4pc/hypr/custom/general.lua
-728aebd342c71a3d380ba393c1f1d87a71adf4c3136e9b713faaf63559d4cd19  config/end4pc/hypr/custom/keybinds.lua
+edea7e0ae66d19079fa6b7ea57b35e395212de043b2e4db01b81c53ccacd51b9  config/end4pc/hypr/custom/keybinds.lua
 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  config/end4pc/hypr/custom/rules.lua
 2cc9894f75c217e8733839369f2bcf60121505a8645ee363956c16230a627909  config/end4pc/hypr/custom/scripts/__restore_video_wallpaper.sh
-f99026b790c9d2d90c014cf815e2617d538831a8a737962d3376258e57bfe20a  config/end4pc/hypr/custom/scripts/keybinds-cheatsheet.sh
 928345e32d56d525b118ce403fd8f51c5060acc273347ae3b4b5dfba60c3ac7d  config/end4pc/hypr/custom/variables.lua
 f3e48b353606baf86b0115c30a2ca3491218ede34a27131557af3c99510702be  config/end4pc/hypr/hyprland/keybinds.lua
-14720e9f55ff930993082dd148cd2e4af6c75f0bd3598209dcf3b02de2469951  config/end4pc/illogical-impulse/config.json
-9cb0897302e1b6580daf14fec04a43544b4d4d679b252c502444ecc5b79ddd71  config/end4pc/install.sh
+eec7f90324f326bf7c170a915e914eb2982a6ae137db04fddca25ffe04459cb3  config/end4pc/install.sh
 7d4dda03739eba587bd3088481f2bd9cc789b1ffd360e57b87ccc61730e9f5ee  config/fastfetch/README.md
 1098b7e1d120b013b584f58a427f951c93deebacc9fd33eb6b40940feb9e485e  config/fastfetch/presets/default.jsonc
 40faafcb2b2bf992bc5187c0d6f7fe30e1328a1ed598947baf5eb8a95475254b  config/fastfetch/presets/micro.jsonc

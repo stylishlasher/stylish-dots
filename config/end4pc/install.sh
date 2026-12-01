@@ -53,9 +53,6 @@ if [ -f "$HOME/.config/hypr/hyprland/keybinds.lua" ]; then
         "$HOME/.config/hypr/hyprland/keybinds.lua" "hypr/hyprland/keybinds.lua"
 fi
 
-copy_file "$SRC/illogical-impulse/config.json" \
-    "$HOME/.config/illogical-impulse/config.json" "illogical-impulse/config.json"
-
 # Make end4-pC the default Quickshell config (upstream + user override).
 vars="$HOME/.config/hypr/hyprland/variables.lua"
 if [ -f "$vars" ]; then
@@ -65,12 +62,6 @@ mkdir -p "$HOME/.config/hypr/custom"
 grep -q 'qsConfig", "end4-pC"' "$HOME/.config/hypr/custom/variables.lua" 2>/dev/null ||
     printf '%s\n' '-- pctrade/end4-pC as the default Quickshell config' \
         'hl.env("qsConfig", "end4-pC")' >> "$HOME/.config/hypr/custom/variables.lua"
-
-# Settings overlay bind from the end4-pC README.
-grep -q 'quickshell:settingsToggle' "$HOME/.config/hypr/custom/keybinds.lua" 2>/dev/null ||
-    printf '%s\n\n' '-- pctrade/end4-pC settings overlay' \
-        'hl.bind("SUPER + escape", hl.dsp.global("quickshell:settingsToggle"), { description = "Shell: Toggle settings" })' \
-        >> "$HOME/.config/hypr/custom/keybinds.lua"
 
 # Replace the regular end-4 shell by default. KEEP_II=1 keeps it as a fallback.
 if [ -d "$HOME/.config/quickshell/ii" ] && [ "${KEEP_II:-0}" != "1" ]; then

@@ -20,10 +20,3 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd(
 hl.bind("CTRL + Print", hl.dsp.exec_cmd(
     "grim -o \"$(hyprctl activeworkspace -j | jq -r '.monitor')\" - | wl-copy && notify-send -a Hyprshot -t 3000 'Screenshot copied' 'Image copied to clipboard'"
 ), { locked = true, non_consuming = true, description = "Screenshot: copy to clipboard" })
--- pctrade/end4-pC settings overlay
-
-hl.bind("SUPER + escape", hl.dsp.global("quickshell:settingsToggle"), { description = "Shell: Toggle settings" })
-
--- pC has no cheatsheetToggle global; keycode works on US and RU layouts
-hl.unbind("SUPER + Slash")
-hl.bind("SUPER + code:61", hl.dsp.exec_cmd("$HOME/.config/hypr/custom/scripts/keybinds-cheatsheet.sh"), { description = "Shell: Keybind cheatsheet" })
