@@ -53,6 +53,26 @@ if [ -f "$HOME/.config/hypr/hyprland/keybinds.lua" ]; then
         "$HOME/.config/hypr/hyprland/keybinds.lua" "hypr/hyprland/keybinds.lua"
 fi
 
+copy_file "$SRC/illogical-impulse/config.json" \
+    "$HOME/.config/illogical-impulse/config.json" "illogical-impulse/config.json"
+
+# Lock wrapper: switch to US before PAM so a Russian layout cannot eat the password.
+if [ -f "$SRC/hypridle.conf" ]; then
+    copy_file "$SRC/hypridle.conf" "$HOME/.config/hypr/hypridle.conf" "hypridle.conf"
+    if pgrep -x hypridle >/dev/null 2>&1; then
+        pkill -x hypridle 2>/dev/null || true
+        sleep 1
+        setsid hypridle >/dev/null 2>&1 < /dev/null &
+    fi
+fi
+
+# pC crash fix for the desktop wallpaper menu (upstream timer/repeater race).
+PC_MENU="$HOME/.config/quickshell/end4-pC/modules/ii/desktopMenu/DesktopMenu.qml"
+if [ -f "$PC_MENU" ] && [ -f "$SRC/patch-desktopmenu.py" ]; then
+    python3 "$SRC/patch-desktopmenu.py" "$PC_MENU" || \
+        echo "warn: desktop menu patch skipped" >&2
+fi
+
 # Make end4-pC the default Quickshell config (upstream + user override).
 vars="$HOME/.config/hypr/hyprland/variables.lua"
 if [ -f "$vars" ]; then
@@ -78,10 +98,11 @@ if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; t
 fi
 
 # Switch the live shell to end4-pC (replaces ii).
-if command -v qs >/dev/null 2>&1 && pgrep -x qs >/dev/null 2>&1; then
+if command -v qs >/dev/null 2>&1 && { pgrep -x qs >/dev/null 2>&1 || pgrep -x quickshell >/dev/null 2>&1; }; then
     export ILLOGICAL_IMPULSE_VIRTUAL_ENV="${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-$HOME/.local/state/quickshell/.venv}"
     echo "restarting Quickshell as end4-pC..."
     pkill -x qs 2>/dev/null || true
+    pkill -x quickshell 2>/dev/null || true
     sleep 1
     setsid qs -c end4-pC >/tmp/qs-end4pc.log 2>&1 < /dev/null &
 fi
