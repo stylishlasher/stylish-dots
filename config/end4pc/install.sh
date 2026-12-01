@@ -46,6 +46,12 @@ copy_dir_merge() {
 
 echo "=== Installing end4-pC overrides from $SRC ==="
 
+# Stop the live shell first: pC rewrites config.json from memory and would
+# clobber the config we are about to install.
+pkill -x qs 2>/dev/null || true
+pkill -x quickshell 2>/dev/null || true
+sleep 1
+
 copy_dir_merge "$SRC/hypr/custom" "$HOME/.config/hypr/custom" "hypr/custom"
 
 if [ -f "$HOME/.config/hypr/hyprland/keybinds.lua" ]; then
@@ -97,10 +103,10 @@ if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; t
     command -v hyprctl >/dev/null 2>&1 && hyprctl reload >/dev/null 2>&1 || true
 fi
 
-# Switch the live shell to end4-pC (replaces ii).
-if command -v qs >/dev/null 2>&1 && { pgrep -x qs >/dev/null 2>&1 || pgrep -x quickshell >/dev/null 2>&1; }; then
+# Switch the live shell to end4-pC (replaces ii). NO_RESTART=1 skips this.
+if command -v qs >/dev/null 2>&1 && [ "${NO_RESTART:-0}" != "1" ]; then
     export ILLOGICAL_IMPULSE_VIRTUAL_ENV="${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-$HOME/.local/state/quickshell/.venv}"
-    echo "restarting Quickshell as end4-pC..."
+    echo "starting Quickshell as end4-pC..."
     pkill -x qs 2>/dev/null || true
     pkill -x quickshell 2>/dev/null || true
     sleep 1
