@@ -33,6 +33,8 @@
 ## Что внутри
 
 - **`config/end4/`** — мой текущий конфиг для end-4/dots-hyprland (illogical-impulse): Hyprland custom overrides, патченный `hyprland/keybinds.lua`, Quickshell `illogical-impulse/config.json`, cursor/GTK/env.
+- **`config/end4pc/`** — тот же конфиг, адаптированный под [pctrade/end4-pC](https://github.com/pctrade/end4-pC): `qsConfig=end4-pC`, `Super+Escape` (settings), готовый `config.json` под схему pC.
+- **`config/glyphrice/`** — профиль [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice) (upstream `install.sh`; в dotfiles-only — `--links`).
 - **`config/macshell/`** — локальный dotfiles-only пакет MacShell (MacShell/MacLock/hypr-macshell/MacGreeter assets). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
 - **`config/darkshadowshell/`** — локальный dotfiles-only пакет DarkShadowShell (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`config/fish/`** — актуальный конфиг fish.
@@ -101,6 +103,8 @@ bash install/install_debian.sh
 |---|---|
 | **Caelestia** | Ставит upstream Caelestia (`caelestia-cli`/`caelestia install` на Arch, best-effort на Debian) и затем применяет локальный оверлей, если он есть в `config/caelestia/`. |
 | **end-4 / illogical-impulse** | Сначала ставит upstream [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland), потом накатывает твой конфиг из `config/end4/`. Перед заменой делает бэкапы затрагиваемых путей. |
+| **end-4 pC** | Upstream end-4 для Hyprland + [pctrade/end4-pC](https://github.com/pctrade/end4-pC) вместо `ii`; конфиг из `config/end4pc/`, `qsConfig=end4-pC`, обычный `ii` удаляется с бэкапом (`KEEP_II=1` оставляет). Quickshell собирается из bundled PKGBUILD end-4. |
+| **Glyph-Rice** | [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice): полный установщик в full-режиме, `install.sh --links` в dotfiles-only; бэкапы делает upstream (`~/.dots-backup-*`). |
 | **MangoWC** | Применяет MangoWC dotfiles из `config/mango/` с бэкапом текущих путей. |
 | **MacShell** | Dotfiles-only профиль: Quickshell MacShell + MacLock из локальной папки `config/macshell/`, автоустановка зависимостей с большим предупреждением; можно отказаться, но shell может не запуститься (Arch/Debian best-effort), бэкапы. Upstream installer/greeter не запускается автоматически. Автор: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
 | **DarkShadowShell** | Dotfiles-only профиль: конфиги/Quickshell/bin из `config/darkshadowshell/`, автоустановка зависимостей, бэкапы. По умолчанию консервативно: существующие `hyprland.lua/kitty/waybar/rofi/swaync/...` не перезаписываются, создаются `.darkshadowshell-example`; полный режим — `DARKSHADOWSHELL_FULL=1`. Автор: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell). |

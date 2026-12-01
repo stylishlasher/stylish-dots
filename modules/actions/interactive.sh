@@ -29,7 +29,9 @@ action_full_interactive() {
         "6|$(t profile_darkshadowshell)" \
         "7|$(t profile_stylishshell)" \
         "8|$(t profile_serpantinum)" \
-        "9|$(t profile_none)" || return 1
+        "9|$(t profile_end4pc)" \
+        "10|$(t profile_glyphrice)" \
+        "11|$(t profile_none)" || return 1
     local profile="$MENU_CHOICE"
     local profile_name="" theme_name="" profile_id=""
     case "$profile" in
@@ -41,9 +43,11 @@ action_full_interactive() {
         6) profile_id=darkshadowshell; profile_name="$(t profile_darkshadowshell)" ;;
         7) profile_id=stylishshell; profile_name="$(t profile_stylishshell)" ;;
         8) profile_id=serpantinum; profile_name="$(t profile_serpantinum)"; theme_name=serpantinum ;;
-        9) profile_name="$(t profile_none)" ;;
+        9) profile_id=end4pc; profile_name="$(t profile_end4pc)"; theme_name=end4 ;;
+        10) profile_id=glyphrice; profile_name="$(t profile_glyphrice)" ;;
+        11) profile_name="$(t profile_none)" ;;
     esac
-    if [[ "$profile" == "9" ]]; then
+    if [[ "$profile" == "11" ]]; then
         menu_select "$(t sddm_theme_select)" \
             "1|$(t profile_caelestia)" \
             "2|$(t profile_end4)" \
@@ -143,7 +147,7 @@ action_full_interactive() {
     [[ -n "$nvim_preset" ]] && echo "  - Neovim: $nvim_preset"
     [[ -n "$ff_preset" ]] && echo "  - Fastfetch: $ff_preset"
     [[ -n "$cursor_theme" ]] && echo "  - $(t cursor_theme): $cursor_theme"
-    [[ "$profile" != "8" ]] && echo "  - $(t overview_profile): $profile_name"
+    [[ "$profile" != "11" ]] && echo "  - $(t overview_profile): $profile_name"
     if [[ "$profile_id" == "macshell" || "$profile_id" == "darkshadowshell" || "$profile_id" == "stylishshell" ]]; then
         echo
         echo -e "${RED}${BOLD}!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!${NC}"
@@ -221,6 +225,8 @@ action_install_dotfiles_only() {
         "5|$(t profile_macshell)" \
         "6|$(t profile_darkshadowshell)" \
         "7|$(t profile_serpantinum)" \
+        "8|$(t profile_end4pc)" \
+        "9|$(t profile_glyphrice)" \
         "0|$(t menu_back)" || return 0
     local profile="$MENU_CHOICE" profile_id=""
     [[ "$profile" == "0" ]] && return 0
@@ -232,6 +238,8 @@ action_install_dotfiles_only() {
         5) profile_id=macshell ;;
         6) profile_id=darkshadowshell ;;
         7) profile_id=serpantinum ;;
+        8) profile_id=end4pc ;;
+        9) profile_id=glyphrice ;;
     esac
 
     menu_select "Neovim config preset" \

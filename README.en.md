@@ -32,6 +32,8 @@ The repository is self-contained: you can apply the configs manually or through 
 ## What's inside
 
 - **`config/end4/`** — my current config for end-4/dots-hyprland (illogical-impulse): custom Hyprland overrides, patched `hyprland/keybinds.lua`, Quickshell `illogical-impulse/config.json`, cursor/GTK/env.
+- **`config/end4pc/`** — the same config adapted for [pctrade/end4-pC](https://github.com/pctrade/end4-pC): `qsConfig=end4-pC`, `Super+Escape` (settings), a `config.json` matching pC's schema.
+- **`config/glyphrice/`** — [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice) profile (upstream `install.sh`; `--links` in dotfiles-only).
 - **`config/fish/`** — the current fish config.
 - **`config/nvim/`** — the active Neovim config (LazyVim, `lazyvim-stylish`).
 - **`config/nvim-presets/`** — Neovim preset choices:
@@ -100,6 +102,8 @@ The **full interactive install** (menu option 1) is a four-step wizard: dotfiles
 |---|---|
 | **Caelestia** | `caelestia-cli` from the AUR + `caelestia install` (Arch only; upstream picks components). |
 | **end-4 / illogical-impulse** | Applies my current config from `end4/` on top of an installed dots-hyprland. |
+| **end-4 pC** | Upstream end-4 for Hyprland + [pctrade/end4-pC](https://github.com/pctrade/end4-pC) instead of `ii`; config from `config/end4pc/`, `qsConfig=end4-pC`, regular `ii` is removed with a backup (`KEEP_II=1` keeps it). Quickshell is built from end-4's bundled PKGBUILD. |
+| **Glyph-Rice** | [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice): full installer in full mode, `install.sh --links` in dotfiles-only; upstream makes its own `~/.dots-backup-*`. |
 | **MangoWC** | Applies MangoWC dotfiles from `config/mango/` with backup. |
 | **MacShell** | Dotfiles-only profile: Quickshell MacShell + MacLock from local `config/macshell/`, auto dependency install with a big warning; you can opt out but shell may not launch (Arch/Debian best-effort), backups. Upstream installer/greeter is not run automatically. Author: [0-ss/MacShell](https://github.com/0-ss/MacShell). |
 | **DarkShadowShell** | Dotfiles-only profile: configs/Quickshell/bin from `config/darkshadowshell/`, auto dependency install, backups. Conservative by default: existing `hyprland.lua/kitty/waybar/rofi/swaync/...` are kept and `.darkshadowshell-example` files are created; full replace with `DARKSHADOWSHELL_FULL=1`. Author: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell). |

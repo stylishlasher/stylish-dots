@@ -9,6 +9,8 @@ dotfiles_profile_name() {
     case "$1" in
         stylish-dots) t profile_stylish ;;
         end-4) t profile_end4 ;;
+        end4pc) t profile_end4pc ;;
+        glyphrice) t profile_glyphrice ;;
         caelestia) t profile_caelestia ;;
         serpantinum) t profile_serpantinum ;;
         mango) t profile_mango ;;
@@ -22,6 +24,8 @@ dotfiles_profile_name() {
 dotfiles_repo_url() {
     case "$1" in
         end-4) echo "https://github.com/end-4/dots-hyprland.git" ;;
+        end4pc) echo "https://github.com/end-4/dots-hyprland.git" ;;
+        glyphrice) echo "https://github.com/Nebelung-cloud/glyph-rice.git" ;;
         caelestia) echo "https://github.com/caelestia-dots/caelestia.git" ;;
         mango) echo "https://github.com/stylishlasher/stylish-dots.git" ;;
         serpantinum) echo "https://github.com/Serpantinum/dots-hyprland.git" ;;
@@ -32,6 +36,8 @@ dotfiles_repo_url() {
 dotfiles_repo_ref() {
     case "$1" in
         end-4) echo "main" ;;
+        end4pc) echo "main" ;;
+        glyphrice) echo "main" ;;
         caelestia) echo "main" ;;
         mango) echo "${REPO_BRANCH:-main}" ;;
         serpantinum) echo "main" ;;
@@ -90,12 +96,42 @@ dotfiles_backup_targets() {
                 "$HOME/.local/bin/stylishshell" \
                 "$HOME/.local/bin/stylishshell-wallpaper" \
                 "$HOME/.local/bin/stylishshell-matugen" ;;
+        end4pc)
+            printf '%s\n' \
+                "$HOME/.config/hypr/custom" \
+                "$HOME/.config/hypr/hyprland" \
+                "$HOME/.config/hypr/hyprland.lua" \
+                "$HOME/.config/hypr/hyprland.conf" \
+                "$HOME/.config/hypr/hypridle.conf" \
+                "$HOME/.config/illogical-impulse/config.json" \
+                "$HOME/.config/quickshell/end4-pC" \
+                "$HOME/.config/quickshell/ii" \
+                "$HOME/.config/environment.d/10-cursor.conf" \
+                "$HOME/.config/gtk-3.0/settings.ini" \
+                "$HOME/.config/gtk-4.0/settings.ini" \
+                "$HOME/.icons/default/index.theme" ;;
+        glyphrice)
+            printf '%s\n' \
+                "$HOME/.config/hypr" \
+                "$HOME/.config/quickshell/glyph" \
+                "$HOME/.config/quickshell/rice" \
+                "$HOME/.config/kitty" \
+                "$HOME/.config/qtengine" \
+                "$HOME/.config/starship.toml" \
+                "$HOME/.config/fastfetch" \
+                "$HOME/.config/btop" \
+                "$HOME/.config/cava" \
+                "$HOME/.config/fish/config.fish" \
+                "$HOME/.config/gtk-3.0/gtk.css" \
+                "$HOME/.config/gtk-4.0/gtk.css" \
+                "$HOME/.local/bin/rice" \
+                "$HOME/.local/share/fonts/glyph" ;;
         *) return 0 ;;
     esac
 }
 
 dotfiles_env_profiles() {
-    printf '%s\n' end-4 caelestia mango stylish-dots serpantinum macshell darkshadowshell stylishshell
+    printf '%s\n' end-4 end4pc glyphrice caelestia mango stylish-dots serpantinum macshell darkshadowshell stylishshell
 }
 
 dotfiles_backup_profile() {
@@ -151,24 +187,81 @@ dotfiles_clone_upstream() {
 ' "$dest"
 }
 
+dotfiles_run_end4_files() {
+    local repo_dir="$1" log="${WORK_DIR:-/tmp}/upstream-end4.log"
+    local installer=""
+    if [[ -f "$repo_dir/setup" ]]; then installer="$repo_dir/setup"
+    elif [[ -f "$repo_dir/install.sh" ]]; then installer="$repo_dir/install.sh"
+    fi
+    if [[ -z "$installer" ]]; then
+        err "$(t dotfiles_upstream_failed end-4) (no setup/install.sh in $repo_dir)"
+        return 1
+    fi
+    chmod +x "$installer" 2>/dev/null || true
+    # Dotfiles/profile install: copy configs only, no pacman/sudo/services.
+    # Multitool already made backups; --skip-backup avoids duplicate prompts/backup tree.
+    local -a cmd=(bash ./setup install-files -f --skip-backup)
+    info "Running: ${cmd[*]} (cwd=$repo_dir)"
+    local rc=0
+    if is_interactive; then
+        set +e
+        (cd "$repo_dir" && "${cmd[@]}") 2>&1 | tee "$log"
+        rc=${PIPESTATUS[0]}
+        set -e
+    else
+        set +e
+        (cd "$repo_dir" && "${cmd[@]}") >"$log" 2>&1
+        rc=$?
+        set -e
+        [[ $rc -eq 0 ]] && tail -n 20 "$log" || tail -n 60 "$log" >&2 || true
+    fi
+    if [[ $rc -ne 0 ]]; then
+        err "$(t dotfiles_upstream_failed end-4) (log: $log, rc=$rc)"
+        tail -n 60 "$log" >&2 || true
+        return 1
+    fi
+    return 0
+}
+
+dotfiles_install_end4pc_shell() {
+    local pcdir="$HOME/.config/quickshell/end4-pC"
+    local tmp="${pcdir}.tmp"
+    info "Installing pctrade/end4-pC Quickshell config..."
+    rm -rf "$tmp"
+    if ! git clone --depth 1 https://github.com/pctrade/end4-pC.git "$tmp" >/dev/null 2>&1; then
+        err "Failed to clone pctrade/end4-pC"
+        return 1
+    fi
+    rm -rf "$pcdir"
+    mv "$tmp" "$pcdir"
+    if [[ "${KEEP_II:-0}" != "1" && -d "$HOME/.config/quickshell/ii" ]]; then
+        local bk="$HOME/.config-backup-end4pc-$(date +%Y%m%d_%H%M%S)"
+        mkdir -p "$bk/quickshell"
+        cp -a "$HOME/.config/quickshell/ii" "$bk/quickshell/ii" 2>/dev/null || true
+        rm -rf "$HOME/.config/quickshell/ii"
+        info "Removed regular end-4 Quickshell config (backup: $bk)"
+    fi
+    ok "end4-pC config installed: $pcdir"
+}
+
 dotfiles_run_upstream_installer() {
-    local profile="$1" repo_dir="$2" log=""
+    local profile="$1" repo_dir="$2" mode="${3:-}" log=""
     log="${WORK_DIR:-/tmp}/upstream-${profile}.log"
     case "$profile" in
         end-4)
-            local installer=""
-            if [[ -f "$repo_dir/setup" ]]; then installer="$repo_dir/setup"
-            elif [[ -f "$repo_dir/install.sh" ]]; then installer="$repo_dir/install.sh"
+            dotfiles_run_end4_files "$repo_dir" || return 1
+            ;;
+        end4pc)
+            dotfiles_run_end4_files "$repo_dir" || return 1
+            dotfiles_install_end4pc_shell || return 1
+            ;;
+        glyphrice)
+            local -a cmd=(bash ./install.sh)
+            if [[ "$mode" == "--dotfiles-only" ]]; then
+                cmd+=(--links)
+            else
+                cmd+=(--with "")
             fi
-            if [[ -z "$installer" ]]; then
-                err "$(t dotfiles_upstream_failed "$profile") (no setup/install.sh in $repo_dir)"
-                return 1
-            fi
-            chmod +x "$installer" 2>/dev/null || true
-            local log="${WORK_DIR:-/tmp}/upstream-end4.log"
-            # Dotfiles/profile install: copy configs only, no pacman/sudo/services.
-            # Multitool already made backups; --skip-backup avoids duplicate prompts/backup tree.
-            local -a cmd=(bash ./setup install-files -f --skip-backup)
             info "Running: ${cmd[*]} (cwd=$repo_dir)"
             local rc=0
             if is_interactive; then
@@ -184,7 +277,7 @@ dotfiles_run_upstream_installer() {
                 [[ $rc -eq 0 ]] && tail -n 20 "$log" || tail -n 60 "$log" >&2 || true
             fi
             if [[ $rc -ne 0 ]]; then
-                err "$(t dotfiles_upstream_failed "$profile") (log: $log, rc=$rc)"
+                err "$(t dotfiles_upstream_failed glyphrice) (log: $log, rc=$rc)"
                 tail -n 60 "$log" >&2 || true
                 return 1
             fi
@@ -426,50 +519,57 @@ dotfiles_install_profile_deps() {
 
 
 dotfiles_ensure_end4_quickshell() {
+    local end4_dir="${1:-}"
     [[ "$PLATFORM" == "arch" ]] || return 0
     pacman -Q illogical-impulse-quickshell-git >/dev/null 2>&1 && return 0
 
-    # end-4 expects its quickshell fork; repo quickshell conflicts/behaves differently.
+    # A manually built/installed fork is fine even without the pacman package.
     if command -v qs >/dev/null 2>&1 && ! pacman -Q quickshell >/dev/null 2>&1; then
         return 0
     fi
 
-    info "end-4 profile needs Quickshell (illogical-impulse-quickshell-git). Trying to restore it..."
-    ensure_sudo || return 1
+    # The AUR package was removed; end-4 ships its own pinned PKGBUILD.
+    local pkgdir="" tmp=""
+    if [[ -n "$end4_dir" && -d "$end4_dir/sdata/dist-arch/illogical-impulse-quickshell-git" ]]; then
+        pkgdir="$end4_dir/sdata/dist-arch/illogical-impulse-quickshell-git"
+    else
+        tmp="$(mktemp -d /tmp/end4-quickshell.XXXXXX)" || return 1
+        if ! git clone --depth 1 https://github.com/end-4/dots-hyprland.git "$tmp/end-4" >/dev/null 2>&1; then
+            warn "Failed to clone end-4 for its bundled Quickshell PKGBUILD"
+            rm -rf "$tmp"; return 1
+        fi
+        pkgdir="$tmp/end-4/sdata/dist-arch/illogical-impulse-quickshell-git"
+    fi
 
-    # Remove repo quickshell if it conflicts with end-4 fork.
+    if [[ ! -f "$pkgdir/PKGBUILD" ]]; then
+        warn "end-4 Quickshell PKGBUILD not found in $pkgdir"
+        [[ -n "$tmp" ]] && rm -rf "$tmp"
+        return 1
+    fi
+
+    info "end-4 needs its pinned Quickshell build; building illogical-impulse-quickshell-git (Qt 6.12)..."
+    ensure_sudo || { [[ -n "$tmp" ]] && rm -rf "$tmp"; return 1; }
+
     if pacman -Q quickshell >/dev/null 2>&1; then
-        warn "Repo quickshell conflicts with end-4; removing it before installing illogical-impulse-quickshell-git."
+        warn "Repo quickshell conflicts with end-4's build; removing it first."
         sudo pacman -Rdd --noconfirm quickshell || warn "Failed to remove repo quickshell; continuing."
     fi
 
-    # Preferred: use available AUR helper.
-    local helper=""
-    if command -v yay >/dev/null 2>&1; then helper="yay"
-    elif command -v paru >/dev/null 2>&1; then helper="paru"
+    # Build in a writable copy: the clone may live in a read-only/reused work dir.
+    local build="$pkgdir"
+    if [[ -n "$end4_dir" ]]; then
+        build="$(mktemp -d /tmp/end4-qs-build.XXXXXX)" || return 1
+        cp -a "$pkgdir/." "$build/" || { rm -rf "$build"; return 1; }
     fi
-    if [[ -n "$helper" ]]; then
-        if "$helper" -S --needed --noconfirm illogical-impulse-quickshell-git; then
-            ok "Installed illogical-impulse-quickshell-git via $helper"
-            return 0
-        fi
-        warn "$helper failed to install illogical-impulse-quickshell-git"
+    local rc=0
+    (cd "$build" && makepkg -Afsi --noconfirm) || rc=$?
+    [[ -n "$tmp" && "$build" == "$pkgdir" ]] || rm -rf "$build"
+    [[ -n "$tmp" ]] && rm -rf "$tmp"
+    if [[ $rc -ne 0 ]]; then
+        warn "Failed to build/install end-4 Quickshell (rc=$rc)"
+        return 1
     fi
-
-    # Fallback: build AUR package manually with makepkg.
-    local tmp aur_dir
-    tmp=$(mktemp -d /tmp/end4-quickshell.XXXXXX) || return 1
-    aur_dir="$tmp/illogical-impulse-quickshell-git"
-    if ! git clone --depth 1 https://aur.archlinux.org/illogical-impulse-quickshell-git.git "$aur_dir"; then
-        warn "Failed to clone AUR: illogical-impulse-quickshell-git"
-        rm -rf "$tmp"; return 1
-    fi
-    if ! (cd "$aur_dir" && makepkg -si --noconfirm --needed); then
-        warn "Failed to build/install illogical-impulse-quickshell-git from AUR"
-        rm -rf "$tmp"; return 1
-    fi
-    rm -rf "$tmp"
-    ok "Installed illogical-impulse-quickshell-git from AUR"
+    ok "Installed illogical-impulse-quickshell-git from end-4's PKGBUILD"
     return 0
 }
 dotfiles_apply_profile_config() {
@@ -477,6 +577,20 @@ dotfiles_apply_profile_config() {
     resolve_configs || return 1
     case "$profile" in
         end-4) apply_end4_config ;;
+        end4pc)
+            if [[ -f "$CONFIGS_DIR/end4pc/install.sh" ]]; then
+                bash "$CONFIGS_DIR/end4pc/install.sh" || return 1
+            else
+                warn "end4-pC config payload not found in $CONFIGS_DIR/end4pc"
+                return 1
+            fi
+            ;;
+        glyphrice)
+            if [[ -f "$CONFIGS_DIR/glyphrice/install.sh" ]]; then
+                bash "$CONFIGS_DIR/glyphrice/install.sh" || return 1
+            fi
+            return 0
+            ;;
         mango) action_apply_mango ;;
         stylish-dots) action_apply_stylish "$NVIM_PRESET" ;;
         caelestia)
@@ -538,7 +652,7 @@ action_install_dotfiles_profile() {
     name="$(dotfiles_profile_name "$profile")"
 
     case "$profile" in
-        stylish-dots|end-4|caelestia|serpantinum|mango|macshell|darkshadowshell|stylishshell) ;;
+        stylish-dots|end-4|end4pc|glyphrice|caelestia|serpantinum|mango|macshell|darkshadowshell|stylishshell) ;;
         *) err "Unknown profile: $profile"; return 1 ;;
     esac
 
@@ -613,16 +727,38 @@ action_install_dotfiles_profile() {
                     err "$(t dotfiles_upstream_failed "$profile")"
                     return 1
                 fi
-                if ! dotfiles_run_upstream_installer "$profile" "$repo_dir"; then
+                if ! dotfiles_run_upstream_installer "$profile" "$repo_dir" "$mode"; then
                     return 1
                 fi
                 if [[ "$profile" == "end-4" ]]; then
                     ok "$(t dotfiles_upstream_installed "$profile")"
-                    dotfiles_ensure_end4_quickshell || warn "Failed to restore end-4 quickshell dependency"
+                    dotfiles_ensure_end4_quickshell "$repo_dir" || warn "Failed to restore end-4 quickshell dependency"
                 fi
                 dotfiles_apply_profile_config "$profile" || warn "$(t dotfiles_upstream_failed "$profile")"
             fi
             [[ "$profile" == "end-4" ]] && dotfiles_end4_post_install_fix || true
+            ;;
+        end4pc)
+            if ! repo_dir="$(dotfiles_clone_upstream end4pc)"; then
+                err "$(t dotfiles_upstream_failed end4pc)"
+                return 1
+            fi
+            if ! dotfiles_run_upstream_installer end4pc "$repo_dir" "$mode"; then
+                return 1
+            fi
+            dotfiles_ensure_end4_quickshell "$repo_dir" || warn "Failed to restore end-4 quickshell dependency"
+            dotfiles_apply_profile_config end4pc || warn "$(t dotfiles_upstream_failed end4pc)"
+            dotfiles_end4_post_install_fix || true
+            ;;
+        glyphrice)
+            if ! repo_dir="$(dotfiles_clone_upstream glyphrice)"; then
+                err "$(t dotfiles_upstream_failed glyphrice)"
+                return 1
+            fi
+            if ! dotfiles_run_upstream_installer glyphrice "$repo_dir" "$mode"; then
+                return 1
+            fi
+            dotfiles_apply_profile_config glyphrice || warn "$(t dotfiles_upstream_failed glyphrice)"
             ;;
     esac
 

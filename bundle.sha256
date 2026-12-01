@@ -651,6 +651,16 @@
 # mode 644 config/end4/hypr/hyprland/keybinds.lua
 # mode 644 config/end4/icons-default/index.theme
 # mode 644 config/end4/illogical-impulse/config.json
+# mode 644 config/end4pc/hypr/custom/env.lua
+# mode 644 config/end4pc/hypr/custom/execs.lua
+# mode 644 config/end4pc/hypr/custom/general.lua
+# mode 644 config/end4pc/hypr/custom/keybinds.lua
+# mode 644 config/end4pc/hypr/custom/rules.lua
+# mode 644 config/end4pc/hypr/custom/scripts/__restore_video_wallpaper.sh
+# mode 644 config/end4pc/hypr/custom/variables.lua
+# mode 644 config/end4pc/hypr/hyprland/keybinds.lua
+# mode 644 config/end4pc/illogical-impulse/config.json
+# mode 644 config/end4pc/install.sh
 # mode 644 config/fastfetch/README.md
 # mode 644 config/fastfetch/presets/default.jsonc
 # mode 644 config/fastfetch/presets/micro.jsonc
@@ -692,6 +702,7 @@
 # mode 644 config/fish/functions/treefetch.fish
 # mode 644 config/foot/foot.ini
 # mode 644 config/fuzzel/fuzzel.ini
+# mode 644 config/glyphrice/install.sh
 # mode 644 config/install.txt
 # mode 644 config/kitty/kitty.conf
 # mode 644 config/macshell/MacGreeter/README.md
@@ -2075,6 +2086,16 @@ f3e48b353606baf86b0115c30a2ca3491218ede34a27131557af3c99510702be  config/end4/hy
 ba23c710b1993cdb60be45739c320bcaa2057de5e1608110978b62a15ccb9eff  config/end4/icons-default/index.theme
 bdecef208b63d327049b8ad9ec3a76ecb2830d3c74ac5275f3066b9afb93e6f9  config/end4/illogical-impulse/config.json
 91356815a8186c0e362f556ae710a52ab6336c67139f25de4fec31715bb12698  config/end4/install.sh
+e0dd25fc6c5f1bd72208b0e7fe0af9f640d2ec8098498f1b33a2ac5ea73e3d60  config/end4pc/hypr/custom/env.lua
+01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  config/end4pc/hypr/custom/execs.lua
+5fdc1383216032d35417202500e1b0d8fb835506a58cb0fd5400b9f0c9282080  config/end4pc/hypr/custom/general.lua
+0f942f8ebcc29e22043a0a053d945029588021f02e48b187890a9420d66a5943  config/end4pc/hypr/custom/keybinds.lua
+01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  config/end4pc/hypr/custom/rules.lua
+2cc9894f75c217e8733839369f2bcf60121505a8645ee363956c16230a627909  config/end4pc/hypr/custom/scripts/__restore_video_wallpaper.sh
+928345e32d56d525b118ce403fd8f51c5060acc273347ae3b4b5dfba60c3ac7d  config/end4pc/hypr/custom/variables.lua
+f3e48b353606baf86b0115c30a2ca3491218ede34a27131557af3c99510702be  config/end4pc/hypr/hyprland/keybinds.lua
+14720e9f55ff930993082dd148cd2e4af6c75f0bd3598209dcf3b02de2469951  config/end4pc/illogical-impulse/config.json
+9cb0897302e1b6580daf14fec04a43544b4d4d679b252c502444ecc5b79ddd71  config/end4pc/install.sh
 7d4dda03739eba587bd3088481f2bd9cc789b1ffd360e57b87ccc61730e9f5ee  config/fastfetch/README.md
 1098b7e1d120b013b584f58a427f951c93deebacc9fd33eb6b40940feb9e485e  config/fastfetch/presets/default.jsonc
 40faafcb2b2bf992bc5187c0d6f7fe30e1328a1ed598947baf5eb8a95475254b  config/fastfetch/presets/micro.jsonc
@@ -2117,6 +2138,7 @@ c4c239b8ad96927aa120061b6d7b940c054b3e96cfaed5389de68534d3e80635  config/fish/fu
 6fe3470fb60a104205f85a9dffc7dcfebd75ce1cac39446e97e29c7df846a09f  config/fish/functions/treefetch.fish
 c6b4f46732f4d16d777e834d62898fb2fd69e6727d1cc2755916c4bcdcc1c9e4  config/foot/foot.ini
 ee60ab2793d7bf5b0717ff7a982745b8bc11927bb04d7493cb762e9ba3d4d648  config/fuzzel/fuzzel.ini
+17cc6c57746c6fd41417e63745262c38c4f3b8b5ccc58a073cf202a31319e593  config/glyphrice/install.sh
 d2de1d7d62159ebda5d7eb339f3783b786f2f179a1b03bde0ff805952b5bc140  config/install.txt
 916d04520c79ece605f1ff73b354fd00ce4833c88c5b2f30ffc64780b69c64e0  config/kitty/kitty.conf
 b465209f886e73b597ed84a5ad18c88a927b4a59223eec37bf0a59ed3aa3428a  config/macshell/MacGreeter/README.md
@@ -2600,12 +2622,12 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
 bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
-3f5181f9ad8318004153dca700105a6908af82b8e2f0b0e07a2f3d16b3145ba7  modules/actions/dotfiles.sh
+dd9f24b2e2168fbd5fb4c21ce9a59742f6fd0fbd861101077228f1542805bded  modules/actions/dotfiles.sh
 24f8a2210b1d45f65922cef8c89b01303364795f425fe2d91a3a4703b67c1ae1  modules/actions/extras.sh
 0127fce50021c9ac2c4e74a774c553a92f9cb57e528cef35f3cdb07735f4684f  modules/actions/fetches.sh
 6199502ce2c86899d79879c106ef3f14964d2052271c632302c6b144b723efee  modules/actions/fish.sh
 12a00f1bbb18efa1639098c6717834154f60773bbf6190c4e2dce4756c57dedd  modules/actions/flatpak.sh
-36d9b9a24a86f106104f1fc0f66abf96a63e992c1b06ff049d250de525cbbc00  modules/actions/interactive.sh
+ac59574587f534c0bdf381b7394abb4e6e77a4c651af1de9d452e0bfce2e3b0e  modules/actions/interactive.sh
 92fa26439b919359162336207042889a40b9f148d3b3e2d0e898bd545cb7964e  modules/actions/media.sh
 d8266ead3ef213f86d13b9ef4469d3b1fe7e09f15ab9dfb72f3192762f17dd3b  modules/actions/neovim.sh
 fbdaf87a4b04d01fb4e47d9fe5a47e8b976a752f78e4e75fd07361974b02ba65  modules/actions/network.sh
@@ -2614,7 +2636,7 @@ cdeb683a9c6b56bb1c8531d79c8ef4aa13c14bbd0d48899a93103c68ad9fbe03  modules/action
 92344e824939915ebca259e6cb5a07486314330ef8c084893a52c03ce783391c  modules/actions/system.sh
 fb6f5d6d9ff74f970f6be74cae37eecaf38bc6f3c42f1619fd17b768a35708a6  modules/actions/uninstall.sh
 410afc4422a6d10581cfb0839b7832ca9ddf30a93ead3fef82982a5f771221bd  modules/lib/common.sh
-7c655b9f41ad5fe84e980b4c044df1ab31b3ca3ce6e828cb8b1e186a0d6b7924  modules/lib/i18n.sh
+1febf441fb6faeb77e8fc4f21bf46681fc7fb3551e1d2304f9539e39a01c1628  modules/lib/i18n.sh
 3a5724db4742bc2416a58f32450217b49327f6de10065f1e1b08281ba379193d  modules/lib/loader.sh
 af6a9ab1a999c18fdd25395c5c7b65a01627ce1e65fb1b412ebe1b17f2a0e370  modules/lib/menu.sh
 815f957dc7bcb9764644aa790090cec679112a66fc86eae10c85bca9b5e61ed4  modules/lib/multitool.sh
