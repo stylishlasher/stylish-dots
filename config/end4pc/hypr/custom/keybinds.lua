@@ -24,3 +24,6 @@ hl.bind("CTRL + Print", hl.dsp.exec_cmd(
 
 hl.bind("SUPER + escape", hl.dsp.global("quickshell:settingsToggle"), { description = "Shell: Toggle settings" })
 
+-- pC has no cheatsheetToggle global; keycode works on US and RU layouts
+hl.unbind("SUPER + Slash")
+hl.bind("SUPER + code:61", hl.dsp.exec_cmd("$HOME/.config/hypr/custom/scripts/keybinds-cheatsheet.sh"), { description = "Shell: Keybind cheatsheet" })
