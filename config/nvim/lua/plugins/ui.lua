@@ -3,6 +3,9 @@ return {
     "folke/snacks.nvim",
     opts = {
       dashboard = {
+        formats = {
+          header = { "%s", align = "left" },
+        },
         preset = {
           header = [[
    ____  __        ___      __  
