@@ -49,8 +49,8 @@
         "transparency": {
             "automatic": true,
             "backgroundTransparency": 0.11,
-            "contentTransparency": 0.57,
-            "enable": false
+            "contentTransparency": 0.569452049436796,
+            "enable": true
         },
         "uiBackground": "themed",
         "wallpaperTheming": {
@@ -116,7 +116,8 @@
             "widgetsFactor": 1.2,
             "workspaceZoom": 1
         },
-        "screenList": [],
+        "screenList": [
+        ],
         "showBlur": false,
         "showGrid": true,
         "showSnapLines": true,
@@ -124,7 +125,7 @@
         "splitSide": "left",
         "thumbnailPath": "",
         "wallpaperAnimation": "dissolve",
-        "wallpaperPath": "/home/lislash/Изображения/Wallpapers/TMS_3840x2160_PACK (784).jpg",
+        "wallpaperPath": "/home/lislash/Изображения/Wallpapers/TMS_3840x2160_PACK (59).jpg",
         "widgets": {
             "blurRadius": 32,
             "blurWidgets": false,
@@ -247,7 +248,8 @@
                 "y": 216,
                 "z": 10
             },
-            "menuHidden": [],
+            "menuHidden": [
+            ],
             "notes": {
                 "enable": false,
                 "placementStrategy": "free",
@@ -266,7 +268,8 @@
             "shadow": true,
             "sticker": {
                 "enable": false,
-                "items": [],
+                "items": [
+                ],
                 "outlineColor": "#ffffff",
                 "outlineWidth": 8,
                 "path": "",
@@ -424,7 +427,8 @@
             "style": "filled",
             "swapWarningThreshold": 85
         },
-        "screenList": [],
+        "screenList": [
+        ],
         "showBackground": true,
         "showFrame": false,
         "tooltips": {
@@ -453,12 +457,14 @@
             "fetchInterval": 10,
             "useUSCS": false
         },
-        "widgetStyles": [],
+        "widgetStyles": [
+        ],
         "workspaces": {
             "alwaysShowNumbers": true,
             "indicatorStyle": "dot",
             "monochromeIcons": true,
-            "numberMap": [],
+            "numberMap": [
+            ],
             "showAppIcons": true,
             "showNumberDelay": 300,
             "shown": 10,
@@ -503,7 +509,8 @@
         "hoverToReveal": true,
         "iconSize": 33,
         "iconSpacing": 0,
-        "ignoredAppRegexes": [],
+        "ignoredAppRegexes": [
+        ],
         "magnification": 1.2,
         "magnify": false,
         "monochromeIcons": false,
@@ -535,7 +542,8 @@
             "enable": true
         },
         "autostartApps": {
-            "apps": [],
+            "apps": [
+            ],
             "enable": false
         },
         "decoration": {
@@ -608,8 +616,8 @@
     "language": {
         "translator": {
             "engine": "auto",
-            "sourceLanguage": "auto",
-            "targetLanguage": "auto"
+            "sourceLanguage": "Русский",
+            "targetLanguage": "English"
         },
         "ui": "auto"
     },
@@ -669,7 +677,7 @@
         "timeout": 1000
     },
     "osk": {
-        "layout": "Russian",
+        "layout": "English",
         "pinnedOnStartup": false
     },
     "overlay": {
@@ -689,7 +697,7 @@
         "orderRightLeft": false,
         "rows": 2,
         "scale": 0.18,
-        "style": "niri"
+        "style": "default"
     },
     "panelFamily": "ii",
     "policies": {
@@ -738,7 +746,8 @@
         "savePath": ""
     },
     "search": {
-        "clipboardPins": [],
+        "clipboardPins": [
+        ],
         "clipboardPreviewPopup": false,
         "engineBaseUrl": "https://duckduckgo.com/?q=",
         "excludedSites": [
@@ -775,8 +784,9 @@
         "animationSpeed": 1,
         "borderColor": "layer0Border",
         "borderSize": 1,
-        "collapsedSections": [],
-        "style": "default"
+        "collapsedSections": [
+        ],
+        "style": "dashboard"
     },
     "sidebar": {
         "ai": {
@@ -826,7 +836,7 @@
             "soundVolume": 100
         },
         "keepRightSidebarLoaded": true,
-        "leftLastPage": "media",
+        "leftLastPage": "home",
         "leftRememberPage": true,
         "media": {
             "artColors": false,
@@ -927,7 +937,7 @@
         "stronglyAdviseUpdateThreshold": 200
     },
     "wallpaperSelector": {
-        "changeInterval": 300000,
+        "changeInterval": 0,
         "closeAfterSelection": true,
         "columns": 4,
         "liveWallpapersPath": "",
