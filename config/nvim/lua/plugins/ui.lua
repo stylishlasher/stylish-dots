@@ -7,11 +7,11 @@ return {
           header = { "%s", align = "left" },
         },
         preset = {
-          header = [[   ____  __        ___      __            Z Z
-  / __/ / /_ __ __/ (_)___ / /        Z Z
- _\ \  / __// // / / /(_-</ _ \     z Z
-/___/  \__/ \_, /_/_//___/_//_/   z
-           /___/   lazyvim-stylish     z Z]],
+          header = [[   ____  __        ___      __                  Z Z Z
+  / __/ / /_ __ __/ (_)___ / /              Z Z Z
+ _\ \  / __// // / / /(_-</ _ \           z Z Z
+/___/  \__/ \_, /_/_//___/_//_/         z Z
+           /___/   lazyvim-stylish   z Z z]],
         },
         sections = {
           { section = "header" },
