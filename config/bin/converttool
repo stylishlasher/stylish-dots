@@ -112,6 +112,8 @@ def ffmpeg_video_cmd(src: Path, dst: Path, args: argparse.Namespace) -> list[str
             cmd += ["-c:v", args.video_codec]
         if args.audio_codec:
             cmd += ["-c:a", args.audio_codec]
+        if args.audio_bitrate:
+            cmd += ["-b:a", args.audio_bitrate]
         if args.quality:
             # generic CRF-ish for common encoders; ignored where irrelevant
             cmd += ["-crf", str(args.quality)]
@@ -151,7 +153,16 @@ def convert_one(src: Path, dst: Path, args: argparse.Namespace) -> bool:
     s = norm_ext(src.suffix)
     d = norm_ext(dst.suffix)
 
-    if s == d:
+    # Same extension: a plain copy is only correct when the caller did not
+    # request any transformation. With -q/--resize/--fps/... we must fall
+    # through to the ffmpeg/ImageMagick branch, otherwise `converttool
+    # video.mp4 out.mp4 -q 28 --fps 60` silently copies the source.
+    reencode = any([
+        args.quality, args.resize, args.fps, args.preset,
+        args.video_codec, args.audio_codec, args.audio_bitrate,
+        args.sample_rate, args.channels,
+    ])
+    if s == d and not reencode:
         print(f"Same format, copying: {src} -> {dst}")
         if args.dry_run:
             return True
