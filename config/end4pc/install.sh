@@ -59,8 +59,13 @@ if [ -f "$HOME/.config/hypr/hyprland/keybinds.lua" ]; then
         "$HOME/.config/hypr/hyprland/keybinds.lua" "hypr/hyprland/keybinds.lua"
 fi
 
-copy_file "$SRC/illogical-impulse/config.json" \
-    "$HOME/.config/illogical-impulse/config.json" "illogical-impulse/config.json"
+# The settings file is personal; allow a stock pC install without it.
+if [ "${END4PC_SKIP_CONFIG:-0}" = "1" ]; then
+    echo "skip: user config.json (END4PC_SKIP_CONFIG=1)"
+else
+    copy_file "$SRC/illogical-impulse/config.json" \
+        "$HOME/.config/illogical-impulse/config.json" "illogical-impulse/config.json"
+fi
 
 # Lock wrapper: switch to US before PAM so a Russian layout cannot eat the password.
 if [ -f "$SRC/hypridle.conf" ]; then
