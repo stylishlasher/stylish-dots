@@ -58,6 +58,37 @@ LUA
   echo "installed: MacShell Hyprland module in $HL"
 fi
 
+# MacShell must be the only Quickshell instance. Disable any other shell
+# autostart left by the previous setup (end-4, DSH, etc.).
+disable_other_shells() {
+  local f rel tmp spec
+  for spec in \
+    "$HOME/.config/hypr/hyprland/execs.lua:hypr/hyprland/execs.lua" \
+    "$HOME/.config/hypr/custom/execs.lua:hypr/custom/execs.lua" \
+    "$HOME/.config/hypr/hyprland.lua:hypr/hyprland.lua"; do
+    f="${spec%%:*}"; rel="${spec#*:}"
+    [ -f "$f" ] || continue
+    tmp="$(mktemp)"
+    awk '
+      /^[[:space:]]*hl\.exec_cmd\("qs -c / && $0 !~ /qs -c MacShell/ {
+        match($0, /^[[:space:]]*/)
+        indent = substr($0, 1, RLENGTH)
+        print indent "-- MacShell: old shell autostart disabled"
+        print indent "-- " substr($0, RLENGTH + 1)
+        next
+      }
+      { print }
+    ' "$f" > "$tmp"
+    if ! cmp -s "$f" "$tmp"; then
+      bk "$f" "$rel"
+      cat "$tmp" > "$f"
+      echo "disabled old shell autostart: $f"
+    fi
+    rm -f "$tmp"
+  done
+}
+disable_other_shells
+
 # matugen border sync (Hyprland active border follows wallpaper)
 cdir "$SRC/matugen" "$HOME/.config/matugen" "matugen"
 mkdir -p "$HOME/.local/bin"
