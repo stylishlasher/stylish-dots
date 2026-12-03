@@ -39,6 +39,7 @@ tooltip label { color: @text; }
 #idle_inhibitor,
 #temperature,
 #disk,
+#custom-cheatsheet,
 #custom-settings,
 #custom-power {
   background: @pill;
@@ -50,10 +51,10 @@ tooltip label { color: @text; }
 
 #custom-launcher {
   color: @accent;
-  font-size: 14px;
-  padding: 0 10px 0 8px;
+  font-size: 15px;
+  padding: 0 10px;
   margin-left: 4px;
-  min-width: 14px;
+  min-width: 18px;
 }
 #custom-launcher:hover {
   background: alpha(@accent, 0.9);

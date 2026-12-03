@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# MangoWC keybind cheat sheet: reads bind= lines from config.conf and shows
+# them in fuzzel. Super+/ or the Waybar keyboard button.
+set -euo pipefail
+
+CONF="${MANGO_CONF:-$HOME/.config/mango/config.conf}"
+[[ -f "$CONF" ]] || exit 0
+
+rows="$(python3 - "$CONF" <<'PY'
+import sys
+
+conf = sys.argv[1]
+rows = []
+seen = set()
+try:
+    lines = open(conf, encoding="utf-8", errors="replace")
+except OSError:
+    sys.exit(0)
+
+for raw in lines:
+    line = raw.strip()
+    if not line.startswith("bind="):
+        continue
+    body = line[5:].split("#", 1)[0].strip()
+    if not body:
+        continue
+    parts = body.split(",", 3)
+    if len(parts) < 3:
+        continue
+    mods, key, action = (p.strip() for p in parts[:3])
+    arg = parts[3].strip() if len(parts) > 3 else ""
+    combo = key if mods in ("", "NONE") else f"{mods}+{key}"
+    desc = action.replace("_", " ").replace("-", " ")
+    if arg:
+        desc += "  " + arg
+    item = (combo, desc)
+    if item not in seen:
+        seen.add(item)
+        rows.append(item)
+
+width = max((len(c) for c, _ in rows), default=0)
+for combo, desc in rows:
+    print(f"{combo:<{width}}  {desc}")
+PY
+)"
+
+[[ -n "$rows" ]] || exit 0
+if [[ "${1:-}" == "--print" ]]; then
+    printf '%s\n' "$rows"
+    exit 0
+fi
+
+if command -v fuzzel >/dev/null 2>&1; then
+    printf '%s\n' "$rows" | fuzzel --dmenu --prompt='Keybinds  ' --width=80 --lines=40
+elif command -v rofi >/dev/null 2>&1; then
+    printf '%s\n' "$rows" | rofi -dmenu -p 'Keybinds'
+elif command -v fzf >/dev/null 2>&1; then
+    printf '%s\n' "$rows" | fzf --height=80% --reverse --border=rounded --prompt='Keybinds > '
+else
+    printf '%s\n' "$rows"
+fi

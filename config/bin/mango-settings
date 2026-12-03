@@ -361,6 +361,7 @@ WB_MODULES=(
   "idle_inhibitor:Антисон"
   "temperature:Температура"
   "disk:Диск"
+  "custom/cheatsheet:Шпаргалка"
   "custom/settings:Настройки"
   "custom/power:Питание"
 )
@@ -426,6 +427,10 @@ JSON
 ;;
     tray) cat <<'JSON'
 {"icon-size":16,"spacing":6}
+JSON
+;;
+    custom/cheatsheet) cat <<'JSON'
+{"format":"󰌌","tooltip-format":"Шпаргалка по биндам (Super+/)","on-click":"~/.config/mango/scripts/cheatsheet"}
 JSON
 ;;
   esac
@@ -525,7 +530,7 @@ menu_bar_modules() {
       "Сбросить к умолчанию")
         wb_set_modules left "custom/launcher mango/workspaces"
         wb_set_modules center "clock"
-        wb_set_modules right "pulseaudio network battery custom/settings custom/power"
+        wb_set_modules right "pulseaudio network battery tray custom/cheatsheet custom/settings custom/power"
         bar_reload; msg "Модули сброшены";;
       "Добавить модуль…")
         local names=() ids=() m name id
@@ -773,8 +778,11 @@ menu_touchpad() {
 }
 
 menu_behavior() {
-  local c v; c=$(pick "Поведение" "Фокус за мышью" "Курсор прыгает на окно" "Фокус на активированное окно" \
-    "Прилипание плавающих окон" "Дистанция прилипания" "Скрывать курсор (сек)" "Размер курсора") || return
+  local c v hot
+  [ "$(get_conf enable_hotarea)" = 1 ] && hot="вкл" || hot="выкл"
+  c=$(pick "Поведение" "Фокус за мышью" "Курсор прыгает на окно" "Фокус на активированное окно" \
+    "Прилипание плавающих окон" "Дистанция прилипания" "Скрывать курсор (сек)" "Размер курсора" \
+    "Хоткорнер обзора ($hot)") || return
   case "$c" in
     "Фокус за мышью")                toggle_conf sloppy_focus "Фокус за мышью";;
     "Курсор прыгает на окно")        toggle_conf warp_cursor "Курсор прыгает на окно";;
@@ -782,6 +790,7 @@ menu_behavior() {
     "Прилипание плавающих окон")     toggle_conf enable_floating_snap "Прилипание";;
     "Дистанция прилипания")          set_pick snap_distance "px" 10 20 30 40 50 60;;
     "Скрывать курсор (сек)")         set_pick cursor_hide_timeout "сек (0 = никогда)" 0 2 3 4 5 8 10;;
+    "Хоткорнер обзора"*)            toggle_conf enable_hotarea "Хоткорнер обзора";;
     "Размер курсора")
       v=$(pick "px" 16 20 24 28 32 48) && {
         set_conf cursor_size "$v"; sed -i "s|^env=XCURSOR_SIZE,.*|env=XCURSOR_SIZE,$v|" "$CONF"; reload

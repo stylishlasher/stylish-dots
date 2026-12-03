@@ -14,6 +14,8 @@
     "pulseaudio",
     "network",
     "battery",
+    "tray",
+    "custom/cheatsheet",
     "custom/settings",
     "custom/power"
   ],
@@ -98,6 +100,11 @@
     ],
     "tooltip-format": "{capacity}% · {timeTo}\nЛКМ — питание и батарея",
     "on-click": "~/.config/mango/scripts/bar-menu battery"
+  },
+  "custom/cheatsheet": {
+    "format": "󰌌",
+    "tooltip-format": "Шпаргалка по биндам (Super+/)",
+    "on-click": "~/.config/mango/scripts/cheatsheet"
   },
   "custom/settings": {
     "format": "󰒓",

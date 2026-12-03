@@ -842,6 +842,7 @@
 # mode 644 config/macshell/user/macdock/settings.json
 # mode 644 config/macshell/user/macshell/desktop.json
 # mode 644 config/mako/config
+# mode 644 config/mango/README.md
 # mode 644 config/mango/config.conf
 # mode 644 config/mango/dock-apps.list
 # mode 644 config/mango/settings.env
@@ -1307,6 +1308,7 @@
 # mode 755 config/mango/scripts/apply-matugen-accent
 # mode 755 config/mango/scripts/autostart.sh
 # mode 755 config/mango/scripts/bar-menu
+# mode 755 config/mango/scripts/cheatsheet
 # mode 755 config/mango/scripts/clipboard
 # mode 755 config/mango/scripts/dock
 # mode 755 config/mango/scripts/launch
@@ -1331,7 +1333,7 @@
 6f075b1cee0be84b1ebeeb2b8c0c3452c69a07474e510b06dcc3f8a9f7c257c4  config/bin/fakefetch
 dc0ffb78f5ff3858c7d2851337116c7cc3feb73cc660ec1c145c60a2ff13ae5a  config/bin/hackerlarp
 bce659a5fbf86827189c01a78ba072ca9136a207ca66a69ea11354eec41ad3b6  config/bin/hackerlarp.config.example.json
-f9a9332dbf532906e654bb1ca43c3f4ac36b514a91e319977ef63bcc3dc8b8b5  config/bin/mango-settings
+a799ff533468eb2bbda48e46403d943a599568253d49b148f0b076d9b1be2f86  config/bin/mango-settings
 febaa18ae610992e9d18705113ffbfec7c2c55d1d2ebfed0b2b8f785e0728803  config/bin/quicknote
 1d1e21d5900c553921ed8d0c03afffff603d46b370a734a250c557f43c624fee  config/bin/styletext
 8215f8f4d9845b881d7a3354e43c695af912c3a8f82a6f096ec0d91e8cfeda09  config/caelestia/.editorconfig
@@ -2311,13 +2313,15 @@ b924ce1fff57eb70febea1c6d5eba8f410eeacb67364208dd264fd454b4fe53e  config/macshel
 48b2fc745526d2e66d2fcb4e0f1e4e769cf7765631694b8dda298cebe522077f  config/macshell/user/macdock/settings.json
 784050f30c3479d985242c2ea90494fe3fec2a04906f5b4541b07dbc33e85791  config/macshell/user/macshell/desktop.json
 2f9bbce8b03d81fa7c657edf60d21544d2cc5e79aa026c578284c5a8a4f7adb0  config/mako/config
-f58e1f37e64bcca820a45d4a108cc809416d490ef192c94f74ec6f3bb2411b53  config/mango/config.conf
+ae80bec0e8c6ba5c2afc9040bdc57e7b9d4a418f69853d11217f1e75e7996aed  config/mango/README.md
+9aac8209886a563c45952595c38f789d7a22f1e1b5e083f5b43dde0b97fd2e4f  config/mango/config.conf
 088a3b204c9d26ee359016deeb9b7062ff3f823a40ddae708bcdb9a00a8066ba  config/mango/dock-apps.list
 e655c834917ef7270343dccb97b4aa201cb5a74728bdd929ae7e3cae5a70f9b6  config/mango/install.sh
 47f0a501ce11ede3857bfa1f8451985ba49c50ebfb5ef6c23dd496beb5af81e0  config/mango/install_debian.sh
 4857a5672389241651c03c9160c07e208aaecdb0c4ca362cacc7c820310c467f  config/mango/scripts/apply-matugen-accent
 7fb1a3dde8cf16ccc6f34b7dd73bd190ecbe4772db827052abc5382bb049af1f  config/mango/scripts/autostart.sh
 592a689213675519fb4f6b6517a360366b7b74f404fbca94c049547c2854b92f  config/mango/scripts/bar-menu
+c02fb43f9e2b3a4ae3ec880cbb4c66414297b5a3d4c9eed087d0c38271e25773  config/mango/scripts/cheatsheet
 987e153bcb8f854bce343479ed7f280b36ea4d8410d713c92ece78ac31786b04  config/mango/scripts/clipboard
 d7d740bd87f260d7e14b7bcb681a4d3d236ccd026bc7395aa3d265b8cbc7274a  config/mango/scripts/dock
 53a4e541dd82bb34f5ee761f4fdc6847498c6c4dc99ce6b494b94f10587aece3  config/mango/scripts/launch
@@ -2617,11 +2621,11 @@ f70c159b5ab6ae3028d1c213da6579993434ac35d6f5780a9a99efa9e2ef23c2  config/themes/
 53ac0dc99a763e4da59527d603651ef928465b10f96e9f4fa24c7539769fd78c  config/themes/ultra-minimalist.json
 2ce16491b3527a7c2e396b6c6a5b973799ee73d206fc48c84c633771486eaf17  config/themes/work-focus.json
 0f2cd9f96333c0f6e152a02c47425a40be9982b7ca37fe2ab6aabc1defcbf2cd  config/waybar/colors.css
-fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/config.jsonc
+d3f2c5689c95a4a903e7cf922e5a6fa088165979eba7b7aa0da254e0de93d3ef  config/waybar/config.jsonc
 6f73ad83b6035c49d0bd8602a3613118df69c3bd0659e5db1b7d31c4268ca2ff  config/waybar/dock.css
 3bad2298c2101089ddd24f6d987cdce3b1593e59e4cc3c48250bf765e4ea2297  config/waybar/dock.jsonc
 777ca5b185e94f130ec3004055cd4f44018b7af96ba497206c13594605ca1248  config/waybar/scripts/distro-icon.sh
-07d7f200ed46ae3e695121cc929bd4931a12a8c81838fac659de81f2a69db687  config/waybar/style.css
+a4c2a81725b109cf1709bb61b956415e98c46ef939e3a6dc250864bab32c43f4  config/waybar/style.css
 55ffec4056f06000f807615aa9498ab4b1477e2fc3ae2ae0bf88d129d282e88c  modules/README.en.md
 0e7a959f3d4850cf64e776a99b1403ef801a093997e00c81aafb2e7a6620ce5e  modules/README.md
 37d3c639bfbdd982d011adb78f73671ac127c2c1b9640ab82af437142930a1fa  modules/README.ro.md
