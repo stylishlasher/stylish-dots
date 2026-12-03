@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Кастомные меню для модулей Waybar (минималистичные, fzf/terminal UI)
-# Использование: bar-menu {clock|audio|network|battery}
+# Использование: bar-menu {clock|audio|network|bluetooth|battery}
 # Повторный запуск того же меню — закрывает его (toggle)
 set -u
 
@@ -400,6 +400,109 @@ menu_network() {
   done
 }
 
+# ── BLUETOOTH ─────────────────────────────────────────────────────────────
+bt_powered() {
+  bluetoothctl show 2>/dev/null | awk -F': ' '/Powered:/{print $2; exit}'
+}
+
+bt_macs_connected() {
+  bluetoothctl devices Connected 2>/dev/null | sed -n 's/^Device \([^ ]*\).*/\1/p'
+}
+
+bt_device_lines() {
+  bluetoothctl devices 2>/dev/null | sed -n 's/^Device //p'
+}
+
+menu_bluetooth() {
+  require_ui
+  load_env
+  if ! have bluetoothctl; then
+    header "Bluetooth"
+    ui_err "bluez/bluetoothctl не найден."
+    ui_dim "Установите bluez и bluez-utils."
+    read -r -p "Enter..." _ || true
+    exit 1
+  fi
+  while true; do
+    header "Bluetooth"
+    local powered connected_lines
+    powered=$(bt_powered)
+    [ -n "$powered" ] || powered="неизвестно"
+    ui_line "Адаптер: $(bold "$powered")"
+    connected_lines=$(bt_macs_connected)
+    if [ -n "$connected_lines" ]; then
+      ui_dim "Подключено:"
+      while IFS= read -r mac; do
+        [ -n "$mac" ] || continue
+        local name
+        name=$(bluetoothctl info "$mac" 2>/dev/null | awk -F': ' '/Name:/{print $2; exit}')
+        printf '   • %s  %s\n' "${name:-?}" "$mac"
+      done <<<"$connected_lines"
+    else
+      ui_dim "Нет подключённых устройств."
+    fi
+    echo
+    local c
+    c=$(ui_choose "Действие"       "Включить/выключить Bluetooth"       "Сканировать 10 секунд"       "Подключить устройство…"       "Отключить устройство…"       "Забыть устройство…"       "Обновить" "Закрыть") || exit 0
+    case "$c" in
+      "Включить/выключить Bluetooth")
+        if [ "$powered" = "yes" ]; then
+          bluetoothctl power off >/dev/null 2>&1 || true
+        else
+          bluetoothctl power on >/dev/null 2>&1 || true
+        fi
+        sleep 0.5; continue ;;
+      "Сканировать 10 секунд")
+        bluetoothctl --timeout 10 scan on >/dev/null 2>&1 || true
+        continue ;;
+      "Подключить устройство…")
+        mapfile -t devs < <(bt_device_lines)
+        if [ ${#devs[@]} -eq 0 ]; then
+          ui_warn "Нет известных устройств — сначала просканируйте."
+          read -r -p "Enter..." _ || true
+          continue
+        fi
+        local sel
+        sel=$(ui_choose "Устройство" "${devs[@]}") || continue
+        [ -n "$sel" ] || continue
+        local mac="${sel%% *}"
+        if ! bluetoothctl connect "$mac" >/dev/null 2>&1; then
+          bluetoothctl pair "$mac" >/dev/null 2>&1 || true
+          bluetoothctl connect "$mac" >/dev/null 2>&1 || true
+        fi
+        sleep 0.5; continue ;;
+      "Отключить устройство…")
+        mapfile -t devs < <(bt_macs_connected)
+        if [ ${#devs[@]} -eq 0 ]; then
+          ui_warn "Нет подключённых устройств."
+          read -r -p "Enter..." _ || true
+          continue
+        fi
+        local sel
+        sel=$(ui_choose "Отключить" "${devs[@]}") || continue
+        [ -n "$sel" ] || continue
+        bluetoothctl disconnect "${sel%% *}" >/dev/null 2>&1 || true
+        sleep 0.5; continue ;;
+      "Забыть устройство…")
+        mapfile -t devs < <(bt_device_lines)
+        if [ ${#devs[@]} -eq 0 ]; then
+          ui_warn "Нет известных устройств."
+          read -r -p "Enter..." _ || true
+          continue
+        fi
+        local sel
+        sel=$(ui_choose "Забыть" "${devs[@]}") || continue
+        [ -n "$sel" ] || continue
+        local sure
+        sure=$(ui_choose "Удалить ${sel}?" "Нет" "Да") || continue
+        [ "$sure" = "Да" ] && bluetoothctl remove "${sel%% *}" >/dev/null 2>&1 || true
+        continue ;;
+      "Обновить") continue ;;
+      "Закрыть"|*) exit 0 ;;
+    esac
+  done
+}
+
 # ── BATTERY / POWER ──────────────────────────────────────────────────────
 menu_battery() {
   require_ui
@@ -471,6 +574,7 @@ main() {
       clock)   menu_clock ;;
       audio)   menu_audio ;;
       network) menu_network ;;
+      bluetooth) menu_bluetooth ;;
       battery) menu_battery ;;
       *) exit 1 ;;
     esac
@@ -482,9 +586,10 @@ main() {
     clock)   toggle_menu "mango-menu-clock" clock ;;
     audio)   toggle_menu "mango-menu-audio" audio ;;
     network) toggle_menu "mango-menu-network" network ;;
+    bluetooth) toggle_menu "mango-menu-bluetooth" bluetooth ;;
     battery) toggle_menu "mango-menu-battery" battery ;;
     *)
-      echo "Usage: $0 {clock|audio|network|battery}" >&2
+      echo "Usage: $0 {clock|audio|network|bluetooth|battery}" >&2
       exit 1
       ;;
   esac

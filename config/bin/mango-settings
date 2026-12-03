@@ -398,7 +398,7 @@ wb_module_defaults() {
 JSON
 ;;
     bluetooth) cat <<'JSON'
-{"format":"󰂯","format-disabled":"󰂲","format-off":"󰂲","format-on":"󰂯","format-connected":"󰂱 {num_connections}","format-connected-battery":"󰂱 {device_battery_percentage}%","tooltip-format":"Bluetooth: {status}","tooltip-format-connected":"Bluetooth: подключено ({num_connections})\n{device_enumerate}","tooltip-format-enumerate-connected":"• {device_alias}","tooltip-format-enumerate-connected-battery":"• {device_alias} — {device_battery_percentage}%","on-click":"blueman-manager"}
+{"format":"󰂯","format-disabled":"󰂲","format-off":"󰂲","format-on":"󰂯","format-connected":"󰂱 {num_connections}","format-connected-battery":"󰂱 {device_battery_percentage}%","tooltip-format":"Bluetooth: {status}","tooltip-format-connected":"Bluetooth: подключено ({num_connections})\n{device_enumerate}","tooltip-format-enumerate-connected":"• {device_alias}","tooltip-format-enumerate-connected-battery":"• {device_alias} — {device_battery_percentage}%","on-click":"~/.config/mango/scripts/bar-menu bluetooth"}
 JSON
 ;;
     mpris) cat <<'JSON'
@@ -513,6 +513,43 @@ except Exception:
 PY
 }
 
+menu_bar_order() {
+  while true; do
+    local side side_id list
+    side=$(pick "Порядок модулей: сторона" "Слева" "Центр" "Справа" "Назад") || return
+    case "$side" in
+      "Слева") side_id=left ;; "Центр") side_id=center ;; "Справа") side_id=right ;; *) return ;;
+    esac
+    list=$(wb_get_modules "$side_id")
+    local -a arr=($list)
+    [ ${#arr[@]} -eq 0 ] && { err "На этой стороне нет модулей"; continue; }
+    local sel
+    sel=$(pick "Модуль ($side)" "${arr[@]}" "Назад") || continue
+    [ "$sel" = "Назад" ] && return
+    local idx=0 i
+    for i in "${!arr[@]}"; do [ "${arr[$i]}" = "$sel" ] && { idx=$i; break; }; done
+    local move
+    move=$(pick "Куда переместить «$sel»?" "Выше" "Ниже" "В начало" "В конец" "Назад") || continue
+    [ "$move" = "Назад" ] && continue
+    local -a new=()
+    for i in "${!arr[@]}"; do [ "$i" -ne "$idx" ] && new+=("${arr[$i]}"); done
+    local pos
+    case "$move" in
+      "Выше")    pos=$((idx - 1)) ;;
+      "Ниже")    pos=$((idx + 1)) ;;
+      "В начало") pos=0 ;;
+      "В конец") pos=${#new[@]} ;;
+      *) continue ;;
+    esac
+    [ "$pos" -lt 0 ] && pos=0
+    [ "$pos" -gt ${#new[@]} ] && pos=${#new[@]}
+    new=("${new[@]:0:$pos}" "$sel" "${new[@]:$pos}")
+    wb_set_modules "$side_id" "${new[*]}"
+    bar_reload
+    msg "Порядок обновлён: $side"
+  done
+}
+
 menu_bar_modules() {
   while true; do
     local left center right
@@ -524,13 +561,14 @@ menu_bar_modules() {
       "Слева:  ${left:-пусто}" \
       "Центр:  ${center:-пусто}" \
       "Справа: ${right:-пусто}" \
-      "Добавить модуль…" "Убрать модуль…" "Сбросить к умолчанию" "Назад") || return
+      "Добавить модуль…" "Убрать модуль…" "Переместить модуль…" "Сбросить к умолчанию" "Назад") || return
     case "$c" in
       "Назад") return;;
+      "Переместить модуль…") menu_bar_order;;
       "Сбросить к умолчанию")
         wb_set_modules left "custom/launcher mango/workspaces"
         wb_set_modules center "clock"
-        wb_set_modules right "pulseaudio network battery tray custom/cheatsheet custom/settings custom/power"
+        wb_set_modules right "pulseaudio network bluetooth battery tray custom/cheatsheet custom/settings custom/power"
         bar_reload; msg "Модули сброшены";;
       "Добавить модуль…")
         local names=() ids=() m name id

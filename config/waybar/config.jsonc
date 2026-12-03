@@ -13,6 +13,7 @@
   "modules-right": [
     "pulseaudio",
     "network",
+    "bluetooth",
     "battery",
     "tray",
     "custom/cheatsheet",
@@ -77,6 +78,17 @@
     "tooltip-format-ethernet": "{ifname}\n{ipaddr}\nЛКМ — меню сети",
     "tooltip-format-disconnected": "Нет соединения\nЛКМ — меню сети",
     "on-click": "~/.config/mango/scripts/bar-menu network"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-on": "󰂯",
+    "format-connected": "󰂱 {num_connections}",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "Bluetooth: {status}",
+    "tooltip-format-connected": "Bluetooth: подключено ({num_connections})\n{device_enumerate}",
+    "on-click": "~/.config/mango/scripts/bar-menu bluetooth"
   },
   "battery": {
     "states": {
