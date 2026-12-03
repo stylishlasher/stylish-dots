@@ -307,11 +307,13 @@ dotfiles_run_upstream_installer() {
 dotfiles_profile_deps_arch() {
     case "$1" in
         macshell)
-            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg qt6ct pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify gvfs jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset inotify-tools kitty fastfetch zenity inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
+            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg qt6ct pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify gvfs jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset inotify-tools kitty fastfetch zenity inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
         darkshadowshell)
-            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland qt6ct quickshell qt6-multimedia waybar swaync awww cava kitty fish fastfetch nautilus matugen wf-recorder grim slurp wl-clipboard cliphist wtype libnotify xdg-user-dirs jq curl python playerctl brightnessctl pamixer imagemagick ffmpeg mpvpaper zenity networkmanager bluez bluez-utils pipewire pipewire-pulse pipewire-audio wireplumber btop cmatrix peaclock pavucontrol gnome-calendar hyprsunset upower power-profiles-daemon ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji inter-font papirus-icon-theme gnome-themes-extra adw-gtk-theme adwaita-cursors ;;
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland qt6ct quickshell qt6-multimedia waybar swaync awww cava kitty fish fastfetch nautilus matugen wf-recorder grim slurp wl-clipboard cliphist wtype libnotify xdg-user-dirs jq curl python playerctl brightnessctl pamixer imagemagick ffmpeg mpvpaper zenity networkmanager bluez bluez-utils pipewire pipewire-pulse pipewire-audio wireplumber btop cmatrix peaclock pavucontrol gnome-calendar hyprsunset upower power-profiles-daemon ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols noto-fonts noto-fonts-emoji inter-font papirus-icon-theme gnome-themes-extra adw-gtk-theme adwaita-cursors ;;
+        mango)
+            printf '%s\n' xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr waybar fuzzel foot fzf mako swaybg swaylock grim slurp wl-clipboard cliphist brightnessctl playerctl pavucontrol python jq matugen networkmanager bluez bluez-utils pipewire pipewire-pulse wireplumber libnotify xdg-user-dirs ;;
         stylishshell)
-            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg qt6ct pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset matugen kitty fastfetch inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
+            printf '%s\n' quickshell hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qt6-multimedia-ffmpeg qt6ct pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder hyprpicker networkmanager bluez bluez-utils brightnessctl upower libnotify jq python curl rsync imagemagick ffmpeg mpvpaper awww hyprsunset matugen kitty fastfetch inter-font noto-fonts noto-fonts-emoji papirus-icon-theme ;;
         *) return 0 ;;
     esac
 }
@@ -319,11 +321,11 @@ dotfiles_profile_deps_arch() {
 dotfiles_profile_deps_debian() {
     case "$1" in
         macshell)
-            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qml6-module-qtmultimedia pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder network-manager bluez brightnessctl upower libnotify-bin jq python3 curl rsync imagemagick ffmpeg zenity fonts-inter fonts-noto-core fonts-noto-color-emoji papirus-icon-theme ;;
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qml6-module-qtmultimedia pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder network-manager bluez brightnessctl upower libnotify-bin jq python3 curl rsync imagemagick ffmpeg zenity fonts-inter fonts-noto-core fonts-noto-color-emoji papirus-icon-theme ;;
         darkshadowshell)
-            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt6-wayland waybar sway-notification-center cava kitty fish fastfetch nautilus wf-recorder grim slurp wl-clipboard cliphist wtype libnotify-bin xdg-user-dirs jq curl python3 playerctl brightnessctl pamixer imagemagick ffmpeg zenity network-manager bluez pipewire pipewire-pulse wireplumber btop pavucontrol gnome-calendar upower power-profiles-daemon fonts-noto-core fonts-noto-color-emoji fonts-inter papirus-icon-theme ;;
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt6-wayland waybar sway-notification-center cava kitty fish fastfetch nautilus wf-recorder grim slurp wl-clipboard cliphist wtype libnotify-bin xdg-user-dirs jq curl python3 playerctl brightnessctl pamixer imagemagick ffmpeg zenity network-manager bluez pipewire pipewire-pulse wireplumber btop pavucontrol gnome-calendar upower power-profiles-daemon fonts-noto-core fonts-noto-color-emoji fonts-inter papirus-icon-theme ;;
         stylishshell)
-            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qml6-module-qtmultimedia pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder network-manager bluez brightnessctl upower libnotify-bin jq python3 curl rsync imagemagick ffmpeg zenity fonts-inter fonts-noto-core fonts-noto-color-emoji papirus-icon-theme ;;
+            printf '%s\n' hyprland hyprlock hypridle xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland qt6-wayland qt6-svg qt6-shadertools qml6-module-qtmultimedia pipewire wireplumber pipewire-pulse playerctl wl-clipboard cliphist grim slurp wf-recorder network-manager bluez brightnessctl upower libnotify-bin jq python3 curl rsync imagemagick ffmpeg zenity fonts-inter fonts-noto-core fonts-noto-color-emoji papirus-icon-theme ;;
         *) return 0 ;;
     esac
 }
@@ -423,7 +425,7 @@ dotfiles_handle_quickshell_conflict() {
 
 dotfiles_install_profile_deps() {
     local profile="$1" mode="${2:-}" force="${3:-}"
-    case "$profile" in macshell|darkshadowshell|stylishshell) ;; *) return 0 ;; esac
+    case "$profile" in macshell|darkshadowshell|stylishshell|mango) ;; *) return 0 ;; esac
 
     if [[ "${SKIP_PROFILE_DEPS:-0}" == "1" || "${DOTFILES_SKIP_DEPS:-0}" == "1" ]]; then
         dotfiles_profile_deps_warn_banner "$profile"

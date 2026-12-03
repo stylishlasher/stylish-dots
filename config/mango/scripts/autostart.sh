@@ -2,7 +2,7 @@
 # MangoWC session autostart
 
 # Обновить окружение для user-сервисов (не критично, если dbus/systemd недоступны)
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots DISPLAY XDG_SESSION_TYPE 2>/dev/null || true
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=mango DISPLAY XDG_SESSION_TYPE 2>/dev/null || true
 
 # Настройки пользователя
 [ -f "$HOME/.config/mango/settings.env" ] && . "$HOME/.config/mango/settings.env"

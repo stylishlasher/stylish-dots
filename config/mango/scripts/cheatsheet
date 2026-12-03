@@ -1,17 +1,72 @@
 #!/usr/bin/env bash
 # MangoWC keybind cheat sheet: reads bind= lines from config.conf and shows
-# them in fuzzel. Super+/ or the Waybar keyboard button.
+# a compact list in fuzzel. Super+/ or the Waybar keyboard button.
 set -euo pipefail
 
 CONF="${MANGO_CONF:-$HOME/.config/mango/config.conf}"
 [[ -f "$CONF" ]] || exit 0
 
 rows="$(python3 - "$CONF" <<'PY'
+import os
 import sys
 
 conf = sys.argv[1]
 rows = []
 seen = set()
+
+KEYS = {
+    "XF86AudioRaiseVolume": "Vol +",
+    "XF86AudioLowerVolume": "Vol -",
+    "XF86AudioMute": "Mute",
+    "XF86AudioPlay": "Play",
+    "XF86AudioNext": "Next",
+    "XF86AudioPrev": "Prev",
+    "XF86MonBrightnessUp": "Bright +",
+    "XF86MonBrightnessDown": "Bright -",
+}
+
+ACTIONS = {
+    "killclient": "close window",
+    "togglefloating": "float",
+    "togglefullscreen": "fullscreen",
+    "toggleoverview": "overview",
+    "focusdir": "focus",
+    "exchange": "swap",
+    "resizewin": "resize",
+    "movewin": "move",
+}
+
+
+def describe(action, arg):
+    if action == "spawn_shell":
+        words = arg.split()
+        if words and "/scripts/" in words[0]:
+            words[0] = os.path.basename(words[0]).replace("-", " ")
+        text = " ".join(words)
+        for old, new in (
+            ("wpctl set-volume", "volume"),
+            ("wpctl set-mute", "mute"),
+            ("playerctl play-pause", "play/pause"),
+            ("playerctl next", "next track"),
+            ("playerctl previous", "prev track"),
+            ("brightnessctl set", "brightness"),
+            ("pkill -SIGUSR1 waybar", "reload bar"),
+            ("@DEFAULT_AUDIO_SINK@", ""),
+        ):
+            text = text.replace(old, new)
+        return " ".join(text.split())
+
+    if action == "view":
+        return "workspace " + arg.split(",")[0]
+    if action == "tag":
+        return "send to ws " + arg.split(",")[0]
+
+    text = ACTIONS.get(action, action.replace("_", " ").replace("-", " "))
+    if arg:
+        text += " " + arg
+    return text
+
+
 try:
     lines = open(conf, encoding="utf-8", errors="replace")
 except OSError:
@@ -29,10 +84,9 @@ for raw in lines:
         continue
     mods, key, action = (p.strip() for p in parts[:3])
     arg = parts[3].strip() if len(parts) > 3 else ""
+    key = KEYS.get(key, key)
     combo = key if mods in ("", "NONE") else f"{mods}+{key}"
-    desc = action.replace("_", " ").replace("-", " ")
-    if arg:
-        desc += "  " + arg
+    desc = describe(action, arg)
     item = (combo, desc)
     if item not in seen:
         seen.add(item)
@@ -51,11 +105,11 @@ if [[ "${1:-}" == "--print" ]]; then
 fi
 
 if command -v fuzzel >/dev/null 2>&1; then
-    printf '%s\n' "$rows" | fuzzel --dmenu --prompt='Keybinds  ' --width=80 --lines=40
+    printf '%s\n' "$rows" | fuzzel --dmenu --prompt='Keys  ' --width=46 --lines=18 --minimal-lines
 elif command -v rofi >/dev/null 2>&1; then
-    printf '%s\n' "$rows" | rofi -dmenu -p 'Keybinds'
+    printf '%s\n' "$rows" | rofi -dmenu -p 'Keys' -lines 18 -width 46
 elif command -v fzf >/dev/null 2>&1; then
-    printf '%s\n' "$rows" | fzf --height=80% --reverse --border=rounded --prompt='Keybinds > '
+    printf '%s\n' "$rows" | fzf --height=45% --reverse --border=rounded --prompt='Keys > '
 else
     printf '%s\n' "$rows"
 fi

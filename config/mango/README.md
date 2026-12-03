@@ -39,9 +39,24 @@ bash config/mango/install.sh
 `~/.config-backup-mango-*`. В Hyprland/Wayland он не запускает Waybar/mako
 автоматически, если `WAYLAND_DISPLAY` не задан.
 
-Зависимости: `waybar fuzzel foot fzf mako swaybg swaylock grim slurp
-wl-clipboard cliphist brightnessctl playerctl pavucontrol python3`; опционально
+Зависимости: `xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+waybar fuzzel foot fzf mako swaybg swaylock grim slurp wl-clipboard cliphist
+brightnessctl playerctl pavucontrol python3`; опционально
 `matugen`, `swayidle`, `wlsunset`/`gammastep`, `satty`.
+
+## Порталы
+
+- **Mango (wlroots)**: `xdg-desktop-portal` + `xdg-desktop-portal-gtk` +
+  `xdg-desktop-portal-wlr`. Штатный `mango-portals.conf` направляет ScreenCast/
+  Screenshot в wlr, FileChooser — в gtk.
+- **Hyprland**: `xdg-desktop-portal-hyprland` + `xdg-desktop-portal-gtk`
+  (системный `hyprland-portals.conf`).
+- **Niri**: рекомендуется `xdg-desktop-portal-gnome` + `xdg-desktop-portal-gtk`
+  (системный `niri-portals.conf`); пакет тянет `nautilus`. Альтернатива —
+  wlr-портал с ручным `niri-portals.conf`.
+
+`autostart.sh` экспортирует `XDG_CURRENT_DESKTOP=mango`, чтобы портал выбрал
+`mango-portals.conf`, а не `wlroots` без конфига.
 
 ## Бинды
 
