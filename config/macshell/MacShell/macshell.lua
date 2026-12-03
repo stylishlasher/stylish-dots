@@ -7,6 +7,15 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sh ~/.config/quickshell/MacLock/enable-sleep-lock.sh")
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
 end)
+
+-- MacShell glass look: stronger blur + translucent inactive windows.
+hl.config({ decoration = {
+    rounding = 14,
+    active_opacity = 1.0,
+    inactive_opacity = 0.97,
+    shadow = { enabled = true, range = 20, render_power = 3, color = 0xee1a1a1a },
+    blur = { enabled = true, size = 8, passes = 2, vibrancy = 0.1696 },
+} })
 -- The Settings window floats and centres itself: the shell registers its own window rule at start-up, so this file needs none.
 
 -- keybinds (the name after -c is the config folder name, case-sensitive)

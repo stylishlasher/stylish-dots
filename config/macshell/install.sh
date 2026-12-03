@@ -15,6 +15,13 @@ echo "=== Installing MacShell config from $SRC ==="
 cdir "$SRC/MacShell" "$HOME/.config/quickshell/MacShell" "quickshell/MacShell"
 cdir "$SRC/MacLock" "$HOME/.config/quickshell/MacLock" "quickshell/MacLock"
 cdir "$SRC/hypr-macshell" "$HOME/.config/hypr-macshell" "hypr-macshell"
+
+# Shared terminal/shell dotfiles shipped next to the MacShell payload.
+# These are the same fish/kitty/foot configs used by the stylish-dots profile.
+TOPDIR="$(cd "$SRC/.." && pwd)"
+cdir "$TOPDIR/fish" "$HOME/.config/fish" "fish"
+cdir "$TOPDIR/kitty" "$HOME/.config/kitty" "kitty"
+cdir "$TOPDIR/foot" "$HOME/.config/foot" "foot"
 # optional greeter assets for later --login-screen setup
 [ -d "$SRC/MacGreeter" ] && mkdir -p "$HOME/.local/share/macshell/MacGreeter" && cp -a "$SRC/MacGreeter/." "$HOME/.local/share/macshell/MacGreeter/"
 
@@ -44,6 +51,15 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sh ~/.local/bin/macshell-start")
     hl.exec_cmd("$HOME/.local/bin/border-sync")
 end)
+
+-- MacShell glass look: stronger blur + translucent inactive windows.
+hl.config({ decoration = {
+    rounding = 14,
+    active_opacity = 1.0,
+    inactive_opacity = 0.97,
+    shadow = { enabled = true, range = 20, render_power = 3, color = 0xee1a1a1a },
+    blur = { enabled = true, size = 8, passes = 2, vibrancy = 0.1696 },
+} })
 local qs = "qs -c MacShell ipc call "
 hl.bind("SUPER + Z",          hl.dsp.exec_cmd(qs .. "settings toggle"))
 hl.bind("SUPER + V",          hl.dsp.exec_cmd(qs .. "spotlight clipboard"))
