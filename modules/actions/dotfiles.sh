@@ -767,6 +767,25 @@ action_install_dotfiles_profile() {
 }
 
 apply_mango_config() {
+    # Prefer the live checkout in ~/stylish-dots (pull it first), so
+    # dotfiles-only installs use the repo's MangoWC files instead of a
+    # possibly stale multitool cache.
+    local repo="${MANGO_REPO_DIR:-$HOME/stylish-dots}"
+    if [[ -d "$repo/config/mango" ]]; then
+        if [[ -d "$repo/.git" ]]; then
+            git -C "$repo" pull --ff-only --quiet || warn "MangoWC: git pull failed, using $repo as-is"
+        else
+            git clone --depth 1 https://github.com/stylishlasher/stylish-dots.git "$repo" || {
+                warn "MangoWC: clone failed, falling back to the multitool cache"
+                repo=""
+            }
+        fi
+        if [[ -n "$repo" && -f "$repo/config/mango/install.sh" ]]; then
+            bash "$repo/config/mango/install.sh"
+            return $?
+        fi
+    fi
+
     resolve_configs || return 1
     if [[ -f "$CONFIGS_DIR/mango/install.sh" ]]; then
         bash "$CONFIGS_DIR/mango/install.sh"
