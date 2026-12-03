@@ -16,6 +16,10 @@ hl.config({ decoration = {
     shadow = { enabled = true, range = 20, render_power = 3, color = 0xee1a1a1a },
     blur = { enabled = true, size = 8, passes = 2, vibrancy = 0.1696 },
 } })
+
+-- Blur the bar's background layer and Spotlight (see MacBar.qml layerrule notes).
+hl.layer_rule({ name = "macbarbg", match = { namespace = "macbarbg" }, blur = true, ignore_alpha = 0.05, no_anim = true })
+hl.layer_rule({ name = "macspot",  match = { namespace = "macspot" },  blur = true, ignore_alpha = 0.05, no_anim = true })
 -- The Settings window floats and centres itself: the shell registers its own window rule at start-up, so this file needs none.
 
 -- keybinds (the name after -c is the config folder name, case-sensitive)
