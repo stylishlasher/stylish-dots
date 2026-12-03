@@ -80,6 +80,10 @@ hl.config({
     misc = { force_default_wallpaper = 0, disable_hyprland_logo = true },
 })
 
+-- Blur the bar's background layer and Spotlight (see MacBar.qml layerrule notes).
+hl.layer_rule({ name = "macbarbg", match = { namespace = "macbarbg" }, blur = true, ignore_alpha = 0.05, no_anim = true })
+hl.layer_rule({ name = "macspot",  match = { namespace = "macspot" },  blur = true, ignore_alpha = 0.05, no_anim = true })
+
 hl.curve("easeOutQuint", { type = "bezier", points = { {0.23,1}, {0.32,1} } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65,0.05}, {0.36,1} } })
 hl.curve("quick", { type = "bezier", points = { {0.15,0}, {0.1,1} } })
