@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Add MacLock to Hypridle's pre-suspend hook without replacing existing idle settings.
-# Lid-close is covered when logind's lid policy suspends the machine.
+# Make MacLock the single Hypridle lock screen (idle, lid, suspend).
 set -eu
 
 cfg_home="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -15,61 +14,60 @@ import re
 import sys
 import tempfile
 
+
+def set_key(lines, start, end, key, value):
+    pattern = re.compile(rf"^(\s*{key}\s*=\s*)(.*?)(\s+#.*)?$")
+    for i in range(start + 1, end):
+        match = pattern.match(lines[i])
+        if match:
+            lines[i] = f"{match.group(1)}{value}{match.group(3) or ''}"
+            return end
+    lines.insert(end, f"    {key} = {value}")
+    return end + 1
+
+
 path, lock_cmd = sys.argv[1:]
 try:
-    with open(path, "r", encoding="utf-8") as f:
-        original = f.read()
+    original = open(path, encoding="utf-8").read()
 except FileNotFoundError:
     original = ""
 
-if lock_cmd in original:
-    changed = original
+lines = original.splitlines()
+start = end = None
+depth = 0
+for i, line in enumerate(lines):
+    if start is None and re.match(r"^\s*general\s*\{\s*(?:#.*)?$", line):
+        start = i
+        depth = 1
+        continue
+    if start is not None:
+        code = line.split("#", 1)[0]
+        depth += code.count("{") - code.count("}")
+        if depth <= 0:
+            end = i
+            break
+
+if start is None:
+    if lines and lines[-1].strip():
+        lines.append("")
+    lines.extend([
+        "general {",
+        f"    lock_cmd = {lock_cmd}",
+        f"    before_sleep_cmd = {lock_cmd}",
+        "}",
+    ])
 else:
-    lines = original.splitlines()
-    start = end = None
-    depth = 0
-    for i, line in enumerate(lines):
-        if start is None and re.match(r"^\s*general\s*\{\s*(?:#.*)?$", line):
-            start = i
-            depth = 1
-            continue
-        if start is not None:
-            code = line.split("#", 1)[0]
-            depth += code.count("{") - code.count("}")
-            if depth <= 0:
-                end = i
-                break
+    if end is None:
+        lines.append("}")
+        end = len(lines) - 1
+    end = set_key(lines, start, end, "lock_cmd", lock_cmd)
+    set_key(lines, start, end, "before_sleep_cmd", lock_cmd)
 
-    if start is None:
-        if original and not original.endswith("\n"):
-            lines.append("")
-        lines.extend(["general {", f"    before_sleep_cmd = {lock_cmd}", "}"])
-    else:
-        if end is None:
-            lines.append("}")
-            end = len(lines) - 1
-        hook_idx = None
-        for i in range(start + 1, end):
-            if re.match(r"^\s*before_sleep_cmd\s*=", lines[i]):
-                hook_idx = i
-                break
-        if hook_idx is None:
-            lines.insert(end, f"    before_sleep_cmd = {lock_cmd}")
-        else:
-            line = lines[hook_idx]
-            m = re.match(r"^(\s*before_sleep_cmd\s*=\s*)(.*?)(\s+#.*)?$", line)
-            if m:
-                existing = m.group(2).strip()
-                suffix = m.group(3) or ""
-                combined = f"{existing}; {lock_cmd}" if existing else lock_cmd
-                lines[hook_idx] = f"{m.group(1)}{combined}{suffix}"
-            else:
-                lines[hook_idx] = f"    before_sleep_cmd = {lock_cmd}"
-    changed = "\n".join(lines).rstrip() + "\n"
-
+changed = "\n".join(lines).rstrip() + "\n"
 if changed != original:
-    if os.path.exists(path) and not os.path.exists(path + ".macshell-backup"):
-        with open(path + ".macshell-backup", "w", encoding="utf-8") as f:
+    backup = path + ".macshell-backup"
+    if os.path.exists(path) and not os.path.exists(backup):
+        with open(backup, "w", encoding="utf-8") as f:
             f.write(original)
     fd, tmp = tempfile.mkstemp(prefix=".hypridle.", dir=os.path.dirname(path), text=True)
     try:
@@ -81,8 +79,10 @@ if changed != original:
             os.unlink(tmp)
 PY
 
-# MacShell starts Hypridle itself; restart it so the newly written hook takes effect.
+if [ "${MACSHELL_NO_RESTART:-0}" = "1" ]; then
+    exit 0
+fi
 if command -v hypridle >/dev/null 2>&1; then
     pkill -x hypridle 2>/dev/null || true
-    (hypridle >/dev/null 2>&1 &) 
+    (hypridle >/dev/null 2>&1 &)
 fi
