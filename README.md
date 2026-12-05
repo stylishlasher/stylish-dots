@@ -117,7 +117,7 @@ bash install/install_gentoo.sh
 | Spicetify | ACL на `/opt/spotify` + `spicetify backup apply` |
 | Бэкапы | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
 | Doctor | проверка пакетов, тем, демона и интеграций |
-| Пресеты | сохранение текущего Serpantinum в `~` и `config/themes/` |
+| Пресеты | сохранение текущего Serpantinum в `~` и presets Serpantinum |
 
 CLI:
 

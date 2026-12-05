@@ -288,12 +288,8 @@ PY
     cp "$preset" "$HOME/$slug.json" || return 1
     mkdir -p "$HOME/.local/state/serpantinum/presets"
     cp "$preset" "$HOME/.local/state/serpantinum/presets/$slug.json" || return 1
-    if [[ -d "$SCRIPT_DIR/config/themes" ]]; then
-        cp "$preset" "$SCRIPT_DIR/config/themes/$slug.json" || warn "Не удалось сохранить пресет в репо."
-    fi
     ok "Пресет сохранён: ~/$slug.json"
-    info "Также: ~/.local/state/serpantinum/presets/$slug.json"
-    [[ -d "$SCRIPT_DIR/config/themes" ]] && info "И в репо: config/themes/$slug.json"
+    info "Также доступен в Serpantinum: ~/.local/state/serpantinum/presets/$slug.json"
 }
 
 action_backup_configs() { backup_configs; }

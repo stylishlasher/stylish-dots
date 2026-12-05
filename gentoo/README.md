@@ -51,9 +51,8 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
 - пользовательский шаблон Serpantinum для fish: цвета tide-приглашения
   (`tide_*`) генерируются из той же палитры, что и остальная тема;
 - сохранение текущего пресета Serpantinum (`settings` + `palette` + `widgets`
-  + `wallpapers`) в `~/<slug>.json`, `~/.local/state/serpantinum/presets/`
-  и `config/themes/`; опасный `enabled=false` для активного монитора
-  автоматически исправляется;
+  + `wallpapers`) в `~/<slug>.json` и `~/.local/state/serpantinum/presets/`;
+  опасный `enabled=false` для активного монитора автоматически исправляется;
 - бэкап и восстановление fish/nvim/ghostty/fastfetch/Serpantinum в
   `~/.local/state/gentoo-multitool/backups/*.tar.gz`;
 - `--doctor`: проверяет пакеты, binhost, темы ghostty/tide, демон
