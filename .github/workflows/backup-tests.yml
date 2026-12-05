@@ -8,7 +8,16 @@ on:
       - 'modules/actions/uninstall.sh'
       - 'install/install.sh'
       - 'install/install_debian.sh'
+      - 'install/install_gentoo.sh'
       - 'tests/backup-tests.sh'
+      - 'tests/**'
+      - 'gentoo/**'
+      - 'gentoo_multitool.sh'
+      - 'SHA256SUMS'
+      - 'SHA256SUMS.sig'
+      - 'signing.pub'
+      - 'scripts/sign-files.sh'
+      - 'scripts/verify-files.sh'
       - 'tests/i18n-tests.sh'
       - 'tests/bootstrap-tests.sh'
       - '.github/workflows/backup-tests.yml'
@@ -28,7 +37,16 @@ on:
       - 'modules/actions/uninstall.sh'
       - 'install/install.sh'
       - 'install/install_debian.sh'
+      - 'install/install_gentoo.sh'
       - 'tests/backup-tests.sh'
+      - 'tests/**'
+      - 'gentoo/**'
+      - 'gentoo_multitool.sh'
+      - 'SHA256SUMS'
+      - 'SHA256SUMS.sig'
+      - 'signing.pub'
+      - 'scripts/sign-files.sh'
+      - 'scripts/verify-files.sh'
       - 'tests/i18n-tests.sh'
       - 'tests/bootstrap-tests.sh'
       - '.github/workflows/backup-tests.yml'
@@ -47,6 +65,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify full repository manifest
+        run: bash scripts/verify-files.sh
+      - name: Syntax-check Gentoo multitool
+        run: |
+          bash -n gentoo_multitool.sh
+          bash -n install/install_gentoo.sh
+          bash -n gentoo/lib.sh
+          bash -n gentoo/actions.sh
       - name: Verify signed bundle manifest
         run: bash scripts/sign-bundle.sh --check
       - name: Run backup regression tests
