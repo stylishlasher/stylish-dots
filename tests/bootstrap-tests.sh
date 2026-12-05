@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Тесты bootstrap: подпись, динамическая загрузка,Atomic swap, офлайн, откат, миграция.
 set -euo pipefail
+# This suite simulates Arch/Debian installers; do not let the host's Gentoo
+# detection in install/install.sh switch to the Gentoo installer.
+export STYLISH_NO_DISTRO_DISPATCH=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -10,7 +13,7 @@ PUB=""
 
 stub_launchers() {
     local dir="$1" f
-    for f in arch_multitool.sh arch_multitool_debian.sh; do
+    for f in arch_multitool.sh debian_multitool.sh; do
         printf '#!/usr/bin/env bash\nprintf "ARGS:%%s\\n" "$*"\n' > "$dir/$f"
         chmod +x "$dir/$f"
     done
@@ -42,9 +45,9 @@ sign_fixture() {
         cd "$dir"
         {
             echo '# stylish-dots bundle v2'
-            find arch_multitool.sh arch_multitool_debian.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type f -printf '# mode %m %p\n' | LC_ALL=C sort
-            find arch_multitool.sh arch_multitool_debian.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type l -printf '# link %p -> %l\n' | LC_ALL=C sort
-            find arch_multitool.sh arch_multitool_debian.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+            find arch_multitool.sh debian_multitool.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type f -printf '# mode %m %p\n' | LC_ALL=C sort
+            find arch_multitool.sh debian_multitool.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type l -printf '# link %p -> %l\n' | LC_ALL=C sort
+            find arch_multitool.sh debian_multitool.sh modules config -path '*/target' -prune -o -path '*__pycache__' -prune -o -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
         } > bundle.sha256
     )
     openssl dgst -sha256 -sign "$key" -out "$dir/bundle.sha256.sig" "$dir/bundle.sha256"
@@ -365,17 +368,17 @@ run_real_repo_test() {
 }
 
 run_variant install.sh arch_multitool.sh pacman
-run_variant install_debian.sh arch_multitool_debian.sh apt-get
+run_variant install_debian.sh debian_multitool.sh apt-get
 run_clone_variant install.sh arch_multitool.sh pacman
-run_clone_variant install_debian.sh arch_multitool_debian.sh apt-get
+run_clone_variant install_debian.sh debian_multitool.sh apt-get
 run_migration_variant install.sh arch_multitool.sh pacman
-run_migration_variant install_debian.sh arch_multitool_debian.sh apt-get
+run_migration_variant install_debian.sh debian_multitool.sh apt-get
 run_real_repo_test
 
 # Прямой запуск лаунчеров заменён плашкой; bootstrap помечает своё окружение.
 run_noninteractive_test() {
     local out launcher rc
-    for launcher in arch_multitool.sh arch_multitool_debian.sh; do
+    for launcher in arch_multitool.sh debian_multitool.sh; do
         set +e
         out="$(timeout 10 bash "$ROOT/$launcher" </dev/null 2>&1)"; rc=$?
         set -e

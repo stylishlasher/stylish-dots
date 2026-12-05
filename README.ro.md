@@ -44,7 +44,7 @@ Depozitul este autonom: configurațiile pot fi aplicate manual sau prin utilitar
 - **`config/macshell/`** — pachet local dotfiles-only MacShell (MacShell/MacLock/hypr-macshell/MacGreeter). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
 - **`config/darkshadowshell/`** — pachet local dotfiles-only DarkShadowShell (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`docs/`** — site GitHub Pages personalizat în stil Material You.
-- **`arch_multitool.sh`** — utilitar GUI/cu meniu (Arch), **`arch_multitool_debian.sh`** — adaptare pentru Debian/Ubuntu.
+- **`arch_multitool.sh`** — utilitar GUI/cu meniu (Arch), **`debian_multitool.sh`** — adaptare pentru Debian/Ubuntu.
 - **`modules/`** — module de acțiuni: utilitarul oferă interfața, iar instalarea/aplicarea configurațiilor se face prin module (descărcate la nevoie).
 
 ---
@@ -125,7 +125,7 @@ Fișă de referință: `nvim/cheatsheet.md`; în Neovim apasă `F1`, `<leader>H`
 ```text
 stylish-dots/
 ├── arch_multitool.sh        # utilitar GUI Arch (încarcă modules/)
-├── arch_multitool_debian.sh # utilitar GUI Debian/Ubuntu
+├── debian_multitool.sh # utilitar GUI Debian/Ubuntu
 ├── modules/                 # module de acțiuni (descărcate la nevoie)
 │   ├── lib/                 # common/platform/menu/loader
 │   └── actions/             # fish, neovim, fetches, dotfiles, software, interactive...

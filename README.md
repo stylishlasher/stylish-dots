@@ -47,7 +47,7 @@
 - **`config/fastfetch/presets/`** — пресеты fastfetch: `default`, `mine`, `micro`, `stylish`, `universal`.
 - **`config/mango/`, `config/waybar/`, `config/foot/`, `config/fuzzel/`, `config/mako/`, `config/matugen/`, `config/bin/`** — MangoWC/Wayland dotfiles и утилиты.
 - **`docs/`** — кастомный сайт GitHub Pages в стиле Material You.
-- **`arch_multitool.sh`** — GUI/меню-мультитул (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu адаптация, **`gentoo_multitool.sh`** — Gentoo (emerge, авто-unmask, Serpantinum).
+- **`arch_multitool.sh`** — GUI/меню-мультитул (Arch), **`debian_multitool.sh`** — Debian/Ubuntu адаптация, **`gentoo_multitool.sh`** — Gentoo (emerge, авто-unmask, Serpantinum).
 - **`modules/`** — модули действий: мультитул содержит UI, а установка/применение конфигов выполняется модулями (докачиваются по необходимости).
 
 ---
@@ -169,7 +169,7 @@ gentoo_multitool.sh --full --yes
 ```text
 stylish-dots/
 ├── arch_multitool.sh        # Arch GUI-мультитул (загружает modules/)
-├── arch_multitool_debian.sh # Debian/Ubuntu GUI-мультитул
+├── debian_multitool.sh # Debian/Ubuntu GUI-мультитул
 ├── gentoo_multitool.sh      # Gentoo GUI-мультитул (emerge + Serpantinum)
 ├── gentoo/                  # автономные lib.sh/actions.sh для Gentoo
 ├── modules/                 # модули действий (докачиваются при необходимости)

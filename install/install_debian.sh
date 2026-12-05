@@ -48,7 +48,7 @@ SIG="$MANIFEST.sig"
 # current — символьная ссылка на releases/<id>; переключается одним rename.
 INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/arch-multitool"
 CURRENT="$INSTALL_DIR/current"
-MULTITOOL="$CURRENT/arch_multitool_debian.sh"
+MULTITOOL="$CURRENT/debian_multitool.sh"
 LAUNCHER="${MULTITOOL##*/}"
 
 # --------------------------------- Цвета -------------------------------------
@@ -99,7 +99,7 @@ SELF="${BASH_SOURCE[0]:-}"
 if [[ -n "$SELF" && -f "$SELF" ]]; then
     self_dir="$(cd -- "$(dirname -- "$SELF")" && pwd -P)"
     for cand in "$self_dir" "$self_dir/.."; do
-        if [[ -f "$cand/arch_multitool.sh" && -f "$cand/arch_multitool_debian.sh" \
+        if [[ -f "$cand/arch_multitool.sh" && -f "$cand/debian_multitool.sh" \
            && -f "$cand/modules/lib/multitool.sh" && -d "$cand/config" \
            && -s "$cand/$MANIFEST" && -s "$cand/$SIG" ]]; then
             LOCAL_DIR="$(cd -- "$cand" && pwd -P)"
@@ -121,9 +121,9 @@ ensure_git() {
 # Подпись манифеста + SHA-256 файлов + права доступа + символьные ссылки.
 verify_bundle() {
     local dir="$1" f line rest path target mode expected actual links
-    [[ -f "$dir/arch_multitool.sh" && -f "$dir/arch_multitool_debian.sh" ]] || return 1
+    [[ -f "$dir/arch_multitool.sh" && -f "$dir/debian_multitool.sh" ]] || return 1
     bash -n "$dir/arch_multitool.sh" || return 1
-    bash -n "$dir/arch_multitool_debian.sh" || return 1
+    bash -n "$dir/debian_multitool.sh" || return 1
     [[ -f "$dir/modules/lib/multitool.sh" && -f "$dir/modules/lib/i18n.sh" && -f "$dir/modules/lib/common.sh" ]] || return 1
     [[ -d "$dir/config/fastfetch" && -d "$dir/config/end4" ]] || return 1
     while IFS= read -r -d '' f; do bash -n "$f" || return 1; done < <(find "$dir/modules" -type f -name '*.sh' -print0 2>/dev/null)
@@ -202,7 +202,7 @@ fetch_bundle() {
         say "Копирую лаунчеры, modules/, config/ и манифест из $LOCAL_DIR"
         # tar с исключениями: в кэш не попадают target/, __pycache__ и прочие артефакты сборки
         tar -C "$LOCAL_DIR" -cf - --exclude='*/target' --exclude='*__pycache__' \
-            arch_multitool.sh arch_multitool_debian.sh modules config "$MANIFEST" "$SIG" | tar -xf - -C "$tmp" \
+            arch_multitool.sh debian_multitool.sh modules config "$MANIFEST" "$SIG" | tar -xf - -C "$tmp" \
             || { rm -rf "$tmp"; err "Не удалось скопировать файлы из локальной копии."; return 1; }
     else
         if ! ensure_git; then rm -rf "$tmp"; return 1; fi
@@ -214,7 +214,7 @@ fetch_bundle() {
             rm -rf "$tmp"; err "Не удалось выбрать нужные пути."; return 1
         fi
         say "Коммит: $(git -C "$tmp/repo" rev-parse --short HEAD)"
-        if ! cp "$tmp/repo/arch_multitool.sh" "$tmp/repo/arch_multitool_debian.sh" "$tmp/repo/$MANIFEST" "$tmp/repo/$SIG" "$tmp/"; then
+        if ! cp "$tmp/repo/arch_multitool.sh" "$tmp/repo/debian_multitool.sh" "$tmp/repo/$MANIFEST" "$tmp/repo/$SIG" "$tmp/"; then
             rm -rf "$tmp"; err "В репозитории нет лаунчеров или подписанного манифеста."; return 1
         fi
         if ! mv "$tmp/repo/modules" "$tmp/modules"; then rm -rf "$tmp"; err "В репозитории нет modules/."; return 1; fi

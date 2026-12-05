@@ -2,7 +2,7 @@
 
 🇷🇺 [Русский](../README.md) · 🇬🇧 [English](README.en.md) · 🇷🇴 Română
 
-Sistemul modular al stylish-dots. Utilitarele (`arch_multitool.sh`, `arch_multitool_debian.sh`) se ocupă de interfață/meniu, iar acțiunile sunt în module.
+Sistemul modular al stylish-dots. Utilitarele (`arch_multitool.sh`, `debian_multitool.sh`) se ocupă de interfață/meniu, iar acțiunile sunt în module.
 
 ## Structură
 

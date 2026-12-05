@@ -9,7 +9,7 @@ MANIFEST=bundle.sha256
 SIG="$MANIFEST.sig"
 PUB=bundle.pub
 KEY="${STYLISH_SIGNING_KEY:-$HOME/.local/share/stylish-dots/signing.key}"
-PATHS=(arch_multitool.sh arch_multitool_debian.sh modules config)
+PATHS=(arch_multitool.sh debian_multitool.sh modules config)
 # Те же исключения, что и у bootstrap в tar: сборка не попадает в кэш.
 FIND_EXPR=( -path '*/target' -prune -o -path '*__pycache__' -prune -o )
 

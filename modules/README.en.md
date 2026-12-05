@@ -2,7 +2,7 @@
 
 🇷🇺 [Русский](../README.md) · 🇬🇧 English · 🇷🇴 [Română](README.ro.md)
 
-The modular system of stylish-dots. The multitools (`arch_multitool.sh`, `arch_multitool_debian.sh`) handle the UI/menu, while the actions live in modules.
+The modular system of stylish-dots. The multitools (`arch_multitool.sh`, `debian_multitool.sh`) handle the UI/menu, while the actions live in modules.
 
 ## Structure
 

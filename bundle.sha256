@@ -1158,7 +1158,6 @@
 # mode 644 modules/lib/multitool.sh
 # mode 644 modules/lib/platform.sh
 # mode 755 arch_multitool.sh
-# mode 755 arch_multitool_debian.sh
 # mode 755 config/bin/clipkeep
 # mode 755 config/bin/converttool
 # mode 755 config/bin/csorting
@@ -1323,8 +1322,8 @@
 # mode 755 config/stylishshell/scripts/stylishshell-matugen
 # mode 755 config/stylishshell/scripts/stylishshell-wallpaper
 # mode 755 config/waybar/scripts/distro-icon.sh
+# mode 755 debian_multitool.sh
 7c645804bdf90fc068350a35a960a7f05cd611e527d7279140c5ed00d52dc518  arch_multitool.sh
-011b05fadc66d5d97013a9781c1ac0cbcefcd5943c87b984d7b1d1cc29f09ca2  arch_multitool_debian.sh
 111199969a87c1cdf51b2f219daba6405503801a5d8b5ffeb6528d7b6f48e842  config/bin/clipkeep
 119986b93be00ea3dd7ff207f69450bab303c55358f713f1af9e2635831dc982  config/bin/converttool
 593cc44fba5d93c16a2ca9aee36aa5d765097446ed1bcd5646f9d153ec85e89e  config/bin/csorting
@@ -2622,9 +2621,10 @@ fe460f1f726fbdd626f7a8e1991d3df8a07980fe3499f17706e86dd5e0dfd75a  config/waybar/
 3bad2298c2101089ddd24f6d987cdce3b1593e59e4cc3c48250bf765e4ea2297  config/waybar/dock.jsonc
 777ca5b185e94f130ec3004055cd4f44018b7af96ba497206c13594605ca1248  config/waybar/scripts/distro-icon.sh
 07d7f200ed46ae3e695121cc929bd4931a12a8c81838fac659de81f2a69db687  config/waybar/style.css
-55ffec4056f06000f807615aa9498ab4b1477e2fc3ae2ae0bf88d129d282e88c  modules/README.en.md
-0e7a959f3d4850cf64e776a99b1403ef801a093997e00c81aafb2e7a6620ce5e  modules/README.md
-37d3c639bfbdd982d011adb78f73671ac127c2c1b9640ab82af437142930a1fa  modules/README.ro.md
+011b05fadc66d5d97013a9781c1ac0cbcefcd5943c87b984d7b1d1cc29f09ca2  debian_multitool.sh
+84a8d6ee627f451ebd90c085db57d43ebfeea80756ed1185f2e1b6e16bb86943  modules/README.en.md
+d0b436255aa1d99a813e02cf93ee58a6d1936acfa127449d2a5da75eb53a9dc0  modules/README.md
+e8af1f74cca67b158ae4f16a89cd5a2eb3292129710433f2b8366b21c5c0eb71  modules/README.ro.md
 0996db8388a147678550b8d151837d7c6fc2753275161de734c6e8120d0b3811  modules/actions/audit.sh
 bf0cb77d2f774774e0380f495145ae05824e00af4d7a613f2fc07fad94d37d51  modules/actions/backup.sh
 f532b5153f9dbe557c3f7433e98bb301e4e0275c02b7ce11ac8868fe020b1948  modules/actions/console.sh
