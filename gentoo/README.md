@@ -31,6 +31,8 @@ gentoo_multitool.sh --full    # полная установка без меню
 - fish + fisher + плагины (tide, fzf.fish, z, autopair, done, bass, nvm, git);
 - Neovim preset `lazyvim-stylish` + LazyVim sync;
 - Flatpak + Flathub;
+- анимированный 3D-fetch [areofyl/fetch](https://github.com/areofyl/fetch):
+  исходники в `~/src/fetch`, сборка через `make`, установка в `/usr/local/bin/fetch`;
 - официальный установщик Serpantinum (`install.serpantinum.dev`);
 - копирование JSON-пресетов из `config/themes/` в
   `~/.local/state/serpantinum/presets/`;

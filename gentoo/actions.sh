@@ -29,6 +29,9 @@ GENTOO_ESSENTIALS=(
     x11-themes/bibata-xcursors
 )
 
+FETCH_SRC="${FETCH_SRC:-$HOME/src/fetch}"
+FETCH_REPO="${FETCH_REPO:-https://github.com/areofyl/fetch.git}"
+
 action_install_gentoo_essentials() {
     ensure_sudo || return 1
     info "Устанавливаю базовый набор Gentoo-утилит…"
@@ -123,6 +126,27 @@ action_install_flatpak() {
     pkg_install sys-apps/flatpak || return 1
     sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
     ok "Flatpak + Flathub готовы."
+}
+
+action_install_fetch() {
+    ensure_sudo || return 1
+    pkg_install dev-vcs/git dev-build/make sys-devel/gcc || true
+
+    mkdir -p "$(dirname "$FETCH_SRC")" || return 1
+    if [[ -d "$FETCH_SRC/.git" ]]; then
+        info "Обновляю исходники fetch в $FETCH_SRC…"
+        git -C "$FETCH_SRC" pull --ff-only || warn "Не удалось обновить fetch, собираю текущую версию."
+    else
+        info "Клонирую areofyl/fetch в $FETCH_SRC…"
+        git clone --depth 1 "$FETCH_REPO" "$FETCH_SRC" || {
+            err "Не удалось склонировать fetch."
+            return 1
+        }
+    fi
+
+    ( cd "$FETCH_SRC" && make ) || { err "Сборка fetch не удалась."; return 1; }
+    ( cd "$FETCH_SRC" && sudo make install ) || { err "Установка fetch не удалась."; return 1; }
+    ok "fetch установлен: $(command -v fetch)"
 }
 
 action_apply_gentoo_configs() {
@@ -233,6 +257,7 @@ action_gentoo_full() {
     action_install_fish || true
     action_install_neovim lazyvim-stylish || true
     action_install_flatpak || true
+    action_install_fetch || true
     action_install_serpantinum || true
     action_apply_gentoo_configs || true
     ok "Gentoo full setup завершён."
@@ -251,6 +276,7 @@ action_gentoo_menu() {
             "8|Применить конфиги fish/Neovim из репозитория" \
             "9|Аудит системы" \
             "10|Обновить систему (emaint + @world)" \
+            "11|3D fetch (areofyl/fetch): сборка и установка" \
             "0|Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
@@ -263,6 +289,7 @@ action_gentoo_menu() {
             8) action_apply_gentoo_configs; pause ;;
             9) audit; pause ;;
             10) ensure_sudo && pkg_update; pause ;;
+            11) action_install_fetch; pause ;;
             0) return 0 ;;
         esac
     done
