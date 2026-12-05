@@ -2,7 +2,7 @@
 
 🇷🇺 Русский · 🇬🇧 [English](README.en.md) · 🇷🇴 [Română](README.ro.md)
 
-Личные dotfiles и установщик для Arch Linux: **end-4 / illogical-impulse** (Hyprland + Quickshell), **fish**, **Neovim presets**, темы Serpantinum, MangoWC и универсальный `arch_multitool.sh`.
+Личные dotfiles и установщик для Arch Linux: **end-4 / illogical-impulse** (Hyprland + Quickshell), **fish**, **Neovim presets**, темы Serpantinum, MangoWC, `arch_multitool.sh` и `gentoo_multitool.sh`.
 
 > **Авторство end-4:** профиль `end4/` — это моя персональная конфигурация/надстройки поверх [**end-4/dots-hyprland** (illogical-impulse)](https://github.com/end-4/dots-hyprland). Оригинальный проект, базовая shell/архитектура и заслуга за dots-hyprland принадлежат [end-4](https://github.com/end-4).
 
@@ -47,7 +47,7 @@
 - **`config/fastfetch/presets/`** — пресеты fastfetch: `default`, `mine`, `micro`, `stylish`, `universal`.
 - **`config/mango/`, `config/waybar/`, `config/foot/`, `config/fuzzel/`, `config/mako/`, `config/matugen/`, `config/bin/`** — MangoWC/Wayland dotfiles и утилиты.
 - **`docs/`** — кастомный сайт GitHub Pages в стиле Material You.
-- **`arch_multitool.sh`** — GUI/меню-мультитул (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu адаптация.
+- **`arch_multitool.sh`** — GUI/меню-мультитул (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu адаптация, **`gentoo_multitool.sh`** — Gentoo (emerge, авто-unmask, Serpantinum).
 - **`modules/`** — модули действий: мультитул содержит UI, а установка/применение конфигов выполняется модулями (докачиваются по необходимости).
 
 ---
@@ -134,6 +134,8 @@ bash install/install_debian.sh
 stylish-dots/
 ├── arch_multitool.sh        # Arch GUI-мультитул (загружает modules/)
 ├── arch_multitool_debian.sh # Debian/Ubuntu GUI-мультитул
+├── gentoo_multitool.sh      # Gentoo GUI-мультитул (emerge + Serpantinum)
+├── gentoo/                  # автономные lib.sh/actions.sh для Gentoo
 ├── modules/                 # модули действий (докачиваются при необходимости)
 │   ├── lib/                 # common/platform/menu/loader
 │   └── actions/             # fish, neovim, fetches, dotfiles, software, interactive...

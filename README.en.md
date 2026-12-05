@@ -2,7 +2,7 @@
 
 🇷🇺 [Русский](README.md) · 🇬🇧 English · 🇷🇴 [Română](README.ro.md)
 
-Personal dotfiles and an installer for Arch Linux: **end-4 / illogical-impulse** (Hyprland + Quickshell), **fish**, **Neovim presets**, Serpantinum themes, MangoWC, and the all-in-one `arch_multitool.sh`.
+Personal dotfiles and an installer for Arch Linux: **end-4 / illogical-impulse** (Hyprland + Quickshell), **fish**, **Neovim presets**, Serpantinum themes, MangoWC, `arch_multitool.sh` and `gentoo_multitool.sh`.
 
 > **Credit to end-4:** the `end4/` profile is my personal configuration/add-ons on top of [**end-4/dots-hyprland** (illogical-impulse)](https://github.com/end-4/dots-hyprland). The original project, the base shell/architecture, and all credit for dots-hyprland belong to [end-4](https://github.com/end-4).
 
@@ -46,7 +46,7 @@ The repository is self-contained: you can apply the configs manually or through 
 - **`config/macshell/`** — local dotfiles-only MacShell package (MacShell/MacLock/hypr-macshell/MacGreeter assets). Upstream: [0-ss/MacShell](https://github.com/0-ss/MacShell).
 - **`config/darkshadowshell/`** — local dotfiles-only DarkShadowShell package (bin/config/quickshell/lua/sounds/settings/wallpapers). Upstream: [shadowww-dev/DarkShadowShell](https://github.com/shadowww-dev/DarkShadowShell).
 - **`docs/`** — custom GitHub Pages site in Material You style.
-- **`arch_multitool.sh`** — GUI/menu multitool (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu adaptation.
+- **`arch_multitool.sh`** — GUI/menu multitool (Arch), **`arch_multitool_debian.sh`** — Debian/Ubuntu adaptation, **`gentoo_multitool.sh`** — Gentoo (emerge, auto-unmask, Serpantinum).
 - **`modules/`** — action modules: the multitool provides the UI, while installing/applying configs is handled by the modules (downloaded on demand).
 
 ---
@@ -133,6 +133,8 @@ Cheatsheet: `nvim/cheatsheet.md`; in Neovim, press `F1`, `<leader>H`, or `:Cheat
 stylish-dots/
 ├── arch_multitool.sh        # Arch GUI multitool (loads modules/)
 ├── arch_multitool_debian.sh # Debian/Ubuntu GUI multitool
+├── gentoo_multitool.sh      # Gentoo GUI multitool (emerge + Serpantinum)
+├── gentoo/                  # standalone lib.sh/actions.sh for Gentoo
 ├── modules/                 # action modules (downloaded on demand)
 │   ├── lib/                 # common/platform/menu/loader
 │   └── actions/             # fish, neovim, fetches, dotfiles, software, interactive...
