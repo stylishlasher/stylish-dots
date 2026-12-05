@@ -300,6 +300,41 @@ action_backup_configs() { backup_configs; }
 action_restore_configs() { restore_configs "${1:-}"; }
 action_doctor() { doctor; }
 
+# ---- Media / messengers ------------------------------------------------------
+
+action_install_media_apps() {
+    ensure_sudo || return 1
+    info "Ставлю Spotify, Telegram и Vesktop…"
+    pkg_install media-sound/spotify net-im/telegram-desktop-bin net-im/vesktop-bin || {
+        warn "Часть пакетов не установилась — проверь вывод emerge выше."
+        return 1
+    }
+    ok "Spotify, Telegram и Vesktop установлены."
+}
+
+action_fix_spicetify() {
+    local user spicetify
+    user="$(id -un)"
+    spicetify="$HOME/.spicetify/spicetify"
+    [[ -x "$spicetify" ]] || spicetify="$(command -v spicetify 2>/dev/null || true)"
+    [[ -n "$spicetify" ]] || { err "Spicetify не найден (~/.spicetify/spicetify)."; return 1; }
+    [[ -d /opt/spotify ]] || { err "Spotify не установлен в /opt/spotify."; return 1; }
+
+    ensure_sudo || return 1
+    if has setfacl; then
+        sudo setfacl -R -m "u:${user}:rwX" /opt/spotify || return 1
+        sudo setfacl -R -d -m "u:${user}:rwX" /opt/spotify || return 1
+        ok "ACL на /opt/spotify выданы пользователю $user."
+    else
+        sudo chown -R "$user:$user" /opt/spotify || return 1
+        ok "Владелец /opt/spotify изменён на $user."
+    fi
+
+    info "Применяю Spicetify (Spotify лучше полностью закрыть)…"
+    "$spicetify" backup apply || return 1
+    ok "Spicetify применён. Перезапусти Spotify."
+}
+
 # ---- Serpantinum ------------------------------------------------------------
 
 action_install_serpantinum_presets() {
@@ -424,6 +459,8 @@ action_gentoo_menu() {
             "13|⬆️  Обновить систему (emaint + @world)" \
             "14|🌀 3D fetch (areofyl/fetch)" \
             "15|📋 Аудит системы" \
+            "16|🎵 Spotify + Telegram + Vesktop" \
+            "17|🧩 Spicetify: ACL + применение темы" \
             "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
@@ -441,6 +478,8 @@ action_gentoo_menu() {
             13) ensure_sudo && pkg_update; pause ;;
             14) action_install_fetch; pause ;;
             15) audit; pause ;;
+            16) action_install_media_apps; pause ;;
+            17) action_fix_spicetify; pause ;;
             0) return 0 ;;
         esac
     done

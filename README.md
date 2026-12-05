@@ -113,6 +113,8 @@ bash install/install_gentoo.sh
 | Serpantinum | официальный установщик + пресеты из `config/themes/` |
 | Темы | ghostty `theme = serpantinum` + tide-цвета из палитры |
 | 3D fetch | `areofyl/fetch` → `~/src/fetch`, `/usr/local/bin/fetch` |
+| Медиа | Spotify + Telegram + Vesktop |
+| Spicetify | ACL на `/opt/spotify` + `spicetify backup apply` |
 | Бэкапы | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
 | Doctor | проверка пакетов, тем, демона и интеграций |
 | Пресеты | сохранение текущего Serpantinum в `~` и `config/themes/` |
