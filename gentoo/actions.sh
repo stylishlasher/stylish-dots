@@ -310,7 +310,7 @@ action_install_media_apps() {
 
 ensure_spicetify() {
     local exe="$HOME/.spicetify/spicetify" tmp
-    [[ -x "$exe" ]] && return 0
+    [[ -x "$exe" ]] && { mkdir -p "$HOME/.local/bin"; ln -sf "$exe" "$HOME/.local/bin/spicetify" 2>/dev/null || true; return 0; }
     has spicetify && return 0
     has curl || { err "curl не найден — нужен для установки Spicetify."; return 1; }
     info "Spicetify CLI не найден — скачиваю…"
@@ -323,6 +323,8 @@ ensure_spicetify() {
     sh "$tmp" || { rm -f "$tmp"; err "Установка Spicetify не удалась."; return 1; }
     rm -f "$tmp"
     [[ -x "$HOME/.spicetify/spicetify" ]] || { err "Spicetify не появился в ~/.spicetify."; return 1; }
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$HOME/.spicetify/spicetify" "$HOME/.local/bin/spicetify" 2>/dev/null || true
     ok "Spicetify CLI установлен."
 }
 
