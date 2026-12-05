@@ -28,6 +28,22 @@ REPO_SLUG="${REPO_SLUG:-stylishlasher/stylish-dots}"
 REPO_BRANCH="${REPO_BRANCH:-main}"
 REPO_URL="https://github.com/${REPO_SLUG}.git"
 
+# ---------------------------- Детект дистрибутива -----------------------------
+# На Gentoo используется отдельный автономный установщик/мультитул.
+if [[ -f /etc/gentoo-release ]] || { [[ -f /etc/os-release ]] && grep -qiE '^(ID|ID_LIKE)=.*gentoo' /etc/os-release; }; then
+    printf '%s\n' "Обнаружен Gentoo — переключаюсь на install/install_gentoo.sh" >&2
+    self_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-}")" 2>/dev/null && pwd -P || true)"
+    if [[ -n "${BASH_SOURCE[0]:-}" && -n "$self_dir" && -f "$self_dir/install_gentoo.sh" ]]; then
+        exec bash "$self_dir/install_gentoo.sh" "$@"
+    fi
+    gentoo_installer="$(mktemp /tmp/install_gentoo.XXXXXX)" || exit 1
+    curl -fsSL "https://raw.githubusercontent.com/${REPO_SLUG}/${REPO_BRANCH}/install/install_gentoo.sh" -o "$gentoo_installer" || {
+        rm -f "$gentoo_installer"
+        exit 1
+    }
+    exec bash "$gentoo_installer" "$@"
+fi
+
 # Якорь доверия: публичный ключ вшит в установщик, а не берётся из репозитория
 # или из окружения. Подменить его можно только изменив сам установщик.
 BUNDLE_PUBKEY="$(cat <<'SD_PUBKEY'
