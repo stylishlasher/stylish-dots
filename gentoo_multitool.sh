@@ -10,7 +10,7 @@ if [[ "${STYLISH_BOOTSTRAPPED:-}" != "1" ]]; then
     exit 1
 fi
 
-TOOL_NAME="Gentoo Multitool v1"
+TOOL_NAME="Gentoo Multitool"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 LIB="$SCRIPT_DIR/gentoo/lib.sh"
 ACTIONS="$SCRIPT_DIR/gentoo/actions.sh"
@@ -29,32 +29,64 @@ source "$ACTIONS"
 
 show_help() {
     cat <<EOF
-${BOLD}${TOOL_NAME}${NC}
-  -h, --help   Показать эту справку
-  -a, --audit  Быстрый аудит системы
-  -f, --full   Полная установка без меню
-Без опций открывается интерактивное меню.
+${BOLD}${TOOL_NAME} v${VERSION}${NC} — установка и обслуживание Gentoo
+
+Использование:
+  gentoo_multitool.sh [опции]
+
+Опции:
+  -h, --help              Эта справка
+  -V, --version           Версия
+  -y, --yes               Не спрашивать подтверждения
+  -f, --full              Полная установка без меню
+  -a, --audit             Аудит системы
+  -d, --doctor            Диагностика (что установлено / что сломано)
+  -b, --backup            Бэкап fish/nvim/ghostty/fastfetch/Serpantinum
+  -r, --restore [FILE]    Восстановить бэкап (или выбрать из списка)
+      --fetch             Собрать и установить areofyl/fetch
+      --save-preset [NAME] Сохранить текущий пресет Serpantinum в ~ и repo
+
+Примеры:
+  gentoo_multitool.sh --doctor
+  gentoo_multitool.sh --backup
+  gentoo_multitool.sh --restore
+  gentoo_multitool.sh --save-preset "Lislash Current"
+  gentoo_multitool.sh --full --yes
 
 Bootstrap:
   curl -fsSL https://raw.githubusercontent.com/stylishlasher/stylish-dots/main/install/install_gentoo.sh | bash
 EOF
 }
 
-gentoo_multitool_main() {
-    case "${1:-}" in
-        -h|--help) show_help; exit 0 ;;
-        -a|--audit) audit; exit 0 ;;
-        -f|--full) action_gentoo_full; exit 0 ;;
-        "")
-            if [[ ! -t 0 ]]; then
-                warn "Интерактивный ввод недоступен."
-                show_help
-                exit 1
-            fi
-            action_gentoo_menu
-            ;;
-        *) err "Неизвестная опция: $1"; show_help; exit 1 ;;
+ASSUME_YES=0
+ARGS=()
+while (( $# )); do
+    case "$1" in
+        -y|--yes) ASSUME_YES=1; shift ;;
+        *) ARGS+=("$1"); shift ;;
     esac
-}
+done
+set -- "${ARGS[@]:-}"
+export ASSUME_YES
 
-gentoo_multitool_main "$@"
+case "${1:-}" in
+    -h|--help) show_help; exit 0 ;;
+    -V|--version) echo "${TOOL_NAME} v${VERSION}"; exit 0 ;;
+    -a|--audit) audit; exit $? ;;
+    -d|--doctor) doctor; exit $? ;;
+    -b|--backup) backup_configs; exit $? ;;
+    -r|--restore) restore_configs "${2:-}"; exit $? ;;
+    -f|--full) action_gentoo_full; exit $? ;;
+    --fetch) action_install_fetch; exit $? ;;
+    --save-preset) action_save_serpantinum_preset "${2:-}"; exit $? ;;
+    "")
+        if [[ ! -t 0 ]]; then
+            warn "Интерактивный ввод недоступен."
+            show_help
+            exit 1
+        fi
+        banner
+        action_gentoo_menu
+        ;;
+    *) err "Неизвестная опция: $1"; show_help; exit 1 ;;
+esac

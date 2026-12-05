@@ -17,9 +17,15 @@ bash install/install_gentoo.sh
 Опции:
 
 ```bash
-gentoo_multitool.sh --help    # справка
-gentoo_multitool.sh --audit   # аудит системы
-gentoo_multitool.sh --full    # полная установка без меню
+gentoo_multitool.sh --help          # справка
+gentoo_multitool.sh --version       # версия
+gentoo_multitool.sh --audit         # аудит системы
+gentoo_multitool.sh --doctor        # проверка пакетов/тем/демона
+gentoo_multitool.sh --backup        # бэкап конфигов
+gentoo_multitool.sh --restore       # восстановить бэкап
+gentoo_multitool.sh --fetch         # собрать/поставить 3D fetch
+gentoo_multitool.sh --save-preset   # сохранить текущий пресет Serpantinum
+gentoo_multitool.sh --full --yes    # полная установка без вопросов
 ```
 
 ## Что умеет
@@ -40,7 +46,15 @@ gentoo_multitool.sh --full    # полная установка без меню
   `~/.config/ghostty/themes/serpantinum`, в конфиг добавляется
   `theme = serpantinum`;
 - пользовательский шаблон Serpantinum для fish: цвета tide-приглашения
-  (`tide_*`) генерируются из той же палитры, что и остальная тема.
+  (`tide_*`) генерируются из той же палитры, что и остальная тема;
+- сохранение текущего пресета Serpantinum (`settings` + `palette` + `widgets`
+  + `wallpapers`) в `~/<slug>.json`, `~/.local/state/serpantinum/presets/`
+  и `config/themes/`; опасный `enabled=false` для активного монитора
+  автоматически исправляется;
+- бэкап и восстановление fish/nvim/ghostty/fastfetch/Serpantinum в
+  `~/.local/state/gentoo-multitool/backups/*.tar.gz`;
+- `--doctor`: проверяет пакеты, binhost, темы ghostty/tide, демон
+  Serpantinum и `theme.apps`.
 
 ## Структура
 

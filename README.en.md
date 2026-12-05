@@ -94,6 +94,40 @@ bash install/install_debian.sh
 
 ---
 
+## Gentoo Multitool
+
+A standalone Gentoo multitool: **it does not touch the signed `modules/` bundle**, so the Arch/Debian installers stay intact. Code: `gentoo_multitool.sh`, `gentoo/lib.sh`, `gentoo/actions.sh`, bootstrap `install/install_gentoo.sh`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stylishlasher/stylish-dots/main/install/install_gentoo.sh | bash
+# or from a clone
+bash install/install_gentoo.sh
+```
+
+| Feature | Details |
+| --- | --- |
+| Full setup | utilities, fish, Neovim/LazyVim, Flatpak, Serpantinum, 3D fetch |
+| Portage | name→atom mapping, `--autounmask-continue`, binhost |
+| Fish | fisher + tide/fzf/z/autopair/done/bass/nvm |
+| Serpantinum | official installer + presets from `config/themes/` |
+| Themes | ghostty `theme = serpantinum` + tide colors from the palette |
+| 3D fetch | `areofyl/fetch` → `~/src/fetch`, `/usr/local/bin/fetch` |
+| Backups | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
+| Doctor | checks packages, themes, daemon and integrations |
+| Presets | snapshot current Serpantinum into `~` and `config/themes/` |
+
+CLI:
+
+```bash
+gentoo_multitool.sh --doctor
+gentoo_multitool.sh --backup
+gentoo_multitool.sh --restore
+gentoo_multitool.sh --save-preset "Lislash Current"
+gentoo_multitool.sh --full --yes
+```
+
+Flags: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--fetch`, `--save-preset [NAME]`.
+
 ## Dotfiles profiles
 
 The **full interactive install** (menu option 1) is a four-step wizard: dotfiles profile, software, configs and presets, then a summary with confirmation. Everything is optional: nothing is installed unless you tick it, and the profile can be skipped. The "SDDM theme for profile" checkbox installs only the theme matching your chosen dots; if no profile is picked, a separate question asks which theme to use.

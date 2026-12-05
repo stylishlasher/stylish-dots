@@ -10,11 +10,14 @@
 : "${THEME_DIR:=$SERPANTINUM_STATE_DIR/presets}"
 : "${LOG_FILE:=${XDG_STATE_HOME:-$HOME/.local/state}/gentoo_multitool.log}"
 : "${FISH_PLUGINS:=jorgebucaran/fisher IlanCosman/tide PatrickF1/fzf.fish jethrokuan/z jorgebucaran/autopair.fish franciscolourenco/done edc/bass jorgebucaran/nvm.fish jhillyerd/plugin-git nickeb96/puffer-fish}"
-export REPO_SLUG REPO_BRANCH CONFIG_TARBALL SERPANTINUM_STATE_DIR THEME_DIR LOG_FILE FISH_PLUGINS
+: "${BACKUP_DIR:=${XDG_STATE_HOME:-$HOME/.local/state}/gentoo-multitool/backups}"
+: "${VERSION:=1.1.0}"
+export REPO_SLUG REPO_BRANCH CONFIG_TARBALL SERPANTINUM_STATE_DIR THEME_DIR LOG_FILE FISH_PLUGINS BACKUP_DIR VERSION
 
 WORK_DIR=""
 SUDO_KEEPALIVE_PID=""
 MENU_CHOICE=""
+LAST_BACKUP=""
 
 if [[ -t 1 ]]; then
     RED=$'\033[0;31m'; GREEN=$'\033[0;32m'; YELLOW=$'\033[1;33m'
@@ -33,7 +36,7 @@ ok()   { echo -e "${GREEN}[✓] $*${NC}"; log "OK    $*"; }
 has()  { command -v "$1" &>/dev/null; }
 pause(){ echo; read -rp "${YELLOW}Нажми Enter…${NC}" _ || true; }
 is_interactive(){ [[ -t 0 && -t 1 ]]; }
-confirm(){ local ans=""; read -rp "${YELLOW}$1 [y/N]: ${NC}" ans || return 1; [[ "$ans" =~ ^[YyДдDd]$ ]]; }
+confirm(){ [[ "${ASSUME_YES:-0}" == "1" ]] && return 0; local ans=""; read -rp "${YELLOW}$1 [y/N]: ${NC}" ans || return 1; [[ "$ans" =~ ^[YyДдDd]$ ]]; }
 
 cleanup() {
     [[ -n "$SUDO_KEEPALIVE_PID" ]] && kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true
@@ -200,4 +203,94 @@ audit() {
     has flatpak && echo "Flatpak: $(flatpak list --app 2>/dev/null | wc -l) apps"
     has ghostty && echo "Ghostty: $(ghostty +version 2>/dev/null | awk '/- version:/ {print $3; exit}')"
     has serpantinum && echo "Serpantinum: $(serpantinum --version 2>/dev/null | head -1)"
+}
+
+banner() {
+    local host pkgs
+    host="$(hostname 2>/dev/null || echo gentoo)"
+    pkgs="?"
+    has emerge && pkgs="$(find /var/db/pkg -mindepth 2 -maxdepth 2 -type d 2>/dev/null | wc -l)"
+    printf '%s\n' \
+        "${CYAN}${BOLD}  ╭──────────────────────────────────────────────────────╮${NC}" \
+        "${CYAN}${BOLD}  │  GENTOO MULTITOOL  ·  stylish-dots  ·  v${VERSION}         │${NC}" \
+        "${CYAN}  │  emerge · fish · neovim · ghostty · Serpantinum       │${NC}" \
+        "${CYAN}  ╰──────────────────────────────────────────────────────╯${NC}" \
+        "   ${BOLD}Host:${NC} $host   ${BOLD}Kernel:${NC} $(uname -r)   ${BOLD}Portage:${NC} $pkgs pkg"
+}
+
+doctor() {
+    local okc=0 warnc=0 failc=0 c apps avail
+    echo -e "${BOLD}${CYAN}╭─ Doctor ──────────────────────────────────────────────╮${NC}"
+    _doc_ok()   { printf "  ${GREEN}✓${NC} %-15s %s\n" "$1" "${2:-}"; okc=$((okc + 1)); }
+    _doc_warn() { printf "  ${YELLOW}⚠${NC} %-15s %s\n" "$1" "${2:-}"; warnc=$((warnc + 1)); }
+    _doc_bad()  { printf "  ${RED}✗${NC} %-15s %s\n" "$1" "${2:-}"; failc=$((failc + 1)); }
+
+    for c in emerge portageq git fish nvim ghostty flatpak serpantinum fastfetch; do
+        if has "$c"; then _doc_ok "$c" "$(command -v "$c")"; else _doc_warn "$c" "не найден"; fi
+    done
+    if has fetch; then _doc_ok fetch "$(fetch --version 2>/dev/null | head -1)"; else _doc_warn fetch "3D fetch не установлен"; fi
+
+    [[ -s /etc/portage/binrepos.conf ]] && _doc_ok binhost "/etc/portage/binrepos.conf" || _doc_warn binhost "не настроен"
+    [[ -f "$HOME/.config/ghostty/themes/serpantinum" ]] && _doc_ok ghostty-theme "сгенерирована" || _doc_warn ghostty-theme "нет темы"
+    [[ -f "$HOME/.config/fish/conf.d/serpantinum.fish" ]] && _doc_ok tide-theme "сгенерирована" || _doc_warn tide-theme "нет темы"
+
+    if has serpantinumd && serpantinumd status >/dev/null 2>&1; then
+        _doc_ok serpantinumd "запущен"
+    else
+        _doc_warn serpantinumd "не запущен"
+    fi
+
+    if has serpantinum; then
+        apps="$(serpantinum config get theme.apps 2>/dev/null || true)"
+        if [[ "$apps" == *ghostty* && "$apps" == *fish* ]]; then
+            _doc_ok theme-apps "ghostty + fish включены"
+        else
+            _doc_warn theme-apps "ghostty/fish не включены"
+        fi
+    fi
+
+    avail="$(df -h / | awk 'NR==2 {print $4}')"
+    _doc_ok disk "свободно $avail"
+
+    echo -e "${CYAN}╰──────────────────────────────────────────────────────╯${NC}"
+    echo -e "  ${GREEN}OK: $okc${NC}   ${YELLOW}WARN: $warnc${NC}   ${RED}FAIL: $failc${NC}"
+    (( failc == 0 ))
+}
+
+backup_configs() {
+    local ts archive p
+    ts="$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$BACKUP_DIR" || return 1
+    archive="$BACKUP_DIR/$ts.tar.gz"
+    local -a paths=(.config/fish .config/nvim .config/ghostty .config/fastfetch \
+        .config/serpantinum/settings.json .config/serpantinum/matugen \
+        .local/state/serpantinum/presets)
+    local -a existing=()
+    for p in "${paths[@]}"; do
+        [[ -e "$HOME/$p" || -L "$HOME/$p" ]] && existing+=("$p")
+    done
+    (( ${#existing[@]} )) || { warn "Нечего бэкапить."; return 1; }
+    tar -czf "$archive" -C "$HOME" "${existing[@]}" || { err "Не удалось создать бэкап."; return 1; }
+    LAST_BACKUP="$archive"
+    ok "Бэкап создан: $archive"
+}
+
+restore_configs() {
+    local archive="${1:-}" f
+    if [[ -z "$archive" ]]; then
+        local -a items=() files=()
+        local i=1
+        while IFS= read -r f; do
+            files+=("$f")
+            items+=("$i|$(basename "$f")")
+            i=$((i + 1))
+        done < <(find "$BACKUP_DIR" -maxdepth 1 -type f -name '*.tar.gz' -printf '%p\n' 2>/dev/null | sort -r)
+        (( ${#items[@]} )) || { warn "Бэкапов нет: $BACKUP_DIR"; return 1; }
+        menu_select "Восстановить бэкап" "${items[@]}" || return 0
+        archive="${files[$((MENU_CHOICE - 1))]}"
+    fi
+    [[ -f "$archive" ]] || { err "Файл не найден: $archive"; return 1; }
+    confirm "Восстановить $archive поверх текущих конфигов?" || return 1
+    tar -xzf "$archive" -C "$HOME" || { err "Не удалось восстановить."; return 1; }
+    ok "Восстановлено: $archive"
 }

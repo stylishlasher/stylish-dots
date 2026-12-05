@@ -157,6 +157,149 @@ action_apply_gentoo_configs() {
     ok "Конфиги fish и Neovim применены."
 }
 
+# Snapshot the current Serpantinum setup (settings, palette, widgets, wallpaper).
+action_save_serpantinum_preset() {
+    has serpantinum || { err "CLI serpantinum не найден."; return 1; }
+    has python3 || { err "python3 не найден."; return 1; }
+    local name="${1:-}"
+    if [[ -z "$name" ]] && is_interactive; then
+        read -rp "Имя пресета [Lislash Current]: " name || true
+    fi
+    name="${name:-Lislash Current}"
+    local slug
+    slug="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+    [[ -n "$slug" ]] || slug="serpantinum-preset"
+
+    local tmp payload preset
+    tmp="$(mktemp -d /tmp/serpantinum-preset.XXXXXX)" || return 1
+    payload="$tmp/payload.json"
+    preset="$tmp/$slug.json"
+
+    python3 - "$payload" "$name" <<'PY'
+import glob, json, os, subprocess, sys, time
+out, name = sys.argv[1], sys.argv[2]
+settings = json.load(open(os.path.expanduser('~/.config/serpantinum/settings.json')))
+palette_path = os.path.expanduser('~/.local/state/serpantinum/qs_colors.json')
+palette = json.load(open(palette_path)) if os.path.isfile(palette_path) else settings.get('theme', {}).get('colors', {})
+
+wallpapers = {}
+for f in glob.glob(os.path.expanduser('~/.cache/serpantinum/wallpaper/current_*')):
+    base = os.path.basename(f)
+    low = base.lower()
+    if low.endswith(('_name', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.mp4', '.mkv', '.mov', '.webm')):
+        continue
+    mon = base[len('current_'):]
+    try:
+        raw = open(f, 'rb').read()
+    except OSError:
+        continue
+    path = raw.decode('utf-8', 'ignore').strip()
+    if path.startswith('/'):
+        wallpapers[mon] = path
+if not wallpapers:
+    try:
+        path = subprocess.check_output(['serpantinum', 'info', 'wallpaper'], text=True).strip()
+    except Exception:
+        path = ''
+    if path:
+        monitors = list(settings.get('display', {}).get('monitors', {}))
+        wallpapers[monitors[0] if monitors else 'eDP-2'] = path
+
+active = set()
+try:
+    monitors_json = subprocess.check_output(['hyprctl', 'monitors', '-j'], text=True)
+    active = {m.get('name') for m in json.loads(monitors_json)}
+except Exception:
+    pass
+mons = settings.setdefault('display', {}).setdefault('monitors', {})
+for mon, cfg in mons.items():
+    if not cfg:
+        mons[mon] = cfg = {}
+    if not active or mon in active:
+        cfg['enabled'] = True
+        cfg.setdefault('scale', 1)
+
+theme = settings.setdefault('theme', {})
+theme['activePreset'] = name
+apps = theme.get('apps') or []
+for app in ('ghostty', 'fish'):
+    if app not in apps:
+        apps.append(app)
+theme['apps'] = apps
+if subprocess.run(['sh', '-c', 'command -v ghostty >/dev/null 2>&1']).returncode == 0:
+    settings.setdefault('launcher', {})['terminalCommand'] = 'ghostty -e'
+
+payload = {
+    'name': name,
+    'created': int(time.time() * 1000),
+    'palette': palette,
+    'settings': settings,
+    'wallpapers': wallpapers,
+}
+json.dump(payload, open(out, 'w'), indent=2, ensure_ascii=False)
+PY
+
+    if has serpantinum-core; then
+        serpantinum-core presets save "$tmp" "$HOME/.local/state/serpantinum/widgets" \
+            "$preset" "$(cat "$payload")" >/dev/null 2>&1 || true
+    fi
+    [[ -f "$preset" ]] || cp "$payload" "$preset" || return 1
+
+    python3 - "$preset" "$name" "$slug" <<'PY'
+import json, os, sys
+path, name, slug = sys.argv[1:4]
+p = json.load(open(path))
+p['name'] = name
+p['id'] = slug
+
+# Snapshot current widget layouts if the core helper did not add them.
+widgets = p.get('widgets')
+if not isinstance(widgets, dict) or not widgets:
+    widgets = {}
+    wdir = os.path.expanduser('~/.local/state/serpantinum/widgets')
+    if os.path.isdir(wdir):
+        for mon in os.listdir(wdir):
+            f = os.path.join(wdir, mon, 'layout.json')
+            if os.path.isfile(f):
+                try:
+                    widgets[mon] = json.load(open(f))
+                except Exception:
+                    pass
+    p['widgets'] = widgets
+
+s = p.setdefault('settings', {})
+theme = s.setdefault('theme', {})
+theme['activePreset'] = name
+apps = theme.get('apps') or []
+for app in ('ghostty', 'fish'):
+    if app not in apps:
+        apps.append(app)
+theme['apps'] = apps
+s.setdefault('launcher', {})['terminalCommand'] = 'ghostty -e'
+mons = s.setdefault('display', {}).setdefault('monitors', {})
+for cfg in mons.values():
+    if isinstance(cfg, dict):
+        cfg['enabled'] = True
+        cfg.setdefault('scale', 1)
+
+json.dump(p, open(path, 'w'), indent=2, ensure_ascii=False)
+PY
+
+    cp "$preset" "$HOME/$slug.json" || return 1
+    mkdir -p "$HOME/.local/state/serpantinum/presets"
+    cp "$preset" "$HOME/.local/state/serpantinum/presets/$slug.json" || return 1
+    if [[ -d "$SCRIPT_DIR/config/themes" ]]; then
+        cp "$preset" "$SCRIPT_DIR/config/themes/$slug.json" || warn "Не удалось сохранить пресет в репо."
+    fi
+    ok "Пресет сохранён: ~/$slug.json"
+    info "Также: ~/.local/state/serpantinum/presets/$slug.json"
+    [[ -d "$SCRIPT_DIR/config/themes" ]] && info "И в репо: config/themes/$slug.json"
+}
+
+action_backup_configs() { backup_configs; }
+action_restore_configs() { restore_configs "${1:-}"; }
+action_doctor() { doctor; }
+
 # ---- Serpantinum ------------------------------------------------------------
 
 action_install_serpantinum_presets() {
@@ -265,19 +408,23 @@ action_gentoo_full() {
 
 action_gentoo_menu() {
     while true; do
-        menu_select "Gentoo Multitool" \
-            "1|Полная установка (утилиты + fish + nvim + flatpak + Serpantinum)" \
-            "2|Базовые утилиты Gentoo" \
-            "3|Fish + плагины" \
-            "4|Neovim + LazyVim preset" \
-            "5|Flatpak + Flathub" \
-            "6|Установить Serpantinum + пресеты + ghostty/tide-темы" \
-            "7|Скопировать пресеты Serpantinum" \
-            "8|Применить конфиги fish/Neovim из репозитория" \
-            "9|Аудит системы" \
-            "10|Обновить систему (emaint + @world)" \
-            "11|3D fetch (areofyl/fetch): сборка и установка" \
-            "0|Выход" || return 0
+        menu_select "Gentoo Multitool · действия" \
+            "1|🚀 Полная установка (утилиты + fish + nvim + flatpak + Serpantinum + fetch)" \
+            "2|📦 Базовые утилиты Gentoo" \
+            "3|🐟 Fish + плагины" \
+            "4|📝 Neovim + LazyVim preset" \
+            "5|📦 Flatpak + Flathub" \
+            "6|🎨 Установить Serpantinum + темы ghostty/tide" \
+            "7|💾 Сохранить текущий пресет Serpantinum" \
+            "8|📥 Скопировать пресеты из репозитория" \
+            "9|🧩 Применить конфиги fish/Neovim" \
+            "10|🗃  Бэкап конфигов" \
+            "11|♻️  Восстановить бэкап" \
+            "12|🩺 Doctor / диагностика" \
+            "13|⬆️  Обновить систему (emaint + @world)" \
+            "14|🌀 3D fetch (areofyl/fetch)" \
+            "15|📋 Аудит системы" \
+            "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
             2) action_install_gentoo_essentials; pause ;;
@@ -285,11 +432,15 @@ action_gentoo_menu() {
             4) action_install_neovim lazyvim-stylish; pause ;;
             5) action_install_flatpak; pause ;;
             6) action_install_serpantinum; pause ;;
-            7) action_install_serpantinum_presets; pause ;;
-            8) action_apply_gentoo_configs; pause ;;
-            9) audit; pause ;;
-            10) ensure_sudo && pkg_update; pause ;;
-            11) action_install_fetch; pause ;;
+            7) action_save_serpantinum_preset; pause ;;
+            8) action_install_serpantinum_presets; pause ;;
+            9) action_apply_gentoo_configs; pause ;;
+            10) action_backup_configs; pause ;;
+            11) action_restore_configs; pause ;;
+            12) action_doctor; pause ;;
+            13) ensure_sudo && pkg_update; pause ;;
+            14) action_install_fetch; pause ;;
+            15) audit; pause ;;
             0) return 0 ;;
         esac
     done

@@ -95,6 +95,40 @@ bash install/install_debian.sh
 
 ---
 
+## Gentoo Multitool
+
+Автономный мультитул для Gentoo: **не меняет подписанный `modules/`**, поэтому Arch/Debian-установщики не затрагиваются. Код: `gentoo_multitool.sh`, `gentoo/lib.sh`, `gentoo/actions.sh`, bootstrap `install/install_gentoo.sh`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stylishlasher/stylish-dots/main/install/install_gentoo.sh | bash
+# или из клона
+bash install/install_gentoo.sh
+```
+
+| Возможность | Детали |
+| --- | --- |
+| Полная установка | утилиты, fish, Neovim/LazyVim, Flatpak, Serpantinum, 3D fetch |
+| Portage | маппинг имён в атомы, `--autounmask-continue`, binhost |
+| Fish | fisher + tide/fzf/z/autopair/done/bass/nvm |
+| Serpantinum | официальный установщик + пресеты из `config/themes/` |
+| Темы | ghostty `theme = serpantinum` + tide-цвета из палитры |
+| 3D fetch | `areofyl/fetch` → `~/src/fetch`, `/usr/local/bin/fetch` |
+| Бэкапы | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
+| Doctor | проверка пакетов, тем, демона и интеграций |
+| Пресеты | сохранение текущего Serpantinum в `~` и `config/themes/` |
+
+CLI:
+
+```bash
+gentoo_multitool.sh --doctor
+gentoo_multitool.sh --backup
+gentoo_multitool.sh --restore
+gentoo_multitool.sh --save-preset "Lislash Current"
+gentoo_multitool.sh --full --yes
+```
+
+Флаги: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--fetch`, `--save-preset [NAME]`.
+
 ## Профили dotfiles
 
 **Полная интерактивная установка** (пункт 1) — мастер из четырёх шагов: профиль dotfiles → выбор ПО → конфиги и пресеты → сводка с подтверждением. Всё по желанию: ничего не ставится без галочки, профиль можно пропустить. Галочка «Тема SDDM для профиля» докачивает только тему выбранных дотсов; если профиль пропущен, тему можно выбрать отдельным вопросом.
