@@ -108,6 +108,7 @@ bash install/install_gentoo.sh
 | --- | --- |
 | Full setup | utilities, fish, Neovim/LazyVim, Flatpak, Serpantinum, 3D fetch |
 | Portage | name→atom mapping, `--autounmask-continue`, binhost |
+| Adaptive | NVIDIA/AMD/Intel, binary repository, PipeWire, Bluetooth |
 | Fish | fisher + tide/fzf/z/autopair/done/bass/nvm |
 | Serpantinum | official installer + presets from `config/themes/` |
 | Themes | ghostty `theme = serpantinum` + tide colors from the palette |
@@ -122,13 +123,14 @@ CLI:
 
 ```bash
 gentoo_multitool.sh --doctor
+gentoo_multitool.sh --adaptive
 gentoo_multitool.sh --backup
 gentoo_multitool.sh --restore
 gentoo_multitool.sh --save-preset "Lislash Current"
 gentoo_multitool.sh --full --yes
 ```
 
-Flags: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--fetch`, `--save-preset [NAME]`.
+Flags: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--adaptive`, `--fetch`, `--save-preset [NAME]`.
 
 ## Dotfiles profiles
 

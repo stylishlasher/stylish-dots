@@ -190,6 +190,127 @@ pkg_update() {
     sudo emerge -uDN --ask=n @world
 }
 
+# ---- Adaptive hardware detection --------------------------------------------
+
+HAS_NVIDIA=0
+HAS_AMD=0
+HAS_INTEL=0
+HAS_BLUETOOTH=0
+IS_LAPTOP=0
+INIT_SYSTEM="openrc"
+HAS_BINREPO=0
+NVIDIA_INSTALLED=0
+PIPEWIRE_INSTALLED=0
+BLUEZ_INSTALLED=0
+VIDEO_CARDS=""
+
+detect_system() {
+    HAS_NVIDIA=0; HAS_AMD=0; HAS_INTEL=0; HAS_BLUETOOTH=0; IS_LAPTOP=0
+    INIT_SYSTEM="openrc"; HAS_BINREPO=0; NVIDIA_INSTALLED=0
+    PIPEWIRE_INSTALLED=0; BLUEZ_INSTALLED=0
+    local f v line
+
+    # GPU vendors from sysfs (does not require pciutils).
+    for f in /sys/class/drm/card*/device/vendor; do
+        [[ -r "$f" ]] || continue
+        v="$(cat "$f" 2>/dev/null || true)"
+        case "$v" in
+            0x10de) HAS_NVIDIA=1 ;;
+            0x1002) HAS_AMD=1 ;;
+            0x8086) HAS_INTEL=1 ;;
+        esac
+    done
+    if has lspci; then
+        while IFS= read -r line; do
+            case "$line" in
+                *NVIDIA*) HAS_NVIDIA=1 ;;
+                *AMD*|*ATI*) HAS_AMD=1 ;;
+                *Intel*) HAS_INTEL=1 ;;
+            esac
+        done < <(lspci -nn 2>/dev/null | grep -Ei 'VGA|3D|Display' || true)
+    fi
+
+    compgen -G "/sys/class/power_supply/BAT*" >/dev/null && IS_LAPTOP=1
+    [[ "$(ps -p 1 -o comm= 2>/dev/null || true)" == "systemd" ]] && INIT_SYSTEM="systemd"
+    [[ -s /etc/portage/binrepos.conf/gentoo.conf || -s /etc/portage/binrepos.conf ]] && HAS_BINREPO=1
+
+    pkg_is_installed x11-drivers/nvidia-drivers && NVIDIA_INSTALLED=1
+    pkg_is_installed media-video/pipewire && PIPEWIRE_INSTALLED=1
+    pkg_is_installed net-wireless/bluez && BLUEZ_INSTALLED=1
+
+    if compgen -G "/sys/class/bluetooth/hci*" >/dev/null; then
+        HAS_BLUETOOTH=1
+    elif has lsusb && lsusb 2>/dev/null | grep -qi 'bluetooth'; then
+        HAS_BLUETOOTH=1
+    elif has rfkill && rfkill list bluetooth 2>/dev/null | grep -q 'Bluetooth'; then
+        HAS_BLUETOOTH=1
+    fi
+
+    VIDEO_CARDS="$(portageq envvar VIDEO_CARDS 2>/dev/null || true)"
+    export HAS_NVIDIA HAS_AMD HAS_INTEL HAS_BLUETOOTH IS_LAPTOP INIT_SYSTEM \
+        HAS_BINREPO NVIDIA_INSTALLED PIPEWIRE_INSTALLED BLUEZ_INSTALLED VIDEO_CARDS
+}
+
+binrepo_url() {
+    local arch version abi
+    arch="$(portageq envvar ARCH 2>/dev/null || echo amd64)"
+    version="$(readlink -f /etc/portage/make.profile 2>/dev/null | sed -nE 's#.*/profiles/default/linux/[^/]+/([0-9][0-9.]*)/.*#\1#p')"
+    [[ -n "$version" ]] || version="23.0"
+    case "$arch" in
+        amd64) abi="x86-64" ;;
+        arm64) abi="arm64" ;;
+        x86) abi="i686" ;;
+        ppc64) abi="ppc64le" ;;
+        *) abi="$arch" ;;
+    esac
+    printf 'https://distfiles.gentoo.org/releases/%s/binpackages/%s/%s' "$arch" "$version" "$abi"
+}
+
+ensure_binrepo() {
+    local url file=/etc/portage/binrepos.conf/gentoo.conf
+    if [[ -s "$file" ]]; then
+        ok "Бинарный репозиторий уже включён: $file"
+        return 0
+    fi
+    ensure_sudo || return 1
+    url="$(binrepo_url)"
+    info "Включаю официальный бинарный репозиторий: $url"
+    sudo mkdir -p /etc/portage/binrepos.conf || return 1
+    sudo tee "$file" >/dev/null <<EOF
+[gentoo]
+priority = 1
+sync-uri = $url
+location = /var/cache/binhost/gentoo
+verify-signature = true
+EOF
+    HAS_BINREPO=1
+    ok "Бинарный репозиторий включён."
+}
+
+video_cards_add() {
+    local card="$1" file=/etc/portage/make.conf current
+    current="$(portageq envvar VIDEO_CARDS 2>/dev/null || true)"
+    [[ " $current " == *" $card "* ]] && return 0
+    ensure_sudo || return 1
+    sudo cp -a "$file" "$file.bak.$(date +%Y%m%d-%H%M%S)" || return 1
+    if grep -q '^VIDEO_CARDS=' "$file"; then
+        sudo sed -i -E "s/^(VIDEO_CARDS=\")([^\"]*)(\")/\1\2 $card\3/" "$file" || return 1
+    else
+        printf 'VIDEO_CARDS="%s %s"\n' "$current" "$card" | sudo tee -a "$file" >/dev/null || return 1
+    fi
+    ok "В VIDEO_CARDS добавлен: $card"
+}
+
+enable_bluetooth() {
+    if [[ "$INIT_SYSTEM" == "systemd" ]]; then
+        sudo systemctl enable --now bluetooth || return 1
+    else
+        sudo rc-update add bluetooth default >/dev/null 2>&1 || true
+        sudo rc-service bluetooth start || return 1
+    fi
+    ok "Bluetooth-служба запущена."
+}
+
 # ---- Misc -------------------------------------------------------------------
 
 audit() {
@@ -219,18 +340,42 @@ banner() {
 }
 
 doctor() {
-    local okc=0 warnc=0 failc=0 c apps avail
+    local okc=0 warnc=0 failc=0 c apps avail gpu
     echo -e "${BOLD}${CYAN}╭─ Doctor ──────────────────────────────────────────────╮${NC}"
     _doc_ok()   { printf "  ${GREEN}✓${NC} %-15s %s\n" "$1" "${2:-}"; okc=$((okc + 1)); }
     _doc_warn() { printf "  ${YELLOW}⚠${NC} %-15s %s\n" "$1" "${2:-}"; warnc=$((warnc + 1)); }
     _doc_bad()  { printf "  ${RED}✗${NC} %-15s %s\n" "$1" "${2:-}"; failc=$((failc + 1)); }
 
+    detect_system
     for c in emerge portageq git fish nvim ghostty flatpak serpantinum fastfetch; do
         if has "$c"; then _doc_ok "$c" "$(command -v "$c")"; else _doc_warn "$c" "не найден"; fi
     done
     if has fetch; then _doc_ok fetch "$(fetch --version 2>/dev/null | head -1)"; else _doc_warn fetch "3D fetch не установлен"; fi
 
-    [[ -s /etc/portage/binrepos.conf ]] && _doc_ok binhost "/etc/portage/binrepos.conf" || _doc_warn binhost "не настроен"
+    gpu=""
+    (( HAS_NVIDIA )) && gpu+="NVIDIA "
+    (( HAS_AMD )) && gpu+="AMD "
+    (( HAS_INTEL )) && gpu+="Intel "
+    if [[ -n "$gpu" ]]; then _doc_ok gpu "$gpu"; else _doc_warn gpu "не определён"; fi
+    [[ "$IS_LAPTOP" == 1 ]] && _doc_ok chassis "ноутбук" || _doc_ok chassis "десктоп"
+    _doc_ok init "$INIT_SYSTEM"
+    if [[ "$HAS_BINREPO" == 1 ]]; then _doc_ok binrepo "включён"; else _doc_warn binrepo "не включён"; fi
+
+    if (( HAS_NVIDIA )); then
+        if (( NVIDIA_INSTALLED )); then _doc_ok nvidia-drivers "установлены"; else _doc_warn nvidia-drivers "не установлены"; fi
+    fi
+    if (( HAS_AMD )); then
+        if [[ "$VIDEO_CARDS" == *amdgpu* && "$VIDEO_CARDS" == *radeonsi* ]]; then
+            _doc_ok video-cards "amdgpu + radeonsi"
+        else
+            _doc_warn video-cards "добавь amdgpu radeonsi"
+        fi
+    fi
+    if (( HAS_BLUETOOTH )); then
+        if (( BLUEZ_INSTALLED )); then _doc_ok bluez "установлен"; else _doc_warn bluez "не установлен"; fi
+    fi
+    if (( PIPEWIRE_INSTALLED )); then _doc_ok pipewire "установлен"; else _doc_warn pipewire "не установлен"; fi
+
     [[ -f "$HOME/.config/ghostty/themes/serpantinum" ]] && _doc_ok ghostty-theme "сгенерирована" || _doc_warn ghostty-theme "нет темы"
     [[ -f "$HOME/.config/fish/conf.d/serpantinum.fish" ]] && _doc_ok tide-theme "сгенерирована" || _doc_warn tide-theme "нет темы"
 

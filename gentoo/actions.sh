@@ -296,6 +296,98 @@ action_backup_configs() { backup_configs; }
 action_restore_configs() { restore_configs "${1:-}"; }
 action_doctor() { doctor; }
 
+# ---- Adaptive setup ----------------------------------------------------------
+
+action_adaptive_setup() {
+    detect_system
+    local gpu="" before="" after="" lap
+    (( HAS_NVIDIA )) && gpu+="NVIDIA "
+    (( HAS_AMD )) && gpu+="AMD "
+    (( HAS_INTEL )) && gpu+="Intel "
+    [[ "$IS_LAPTOP" == 1 ]] && lap="да" || lap="нет"
+    echo -e "${BOLD}${CYAN}╭─ Адаптивная настройка ───────────────────────────────╮${NC}"
+    info "GPU: ${gpu:-не определён} | Ноутбук: $lap | Init: $INIT_SYSTEM"
+    info "VIDEO_CARDS: ${VIDEO_CARDS:-не задан} | Бинарный репозиторий: $([[ "$HAS_BINREPO" == 1 ]] && echo да || echo нет)"
+    echo -e "${CYAN}╰──────────────────────────────────────────────────────╯${NC}"
+
+    before="$VIDEO_CARDS"
+
+    if [[ "$HAS_BINREPO" != 1 ]]; then
+        if confirm "Включить официальный бинарный репозиторий Gentoo? (Рекомендуется)"; then
+            ensure_binrepo || warn "Не удалось включить binrepo."
+        fi
+    else
+        ok "Бинарный репозиторий уже включён."
+    fi
+
+    if (( HAS_NVIDIA )); then
+        if (( ! NVIDIA_INSTALLED )); then
+            if confirm "Обнаружена NVIDIA. Установить x11-drivers/nvidia-drivers? (Рекомендуется)"; then
+                ensure_sudo || true
+                video_cards_add nvidia || warn "Не удалось обновить VIDEO_CARDS."
+                pkg_install x11-drivers/nvidia-drivers || warn "NVIDIA drivers не установились."
+            fi
+        else
+            ok "NVIDIA drivers уже установлены."
+        fi
+        if ! grep -q 'nvidia-drm.modeset=1' /proc/cmdline 2>/dev/null; then
+            warn "Для Wayland проверь параметр ядра: nvidia-drm.modeset=1"
+        fi
+    fi
+
+    if (( HAS_AMD )); then
+        if [[ "$VIDEO_CARDS" != *amdgpu* || "$VIDEO_CARDS" != *radeonsi* ]]; then
+            if confirm "Настроить AMD: VIDEO_CARDS=\"amdgpu radeonsi\"? (Рекомендуется)"; then
+                video_cards_add amdgpu || true
+                video_cards_add radeonsi || true
+            fi
+        else
+            ok "AMD VIDEO_CARDS уже настроены (amdgpu radeonsi)."
+        fi
+    fi
+    if (( HAS_INTEL )); then
+        if [[ "$VIDEO_CARDS" != *intel* ]]; then
+            if confirm "Настроить Intel: добавить VIDEO_CARDS=intel? (Рекомендуется)"; then
+                video_cards_add intel || true
+            fi
+        else
+            ok "Intel VIDEO_CARDS уже настроены."
+        fi
+    fi
+
+    after="$(portageq envvar VIDEO_CARDS 2>/dev/null || true)"
+    if [[ "$before" != "$after" ]]; then
+        if confirm "VIDEO_CARDS изменился. Пересобрать Mesa сейчас? (Рекомендуется)"; then
+            ensure_sudo && pkg_install media-libs/mesa || warn "Mesa не пересобралась."
+        else
+            info "Позже: emerge -1 media-libs/mesa"
+        fi
+    fi
+
+    if (( HAS_BLUETOOTH )) && (( ! BLUEZ_INSTALLED )); then
+        if confirm "Обнаружен Bluetooth. Установить и включить BlueZ? (Рекомендуется)"; then
+            ensure_sudo && pkg_install net-wireless/bluez || warn "BlueZ не установился."
+            detect_system
+            if (( BLUEZ_INSTALLED )); then enable_bluetooth || warn "Не удалось запустить Bluetooth."; fi
+        fi
+    elif (( HAS_BLUETOOTH )); then
+        ok "BlueZ уже установлен."
+    fi
+
+    if (( ! PIPEWIRE_INSTALLED )); then
+        if confirm "Установить PipeWire + WirePlumber? (Рекомендуется)"; then
+            ensure_sudo && pkg_install media-video/pipewire media-video/wireplumber || warn "PipeWire не установился."
+            if [[ "$INIT_SYSTEM" == "systemd" ]]; then
+                systemctl --user enable --now pipewire pipewire-pulse wireplumber 2>/dev/null || true
+            fi
+        fi
+    else
+        ok "PipeWire уже установлен."
+    fi
+
+    ok "Адаптивная настройка завершена."
+}
+
 # ---- Media / messengers ------------------------------------------------------
 
 action_install_media_apps() {
@@ -448,6 +540,7 @@ action_install_serpantinum() {
 # ---- Menus ------------------------------------------------------------------
 
 action_gentoo_full() {
+    action_adaptive_setup || true
     action_install_gentoo_essentials || true
     action_install_fish || true
     action_install_neovim lazyvim-stylish || true
@@ -478,6 +571,7 @@ action_gentoo_menu() {
             "15|📋 Аудит системы" \
             "16|🎵 Spotify + Telegram + Vesktop" \
             "17|🧩 Spicetify: скачать CLI + ACL + применить" \
+            "18|🧠 Адаптивная настройка (GPU, binrepo, Bluetooth, PipeWire)" \
             "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
@@ -497,6 +591,7 @@ action_gentoo_menu() {
             15) audit; pause ;;
             16) action_install_media_apps; pause ;;
             17) action_fix_spicetify; pause ;;
+            18) action_adaptive_setup; pause ;;
             0) return 0 ;;
         esac
     done

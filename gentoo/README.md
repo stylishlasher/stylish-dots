@@ -21,6 +21,7 @@ gentoo_multitool.sh --help          # справка
 gentoo_multitool.sh --version       # версия
 gentoo_multitool.sh --audit         # аудит системы
 gentoo_multitool.sh --doctor        # проверка пакетов/тем/демона
+gentoo_multitool.sh --adaptive      # GPU/binrepo/Bluetooth/PipeWire
 gentoo_multitool.sh --backup        # бэкап конфигов
 gentoo_multitool.sh --restore       # восстановить бэкап
 gentoo_multitool.sh --fetch         # собрать/поставить 3D fetch
@@ -32,6 +33,9 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
 
 - базовые утилиты: git, fish, neovim, ripgrep, fd, fzf, zoxide, bat, eza,
   btop, fastfetch, lazygit, yazi, flatpak, ghostty и другие;
+- адаптивная настройка: определяет NVIDIA/AMD/Intel, ноутбук, OpenRC/systemd,
+  предлагает бинарный репозиторий, `VIDEO_CARDS`, NVIDIA drivers, PipeWire
+  и Bluetooth (с интерактивными подтверждениями);
 - Gentoo-атомы (`category/name`) и автоматический `--autounmask-continue`
   для `~amd64`/USE при необходимости;
 - fish + fisher + плагины (tide, fzf.fish, z, autopair, done, bass, nvm, git);
