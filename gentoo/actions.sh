@@ -308,8 +308,27 @@ action_install_media_apps() {
     ok "Spotify, Telegram и Vesktop установлены."
 }
 
+ensure_spicetify() {
+    local exe="$HOME/.spicetify/spicetify" tmp
+    [[ -x "$exe" ]] && return 0
+    has spicetify && return 0
+    has curl || { err "curl не найден — нужен для установки Spicetify."; return 1; }
+    info "Spicetify CLI не найден — скачиваю…"
+    tmp="$(mktemp /tmp/spicetify-install.XXXXXX)" || return 1
+    curl -fsSL https://raw.githubusercontent.com/spicetify/cli/master/install.sh -o "$tmp" || {
+        rm -f "$tmp"
+        err "Не удалось скачать установщик Spicetify."
+        return 1
+    }
+    sh "$tmp" || { rm -f "$tmp"; err "Установка Spicetify не удалась."; return 1; }
+    rm -f "$tmp"
+    [[ -x "$HOME/.spicetify/spicetify" ]] || { err "Spicetify не появился в ~/.spicetify."; return 1; }
+    ok "Spicetify CLI установлен."
+}
+
 action_fix_spicetify() {
     local user spicetify
+    ensure_spicetify || return 1
     user="$(id -un)"
     spicetify="$HOME/.spicetify/spicetify"
     [[ -x "$spicetify" ]] || spicetify="$(command -v spicetify 2>/dev/null || true)"
@@ -456,7 +475,7 @@ action_gentoo_menu() {
             "14|🌀 3D fetch (areofyl/fetch)" \
             "15|📋 Аудит системы" \
             "16|🎵 Spotify + Telegram + Vesktop" \
-            "17|🧩 Spicetify: ACL + применение темы" \
+            "17|🧩 Spicetify: скачать CLI + ACL + применить" \
             "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;

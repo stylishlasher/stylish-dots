@@ -41,7 +41,8 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
   исходники в `~/src/fetch`, сборка через `make`, установка в `/usr/local/bin/fetch`;
 - Spotify + Telegram + Vesktop (`media-sound/spotify`,
   `net-im/telegram-desktop-bin`, `net-im/vesktop-bin`);
-- Spicetify: ACL на `/opt/spotify` и `spicetify backup apply` от пользователя;
+- Spicetify: автоскачивание CLI, ACL на `/opt/spotify` и `spicetify backup apply`
+  от пользователя;
 - официальный установщик Serpantinum (`install.serpantinum.dev`);
 - копирование JSON-пресетов из `config/themes/` в
   `~/.local/state/serpantinum/presets/`;

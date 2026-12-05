@@ -113,7 +113,7 @@ bash install/install_gentoo.sh
 | Themes | ghostty `theme = serpantinum` + tide colors from the palette |
 | 3D fetch | `areofyl/fetch` → `~/src/fetch`, `/usr/local/bin/fetch` |
 | Media | Spotify + Telegram + Vesktop |
-| Spicetify | ACL on `/opt/spotify` + `spicetify backup apply` |
+| Spicetify | auto-download CLI + ACL on `/opt/spotify` + `backup apply` |
 | Backups | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
 | Doctor | checks packages, themes, daemon and integrations |
 | Presets | snapshot current Serpantinum into `~` and Serpantinum presets |

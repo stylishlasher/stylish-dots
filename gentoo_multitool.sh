@@ -45,7 +45,7 @@ ${BOLD}${TOOL_NAME} v${VERSION}${NC} — установка и обслужив�
   -r, --restore [FILE]    Восстановить бэкап (или выбрать из списка)
       --fetch             Собрать и установить areofyl/fetch
       --media             Spotify + Telegram + Vesktop
-      --spicetify         Выдать ACL на /opt/spotify и применить тему
+      --spicetify         Скачать/обновить Spicetify, выдать ACL и применить
       --save-preset [NAME] Сохранить текущий пресет Serpantinum в ~
 
 Примеры:
