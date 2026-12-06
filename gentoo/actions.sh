@@ -27,6 +27,8 @@ GENTOO_ESSENTIALS=(
     sys-apps/flatpak
     gui-terms/ghostty
     x11-themes/bibata-xcursors
+    sys-apps/xdg-desktop-portal
+    sys-apps/xdg-desktop-portal-gtk
 )
 
 FETCH_SRC="${FETCH_SRC:-$HOME/src/fetch}"
@@ -296,6 +298,51 @@ action_backup_configs() { backup_configs; }
 action_restore_configs() { restore_configs "${1:-}"; }
 action_doctor() { doctor; }
 
+# ---- XDG Desktop Portal ------------------------------------------------------
+
+action_install_portals() {
+    ensure_sudo || return 1
+    info "Ставлю XDG Desktop Portal (base + GTK + Hyprland)…"
+    local -a pkgs=(sys-apps/xdg-desktop-portal sys-apps/xdg-desktop-portal-gtk)
+    local hv=""
+    hv="$(portageq best_version / gui-libs/xdg-desktop-portal-hyprland 2>/dev/null || true)"
+    if [[ -n "$hv" ]]; then
+        pkgs+=(gui-libs/xdg-desktop-portal-hyprland)
+    else
+        warn "hyproverlay не включён — Hyprland portal пропущен."
+        warn "Включи: eselect repository enable hyproverlay && emaint sync -r hyproverlay"
+    fi
+    pkg_install "${pkgs[@]}" || {
+        warn "Часть portal-пакетов не установилась."
+        return 1
+    }
+
+    local cfg="$HOME/.config/xdg-desktop-portal/portals.conf"
+    mkdir -p "$(dirname "$cfg")" || return 1
+    if [[ -f "$cfg" ]]; then
+        cp -a "$cfg" "$cfg.bak.$(date +%Y%m%d-%H%M%S)" || true
+    fi
+    cat > "$cfg" <<'EOF'
+[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.FileChooser=gtk
+org.freedesktop.impl.portal.Screenshot=hyprland
+org.freedesktop.impl.portal.ScreenCast=hyprland
+org.freedesktop.impl.portal.GlobalShortcuts=hyprland
+org.freedesktop.impl.portal.InputCapture=hyprland
+EOF
+    ok "XDG portal config: $cfg"
+
+    if has dbus-update-activation-environment; then
+        dbus-update-activation-environment HYPRLAND_INSTANCE_SIGNATURE \
+            XDG_CURRENT_DESKTOP XDG_SESSION_TYPE WAYLAND_DISPLAY 2>/dev/null || true
+    fi
+    pkill -f '^/usr/libexec/xdg-desktop-portal$' 2>/dev/null || true
+    pkill -f '^/usr/libexec/xdg-desktop-portal-gtk$' 2>/dev/null || true
+    pkill -f '^/usr/libexec/xdg-desktop-portal-hyprland$' 2>/dev/null || true
+    ok "XDG Desktop Portal готов. Перезапусти приложение/сессию."
+}
+
 # ---- Adaptive setup ----------------------------------------------------------
 
 action_adaptive_setup() {
@@ -542,6 +589,7 @@ action_install_serpantinum() {
 action_gentoo_full() {
     action_adaptive_setup || true
     action_install_gentoo_essentials || true
+    action_install_portals || true
     action_install_fish || true
     action_install_neovim lazyvim-stylish || true
     action_install_flatpak || true
@@ -572,6 +620,7 @@ action_gentoo_menu() {
             "16|🎵 Spotify + Telegram + Vesktop" \
             "17|🧩 Spicetify: скачать CLI + ACL + применить" \
             "18|🧠 Адаптивная настройка (GPU, binrepo, Bluetooth, PipeWire)" \
+            "19|🌐 XDG Desktop Portal (Hyprland + GTK)" \
             "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
@@ -592,6 +641,7 @@ action_gentoo_menu() {
             16) action_install_media_apps; pause ;;
             17) action_fix_spicetify; pause ;;
             18) action_adaptive_setup; pause ;;
+            19) action_install_portals; pause ;;
             0) return 0 ;;
         esac
     done

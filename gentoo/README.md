@@ -22,6 +22,7 @@ gentoo_multitool.sh --version       # версия
 gentoo_multitool.sh --audit         # аудит системы
 gentoo_multitool.sh --doctor        # проверка пакетов/тем/демона
 gentoo_multitool.sh --adaptive      # GPU/binrepo/Bluetooth/PipeWire
+gentoo_multitool.sh --portals       # XDG Desktop Portal (Hyprland + GTK)
 gentoo_multitool.sh --backup        # бэкап конфигов
 gentoo_multitool.sh --restore       # восстановить бэкап
 gentoo_multitool.sh --fetch         # собрать/поставить 3D fetch
@@ -47,6 +48,11 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
   `net-im/telegram-desktop-bin`, `net-im/vesktop-bin`);
 - Spicetify: автоскачивание CLI, ACL на `/opt/spotify` и `spicetify backup apply`
   от пользователя;
+- XDG Desktop Portal: base + GTK + Hyprland, `portals.conf` с FileChooser=GTK
+  и ScreenCast/Screenshot=Hyprland;
+
+> Hyprland portal берётся из `hyproverlay`. Если оверлей не включён:
+> `sudo eselect repository enable hyproverlay && sudo emaint sync -r hyproverlay`.
 - официальный установщик Serpantinum (`install.serpantinum.dev`);
 - копирование JSON-пресетов из `config/themes/` в
   `~/.local/state/serpantinum/presets/`;

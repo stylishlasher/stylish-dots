@@ -116,6 +116,7 @@ bash install/install_gentoo.sh
 | 3D fetch | `areofyl/fetch` → `~/src/fetch`, `/usr/local/bin/fetch` |
 | Медиа | Spotify + Telegram + Vesktop |
 | Spicetify | автоскачивание CLI + ACL на `/opt/spotify` + `backup apply` |
+| XDG portals | base + GTK + Hyprland: FileChooser=GTK, screencast/screenshot=Hyprland |
 | Бэкапы | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
 | Doctor | проверка пакетов, тем, демона и интеграций |
 | Пресеты | сохранение текущего Serpantinum в `~` и presets Serpantinum |
@@ -125,13 +126,14 @@ CLI:
 ```bash
 gentoo_multitool.sh --doctor
 gentoo_multitool.sh --adaptive
+gentoo_multitool.sh --portals
 gentoo_multitool.sh --backup
 gentoo_multitool.sh --restore
 gentoo_multitool.sh --save-preset "Lislash Current"
 gentoo_multitool.sh --full --yes
 ```
 
-Флаги: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--adaptive`, `--fetch`, `--save-preset [NAME]`.
+Флаги: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--adaptive`, `--portals`, `--fetch`, `--save-preset [NAME]`.
 
 ## Профили dotfiles
 

@@ -42,6 +42,7 @@ ${BOLD}${TOOL_NAME} v${VERSION}${NC} — установка и обслужив�
   -a, --audit             Аудит системы
   -d, --doctor            Диагностика (что установлено / что сломано)
       --adaptive          Адаптивная настройка GPU/binrepo/Bluetooth/PipeWire
+      --portals           XDG Desktop Portal (Hyprland + GTK)
   -b, --backup            Бэкап fish/nvim/ghostty/fastfetch/Serpantinum
   -r, --restore [FILE]    Восстановить бэкап (или выбрать из списка)
       --fetch             Собрать и установить areofyl/fetch
@@ -81,6 +82,7 @@ case "${1:-}" in
     -r|--restore) restore_configs "${2:-}"; exit $? ;;
     -f|--full) action_gentoo_full; exit $? ;;
     --adaptive) action_adaptive_setup; exit $? ;;
+    --portals) action_install_portals; exit $? ;;
     --fetch) action_install_fetch; exit $? ;;
     --media) action_install_media_apps; exit $? ;;
     --spicetify) action_fix_spicetify; exit $? ;;
