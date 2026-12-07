@@ -15,7 +15,10 @@ Thumbs.db
 
 # Machine-specific Fish universal variables
 fish/fish_variables
-config/bin/__pycache__/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
 
 # User-copied profile sources (local only)
 /DarkShadowShell/

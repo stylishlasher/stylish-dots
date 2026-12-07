@@ -73,6 +73,7 @@ jobs:
           bash -n install/install_gentoo.sh
           bash -n gentoo/lib.sh
           bash -n gentoo/actions.sh
+          python3 -m py_compile gentoo/payload/fonts/build_sober_fonts.py
       - name: Verify signed bundle manifest
         run: bash scripts/sign-bundle.sh --check
       - name: Run backup regression tests

@@ -34,6 +34,22 @@ GENTOO_ESSENTIALS=(
 FETCH_SRC="${FETCH_SRC:-$HOME/src/fetch}"
 FETCH_REPO="${FETCH_REPO:-https://github.com/areofyl/fetch.git}"
 
+GENTOO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PAYLOAD_DIR="$GENTOO_DIR/payload"
+
+GENTOO_FONT_PACKAGES=(
+    media-fonts/liberation-fonts
+    media-fonts/noto
+    media-fonts/noto-emoji
+)
+GENTOO_FONT_EXTRAS=(
+    media-fonts/corefonts
+    media-fonts/fontawesome
+    media-fonts/symbols-nerd-font
+)
+
+FE31_FALLBACK_NAME="FE31Fallback.ttf"
+
 action_install_gentoo_essentials() {
     ensure_sudo || return 1
     info "Устанавливаю базовый набор Gentoo-утилит…"
@@ -491,6 +507,79 @@ action_fix_spicetify() {
     ok "Spicetify применён. Перезапусти Spotify."
 }
 
+# ---- Fonts ------------------------------------------------------------------
+
+install_fe31_fallback() {
+    local src="$PAYLOAD_DIR/fonts/$FE31_FALLBACK_NAME"
+    local dst_dir="$HOME/.local/share/fonts"
+    local dst="$dst_dir/$FE31_FALLBACK_NAME"
+
+    [[ -f "$src" ]] || { err "Не найден fallback-шрифт: $src"; return 1; }
+    mkdir -p "$dst_dir" || return 1
+    if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
+        ok "FE31 fallback уже установлен: $dst"
+        return 0
+    fi
+    install -m644 "$src" "$dst" || return 1
+    ok "FE31 fallback установлен: $dst"
+}
+
+action_install_sober_fonts() {
+    local sober_data="${SOBER_DATA:-$HOME/.var/app/org.vinegarhq.Sober/data/sober}"
+    local apk="$sober_data/packages/x86_64/com.roblox.client/base.apk"
+    local builder="$PAYLOAD_DIR/fonts/build_sober_fonts.py"
+
+    if [[ ! -f "$apk" ]]; then
+        info "Sober/Roblox не найден — шрифты для полей ввода Sober пропущены."
+        return 0
+    fi
+    has python3 || { warn "python3 не найден — нельзя собрать шрифты Sober."; return 1; }
+    [[ -f "$builder" ]] || { err "Не найден скрипт сборки шрифтов Sober: $builder"; return 1; }
+
+    ensure_sudo || return 1
+    info "Ставлю fontTools для сборки шрифтов Sober…"
+    pkg_install dev-python/fonttools || {
+        warn "Не удалось установить dev-python/fonttools."
+        return 1
+    }
+    info "Добавляю кириллицу в Builder Sans (поля ввода Sober)…"
+    python3 "$builder" --sober-data "$sober_data" || {
+        err "Сборка шрифтов Sober не удалась."
+        return 1
+    }
+    ok "Шрифты Sober установлены. Полностью перезапусти Sober."
+}
+
+action_install_fonts() {
+    ensure_sudo || return 1
+    info "Ставлю шрифты для символов, эмодзи и иконок…"
+    pkg_install "${GENTOO_FONT_PACKAGES[@]}" || {
+        warn "Часть базовых шрифтовых пакетов не установилась — проверь вывод emerge выше."
+    }
+    pkg_install "${GENTOO_FONT_EXTRAS[@]}" || {
+        warn "Часть дополнительных шрифтов (corefonts/Font Awesome/Nerd Font) пропущена."
+    }
+    install_fe31_fallback || return 1
+
+    if has fc-cache; then
+        fc-cache -f >/dev/null 2>&1 || warn "fc-cache завершился с ошибкой."
+    fi
+
+    if fc-list ':charset=fe31' 2>/dev/null | grep -q .; then
+        ok "Разделитель U+FE31 (FE31 Fallback) доступен fontconfig."
+    else
+        warn "FE31 Fallback установлен, но fontconfig его пока не видит — перезапусти сессию."
+    fi
+
+    if [[ -f "$HOME/.var/app/org.vinegarhq.Sober/data/sober/packages/x86_64/com.roblox.client/base.apk" ]]; then
+        if confirm "Также добавить кириллицу в поля ввода Sober?"; then
+            action_install_sober_fonts || warn "Шрифты Sober не установлены."
+        fi
+    fi
+
+    ok "Шрифты готовы. Перезапусти Vesktop (и Sober, если он был запущен)."
+}
+
 # ---- Serpantinum ------------------------------------------------------------
 
 action_install_serpantinum_presets() {
@@ -589,6 +678,7 @@ action_install_serpantinum() {
 action_gentoo_full() {
     action_adaptive_setup || true
     action_install_gentoo_essentials || true
+    action_install_fonts || true
     action_install_portals || true
     action_install_fish || true
     action_install_neovim lazyvim-stylish || true
@@ -621,6 +711,8 @@ action_gentoo_menu() {
             "17|🧩 Spicetify: скачать CLI + ACL + применить" \
             "18|🧠 Адаптивная настройка (GPU, binrepo, Bluetooth, PipeWire)" \
             "19|🌐 XDG Desktop Portal (Hyprland + GTK)" \
+            "20|🔤 Шрифты (символы, эмодзи, иконки + FE31)" \
+            "21|🎮 Sober: кириллица в полях ввода" \
             "0|🚪 Выход" || return 0
         case "$MENU_CHOICE" in
             1) action_gentoo_full; pause ;;
@@ -642,6 +734,8 @@ action_gentoo_menu() {
             17) action_fix_spicetify; pause ;;
             18) action_adaptive_setup; pause ;;
             19) action_install_portals; pause ;;
+            20) action_install_fonts; pause ;;
+            21) action_install_sober_fonts; pause ;;
             0) return 0 ;;
         esac
     done

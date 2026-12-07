@@ -117,6 +117,8 @@ bash install/install_gentoo.sh
 | Медиа | Spotify + Telegram + Vesktop |
 | Spicetify | автоскачивание CLI + ACL на `/opt/spotify` + `backup apply` |
 | XDG portals | base + GTK + Hyprland: FileChooser=GTK, screencast/screenshot=Hyprland |
+| Шрифты | Noto/Noto Emoji, corefonts, Font Awesome, Nerd Font, FE31 Fallback |
+| Sober | кириллица в полях ввода (Builder Sans + Roboto через `asset_overlay`) |
 | Бэкапы | fish/nvim/ghostty/fastfetch/Serpantinum → tar.gz |
 | Doctor | проверка пакетов, тем, демона и интеграций |
 | Пресеты | сохранение текущего Serpantinum в `~` и presets Serpantinum |
@@ -127,13 +129,15 @@ CLI:
 gentoo_multitool.sh --doctor
 gentoo_multitool.sh --adaptive
 gentoo_multitool.sh --portals
+gentoo_multitool.sh --fonts
+gentoo_multitool.sh --sober-fonts
 gentoo_multitool.sh --backup
 gentoo_multitool.sh --restore
 gentoo_multitool.sh --save-preset "Lislash Current"
 gentoo_multitool.sh --full --yes
 ```
 
-Флаги: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--adaptive`, `--portals`, `--fetch`, `--save-preset [NAME]`.
+Флаги: `-h/--help`, `-V/--version`, `-y/--yes`, `-f/--full`, `-a/--audit`, `-d/--doctor`, `-b/--backup`, `-r/--restore [FILE]`, `--adaptive`, `--portals`, `--fonts`, `--sober-fonts`, `--fetch`, `--save-preset [NAME]`.
 
 ## Профили dotfiles
 

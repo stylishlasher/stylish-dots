@@ -26,6 +26,8 @@ gentoo_multitool.sh --portals       # XDG Desktop Portal (Hyprland + GTK)
 gentoo_multitool.sh --backup        # бэкап конфигов
 gentoo_multitool.sh --restore       # восстановить бэкап
 gentoo_multitool.sh --fetch         # собрать/поставить 3D fetch
+gentoo_multitool.sh --fonts         # символы/эмодзи/иконки + FE31 (+ Sober)
+gentoo_multitool.sh --sober-fonts   # кириллица для полей ввода Sober
 gentoo_multitool.sh --save-preset   # сохранить текущий пресет Serpantinum
 gentoo_multitool.sh --full --yes    # полная установка без вопросов
 ```
@@ -46,6 +48,12 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
   исходники в `~/src/fetch`, сборка через `make`, установка в `/usr/local/bin/fetch`;
 - Spotify + Telegram + Vesktop (`media-sound/spotify`,
   `net-im/telegram-desktop-bin`, `net-im/vesktop-bin`);
+- шрифты: Noto/Noto Emoji, corefonts, Font Awesome, Symbols Nerd Font,
+  Liberation Sans и собственный `FE31 Fallback` (чинит квадратики вместо
+  разделителя `︱` в названиях каналов Vesktop);
+- по желанию — кириллица в полях ввода Sober: скрипт `fontTools` вливает
+  глифы Roboto в родной Builder Sans и кладёт результат в
+  `asset_overlay` Roblox;
 - Spicetify: автоскачивание CLI, ACL на `/opt/spotify` и `spicetify backup apply`
   от пользователя;
 - XDG Desktop Portal: base + GTK + Hyprland, `portals.conf` с FileChooser=GTK
@@ -74,5 +82,7 @@ gentoo_multitool.sh --full --yes    # полная установка без в�
 - `gentoo/lib.sh` — platform helpers, `emerge`, меню, аудит;
 - `gentoo/actions.sh` — действия и интерактивное меню;
 - `gentoo/payload/serpantinum/fish/` — шаблон Serpantinum для fish/tide;
+- `gentoo/payload/fonts/` — `FE31Fallback.ttf` и сборщик шрифтов Sober
+  (`build_sober_fonts.py`, требует `dev-python/fonttools`);
 - `gentoo_multitool.sh` — лаунчер;
 - `install/install_gentoo.sh` — bootstrap (клонирует репозиторий и запускает).

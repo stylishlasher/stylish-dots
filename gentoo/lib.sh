@@ -11,7 +11,7 @@
 : "${LOG_FILE:=${XDG_STATE_HOME:-$HOME/.local/state}/gentoo_multitool.log}"
 : "${FISH_PLUGINS:=jorgebucaran/fisher IlanCosman/tide PatrickF1/fzf.fish jethrokuan/z jorgebucaran/autopair.fish franciscolourenco/done edc/bass jorgebucaran/nvm.fish jhillyerd/plugin-git nickeb96/puffer-fish}"
 : "${BACKUP_DIR:=${XDG_STATE_HOME:-$HOME/.local/state}/gentoo-multitool/backups}"
-: "${VERSION:=1.1.0}"
+: "${VERSION:=1.2.0}"
 export REPO_SLUG REPO_BRANCH CONFIG_TARBALL SERPANTINUM_STATE_DIR THEME_DIR LOG_FILE FISH_PLUGINS BACKUP_DIR VERSION
 
 WORK_DIR=""

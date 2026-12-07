@@ -48,6 +48,8 @@ ${BOLD}${TOOL_NAME} v${VERSION}${NC} — установка и обслужив�
       --fetch             Собрать и установить areofyl/fetch
       --media             Spotify + Telegram + Vesktop
       --spicetify         Скачать/обновить Spicetify, выдать ACL и применить
+      --fonts             Шрифты: символы/эмодзи/иконки + FE31 (+ Sober)
+      --sober-fonts       Кириллица для полей ввода Sober
       --save-preset [NAME] Сохранить текущий пресет Serpantinum в ~
 
 Примеры:
@@ -86,6 +88,8 @@ case "${1:-}" in
     --fetch) action_install_fetch; exit $? ;;
     --media) action_install_media_apps; exit $? ;;
     --spicetify) action_fix_spicetify; exit $? ;;
+    --fonts) action_install_fonts; exit $? ;;
+    --sober-fonts) action_install_sober_fonts; exit $? ;;
     --save-preset) action_save_serpantinum_preset "${2:-}"; exit $? ;;
     "")
         if [[ ! -t 0 ]]; then
